@@ -177,6 +177,14 @@ msv_fleet_bluewater_power = {
 			}
 			multiply = 0.85
 		}
+		# 3-Mod Synergy (NTE Submarine & Cruiser Protocol): lawful cruiser-rule patrol strengthens international sea-lane authority
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				owner ?= { has_variable = nte_submarine_protocol_active }
+			}
+			multiply = 1.06
+		}
 		# 3-Mod Synergy (Overhaul Arms Race): mobilized battlefleets exert heightened oceanic resolve
 		if = {
 			limit = {
@@ -322,6 +330,14 @@ msv_country_monthly_charter_dues = {
 				var:msv_posture = 3 # Armed Inspection adds extra escort surcharge
 			}
 			multiply = 1.20
+		}
+		# 3-Mod Synergy (NTE Submarine Protocol): lawful cruiser-rule shipping draws marine underwriting & trade volume
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				has_variable = nte_submarine_protocol_active
+			}
+			multiply = 1.10
 		}
 		# Hard economic guardrail: never exceed 4% of monthly GDP proxy so it supports navy upkeep without printing infinite cash
 		max = {

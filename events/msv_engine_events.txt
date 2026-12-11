@@ -203,7 +203,6 @@ msv_engine.1 = {
 						}
 						change_variable = { name = msv_tension add = 15 }
 						scope:cur_owner = {
-							change_variable = { name = msv_contested_count add = 1 }
 							set_variable = msv_fonop_alert_flag
 							set_variable = msv_under_naval_shadowing
 						}
@@ -231,7 +230,6 @@ msv_engine.1 = {
 							change_variable = { name = msv_control add = 4 }
 							change_variable = { name = msv_tension add = 10 }
 							scope:cur_owner = {
-								change_variable = { name = msv_contested_count add = 1 }
 								set_variable = msv_fonop_alert_flag
 								set_variable = msv_under_naval_shadowing
 							}
@@ -372,6 +370,15 @@ msv_engine.1 = {
 						scope:cur_owner = {
 							change_variable = { name = msv_owned_zone_count add = 1 }
 							change_variable = { name = msv_effective_score add = local_var:msv_zone_contrib }
+							if = {
+								limit = {
+									scope:cur_sea = {
+										has_variable = msv_fonop_streak
+										var:msv_fonop_streak >= 2
+									}
+								}
+								change_variable = { name = msv_contested_count add = 1 }
+							}
 							if = {
 								limit = { scope:cur_sea = { var:msv_tier >= 3 } }
 								set_variable = { name = msv_has_primary_artery value = 1 }
@@ -807,12 +814,20 @@ msv_engine.1 = {
 						has_dlc_feature = ep2_content
 						var:msv_owned_zone_count >= 2
 						infamy < 12
-						is_at_war = no
 						NOT = { has_variable = gnl_participating_country }
+						NOT = { has_law_or_variant = law_type:law_free_trade }
 						has_law_or_variant = law_type:law_professional_navy
 						OR = {
-							has_strategy = ai_strategy_economic_imperialism
-							has_strategy = ai_strategy_territorial_expansion
+							is_at_war = yes
+							has_variable = naval_arms_race_rival
+							AND = {
+								has_variable = msv_contested_count
+								var:msv_contested_count >= 2
+								OR = {
+									has_strategy = ai_strategy_economic_imperialism
+									has_strategy = ai_strategy_territorial_expansion
+								}
+							}
 						}
 					}
 					set_variable = { name = msv_posture value = 3 }

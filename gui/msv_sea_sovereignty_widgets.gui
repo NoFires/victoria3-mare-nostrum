@@ -8,7 +8,7 @@
 types msv_sea_sovereignty_types
 {
 	type msv_sea_sovereignty_card = widget {
-		size = { 540 208 }
+		size = { 540 230 }
 
 		background = {
 			using = entry_bg_fancy_dark
@@ -246,6 +246,27 @@ types msv_sea_sovereignty_types
 			textbox = {
 				visible = "[And(Not(Province.GetStateRegion.MakeScope.Var('msv_owner').GetCountry.IsValid), Not(Province.GetStateRegion.MakeScope.Var('msv_claimant').GetCountry.IsValid))]"
 				text = "msv_panel_unclaimed_desc"
+				layoutpolicy_horizontal = expanding
+				max_width = 510
+				autoresize = yes
+				multiline = yes
+				align = left|nobaseline
+			}
+
+			# Tri-Mod Soft-Compat Advisory Strip (Naval Holiday claim warning / Shadowing treaty-verification notice)
+			textbox = {
+				visible = "[And(GetGlobalVariable('gnl_naval_holiday_active').IsSet, Not(Province.GetStateRegion.MakeScope.Var('msv_owner').GetCountry.IsValid))]"
+				text = "msv_panel_holiday_warn"
+				layoutpolicy_horizontal = expanding
+				max_width = 510
+				autoresize = yes
+				multiline = yes
+				align = left|nobaseline
+			}
+
+			textbox = {
+				visible = "[And(GetGlobalVariable('nte_mod_loaded').IsSet, And(Province.GetStateRegion.MakeScope.Var('msv_owner').GetCountry.IsValid, GreaterThanOrEqualTo_CFixedPoint(Province.GetStateRegion.MakeScope.Var('msv_fonop_streak').GetValue, '(CFixedPoint)2')))]"
+				text = "msv_panel_shadowing_intel_note"
 				layoutpolicy_horizontal = expanding
 				max_width = 510
 				autoresize = yes

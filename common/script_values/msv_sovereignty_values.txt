@@ -169,6 +169,14 @@ msv_fleet_bluewater_power = {
 			}
 			multiply = 0.75
 		}
+		# 3-Mod Synergy (NTE Bilateral Punitive Disarmament): bound losers project weakened overseas sea control
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				owner ?= { has_variable = nte_bilateral_restricted_flag }
+			}
+			multiply = 0.85
+		}
 		# 3-Mod Synergy (Overhaul Arms Race): mobilized battlefleets exert heightened oceanic resolve
 		if = {
 			limit = {
@@ -226,7 +234,7 @@ msv_country_sea_capacity = {
 		add = 1
 	}
 	# NTE global tonnage cap synergy: compliant treaty signatories gain diplomatic patrol efficiency,
-	# while sanctioned treaty breakers suffer diplomatic drag on overseas sea-lane charters.
+	# while sanctioned treaty breakers or bilaterally disarmed powers lose overseas sea-lane capacity.
 	if = {
 		limit = {
 			has_global_variable = nte_mod_loaded
@@ -239,6 +247,13 @@ msv_country_sea_capacity = {
 		else = {
 			add = 1
 		}
+	}
+	if = {
+		limit = {
+			has_global_variable = nte_mod_loaded
+			has_variable = nte_bilateral_restricted_flag
+		}
+		subtract = 1
 	}
 	floor = yes
 	min = 1

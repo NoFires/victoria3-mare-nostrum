@@ -84,6 +84,8 @@
  msv_ledger_isno_wartime_artery: "#g 战时稳控主航道（士气振奋）#!"
  msv_ledger_isno_peacetime: "常规远洋战备巡弋"
  msv_panel_unclaimed_desc: "国际公海。派驻处于航程内且组织度充足的蓝水舰队（主力舰或巡洋舰）在此执行任务，即可宣示海洋主权。"
+ msv_panel_holiday_warn: "#t 海军假日生效中：#! 在全球海军假日期间宣示新海域主权将招致#n 双倍恶名#!，并引来海军条约理事会谴责。"
+ msv_panel_shadowing_intel_note: "#low 舰队尾随侦察中：#! 长期海上对峙将使双方情报官有机会查获瞒报的条约吨位。"
  msv_btn_assert_claim: "宣示 / 争夺海洋主权"
  msv_btn_relinquish_claim: "放弃海域主权"
  msv_btn_relinquish_tt: "主动撤回本海域的宣称或主权，立即释放海军部承载上限。"

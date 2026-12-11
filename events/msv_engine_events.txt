@@ -531,7 +531,7 @@ msv_engine.1 = {
 			}
 		}
 
-		# Step E: Smart AI Maritime Claiming & Retrenching (Targets Tier 2/3 Trade Lanes ONLY)
+		# Step E: Smart Geopolitical AI — Home-Theater Priority, Rival FONOP Contestation, Dynamic Postures & Show of Force
 		every_country = {
 			limit = {
 				is_player = no
@@ -552,7 +552,7 @@ msv_engine.1 = {
 				}
 				msv_relinquish_weakest_zone_effect = yes
 			}
-			# 2. Expand into high-value Tier 2/3 trade lanes where AI already has blue-water fleet presence
+			# 2. Expand into highest-value home-adjacent or global Tier 2/3 trade lanes where AI has blue-water fleet presence
 			else_if = {
 				limit = {
 					is_at_war = no
@@ -560,6 +560,15 @@ msv_engine.1 = {
 					scaled_debt < 0.25
 					infamy < 35
 					NOT = { has_variable = msv_claim_action_cd }
+					# Respect global Naval Holiday unless aggressively expansionist
+					NAND = {
+						has_global_variable = gnl_naval_holiday_active
+						has_variable = gnl_participating_country
+						NOR = {
+							has_strategy = ai_strategy_territorial_expansion
+							has_strategy = ai_strategy_world_revolution
+						}
+					}
 					has_variable = msv_owned_zone_count
 					var:msv_owned_zone_count < msv_country_sea_capacity
 					any_scope_fleet = {
@@ -570,7 +579,7 @@ msv_engine.1 = {
 					}
 				}
 				save_temporary_scope_as = msv_ai_country
-				set_local_variable = { name = msv_ai_best_tier value = 0 }
+				set_local_variable = { name = msv_ai_best_score value = 0 }
 				every_state_region = {
 					limit = {
 						is_state_region_land = no
@@ -589,7 +598,6 @@ msv_engine.1 = {
 					region = { save_temporary_scope_as = msv_ai_cand_sr }
 					if = {
 						limit = {
-							var:msv_tier > local_var:msv_ai_best_tier
 							scope:msv_ai_country = {
 								any_scope_fleet = {
 									is_fleet = yes
@@ -613,36 +621,190 @@ msv_engine.1 = {
 								}
 							}
 						}
-						set_local_variable = { name = msv_ai_best_tier value = var:msv_tier }
-						save_scope_as = msv_ai_chosen_sea
+						# Score: Tier weight (200/300) + Home-theater coast adjacency (+180) + Own Naval Base anchor (+80)
+						set_local_variable = { name = msv_ai_cand_score value = var:msv_tier }
+						change_local_variable = { name = msv_ai_cand_score multiply = 100 }
+						if = {
+							limit = { any_neighbouring_state = { owner ?= scope:msv_ai_country } }
+							change_local_variable = { name = msv_ai_cand_score add = 180 }
+						}
+						if = {
+							limit = {
+								any_neighbouring_state = {
+									owner ?= scope:msv_ai_country
+									OR = {
+										has_building = building_naval_logistics_center
+										has_building = building_naval_fortification
+									}
+								}
+							}
+							change_local_variable = { name = msv_ai_cand_score add = 80 }
+						}
+						if = {
+							limit = { local_var:msv_ai_cand_score > local_var:msv_ai_best_score }
+							set_local_variable = { name = msv_ai_best_score value = local_var:msv_ai_cand_score }
+							save_scope_as = msv_ai_chosen_sea
+						}
 					}
 				}
 				if = {
 					limit = {
-						local_var:msv_ai_best_tier >= 2
+						local_var:msv_ai_best_score >= 200
 						exists = scope:msv_ai_chosen_sea
 					}
 					scope:msv_ai_chosen_sea = { save_scope_as = sea_sr }
 					msv_commit_claim_core_effect = yes
 				}
+				# 2b. Proactive Rival FONOP Contestation: strong blue-water powers challenge rival/abusive sea zones
+				else_if = {
+					limit = {
+						navy_size >= 35
+						infamy < 25
+						scaled_debt < 0.20
+						NOT = { has_law_or_variant = law_type:law_merchant_navy }
+						NOT = { has_global_variable = gnl_naval_holiday_active }
+						any_scope_fleet = {
+							is_fleet = yes
+							has_ship_outside_max_port_distance = no
+							organization >= 0.60
+							msv_fleet_bluewater_power >= 450
+						}
+					}
+					set_local_variable = { name = msv_ai_fonop_found value = 0 }
+					every_state_region = {
+						limit = {
+							local_var:msv_ai_fonop_found = 0
+							is_state_region_land = no
+							has_variable = msv_tier
+							var:msv_tier >= 2
+							has_variable = msv_owner
+							var:msv_owner ?= {
+								is_country_alive = yes
+								NOT = { this = scope:msv_ai_country }
+							}
+							NOT = {
+								AND = {
+									has_variable = msv_ban_country
+									var:msv_ban_country ?= scope:msv_ai_country
+								}
+							}
+						}
+						var:msv_owner = { save_temporary_scope_as = cur_owner }
+						region = { save_temporary_scope_as = msv_ai_fonop_sr }
+						if = {
+							limit = {
+								scope:msv_ai_country = {
+									NOT = { msv_is_exempt_from_owner = yes }
+									OR = {
+										any_rival_country = { this = scope:cur_owner }
+										"relations(scope:cur_owner)" < -10
+										scope:cur_owner = {
+											has_variable = msv_posture
+											var:msv_posture = 3
+										}
+									}
+									any_scope_fleet = {
+										is_fleet = yes
+										has_ship_outside_max_port_distance = no
+										organization >= 0.60
+										OR = {
+											has_naval_mission_in_region = { type = naval_mission_type_project_power region = scope:msv_ai_fonop_sr }
+											has_naval_mission_in_region = { type = naval_mission_type_intercept region = scope:msv_ai_fonop_sr }
+										}
+										msv_fleet_bluewater_power >= 450
+									}
+								}
+							}
+							set_local_variable = { name = msv_ai_fonop_found value = 1 }
+							save_scope_as = sea_sr
+						}
+					}
+					if = {
+						limit = {
+							local_var:msv_ai_fonop_found = 1
+							exists = scope:sea_sr
+						}
+						msv_commit_claim_core_effect = yes
+					}
+				}
 			}
-			# 3. AI Posture management
+			# 3. AI Show of Force during Contested Sea-Lane Crises
+			if = {
+				limit = {
+					has_variable = msv_fonop_alert_flag
+					influence >= 60
+					infamy < 25
+					NOT = { has_variable = msv_show_of_force_cd }
+					OR = {
+						has_law_or_variant = law_type:law_professional_navy
+						has_strategy = ai_strategy_colonial_expansion
+						has_strategy = ai_strategy_economic_imperialism
+					}
+				}
+				set_variable = { name = msv_show_of_force_cd days = 1095 }
+				change_infamy = 1.5
+				add_modifier = {
+					name = msv_mod_fonop_standoff_resolve
+					days = 365
+				}
+				save_temporary_scope_as = msv_ai_demo_c
+				every_state_region = {
+					limit = {
+						is_state_region_land = no
+						has_variable = msv_owner
+						var:msv_owner ?= scope:msv_ai_demo_c
+						has_variable = msv_fonop_streak
+						var:msv_fonop_streak >= 1
+					}
+					change_variable = { name = msv_control add = 15 }
+					if = {
+						limit = { var:msv_control > 100 }
+						set_variable = { name = msv_control value = 100 }
+					}
+				}
+			}
+			# 4. Dynamic AI Admiralty Posture Management (Open Seas / Charter Dues / Armed Inspection)
 			if = {
 				limit = {
 					has_variable = msv_owned_zone_count
 					var:msv_owned_zone_count >= 1
+					NOT = { has_variable = msv_posture_change_cd }
 				}
 				if = {
 					limit = {
 						OR = {
 							infamy >= 25
 							has_law_or_variant = law_type:law_free_trade
+							AND = {
+								has_variable = gnl_participating_country
+								has_variable = msv_overextension
+								var:msv_overextension >= 1
+							}
 						}
 					}
 					set_variable = { name = msv_posture value = 1 }
+					set_variable = { name = msv_posture_change_cd days = 180 }
+				}
+				else_if = {
+					limit = {
+						has_dlc_feature = ep2_content
+						var:msv_owned_zone_count >= 2
+						infamy < 12
+						is_at_war = no
+						NOT = { has_variable = gnl_participating_country }
+						has_law_or_variant = law_type:law_professional_navy
+						OR = {
+							has_strategy = ai_strategy_economic_imperialism
+							has_strategy = ai_strategy_territorial_expansion
+						}
+					}
+					set_variable = { name = msv_posture value = 3 }
+					set_variable = { name = msv_posture_change_cd days = 365 }
+					change_infamy = 2
 				}
 				else = {
 					set_variable = { name = msv_posture value = 2 }
+					set_variable = { name = msv_posture_change_cd days = 180 }
 				}
 			}
 		}

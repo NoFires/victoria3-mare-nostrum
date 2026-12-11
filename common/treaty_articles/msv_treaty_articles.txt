@@ -135,6 +135,17 @@ msv_freedom_of_navigation = {
 				}
 				add = 10
 			}
+			if = {
+				limit = { has_variable = msv_fonop_alert_flag }
+				add = 12
+			}
+			if = {
+				limit = {
+					has_variable = msv_posture
+					var:msv_posture = 3
+				}
+				add = -20
+			}
 		}
 	}
 }
@@ -260,6 +271,10 @@ msv_maritime_charter = {
 						has_port_country = yes
 					}
 					add = 18
+				}
+				if = {
+					limit = { has_law_or_variant = law_type:law_free_trade }
+					add = 10
 				}
 			}
 		}

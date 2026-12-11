@@ -1,0 +1,733 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - Victorian Admiralty Journal Widgets
+# Zero vanilla GUI overrides; 100% observer-safe; dynamic Tri-Mod Synergy Ledger.
+# ==============================================================================
+
+types msv_admiralty_widget_types
+{
+	type msv_fancy_tooltip_decree = FancyTooltipWidgetType {
+		blockoverride "text" {}
+
+		blockoverride "color" {
+			color = { 0.24 0.44 0.50 1 }
+		}
+
+		blockoverride "icon_texture" {
+			texture = "gfx/interface/icons/event_icons/msv_sovereignty_crest.png"
+		}
+
+		blockoverride "name" {
+			text = "[ScriptedButton.GetName]"
+		}
+
+		blockoverride "type" {
+			text = "msv_tt_type_admiralty_directive"
+		}
+
+		blockoverride "tooltip_content_after" {
+			flowcontainer = {
+				spacing = 6
+				margin = { 10 4 }
+				margin_bottom = 8
+
+				background = {
+					using = entry_bg_simple_solid
+
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						color = { 0.36 0.36 0.36 1.0 }
+						blend_mode = multiply
+						texture = "gfx/interface/backgrounds/white.dds"
+					}
+				}
+
+				icon = {
+					visible = "[ScriptedButton.IsPossible]"
+					size = { 16 16 }
+					texture = "gfx/interface/icons/generic_icons/approval_icon.dds"
+				}
+
+				icon = {
+					visible = "[Not(ScriptedButton.IsPossible)]"
+					size = { 16 16 }
+					texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
+				}
+
+				textbox = {
+					visible = "[ScriptedButton.IsPossible]"
+					autoresize = yes
+					align = nobaseline
+					using = tooltip_font
+					text = "msv_decree_status_ready"
+				}
+
+				textbox = {
+					visible = "[Not(ScriptedButton.IsPossible)]"
+					autoresize = yes
+					align = nobaseline
+					using = tooltip_font
+					text = "msv_decree_status_blocked"
+				}
+			}
+
+			custom_tooltip_textbox_with_empty_line_fixed_width = {
+				visible = "[Not(StringIsEmpty(ScriptedButton.GetDesc))]"
+				text = "[ScriptedButton.GetDesc]"
+			}
+
+			flowcontainer = {
+				visible = "[Not(StringIsEmpty(ScriptedButton.GetPossibleDesc))]"
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "msv_tt_sec_requirements"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "[ScriptedButton.GetPossibleDesc]"
+				}
+			}
+
+			tooltip_divider = {}
+
+			flowcontainer = {
+				direction = vertical
+				using = tooltip_segment_background
+				using = tooltip_segment_margin
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "msv_tt_sec_effects"
+				}
+
+				custom_tooltip_textbox_fixed_width = {
+					text = "[ScriptedButton.GetEffectDesc]"
+				}
+			}
+		}
+	}
+
+	type msv_decree_card = widget {
+		size = { 250 118 }
+		alpha = "[TransparentIfFalse(IsValid( ScriptedButton.ExecuteEffect ))]"
+		tooltipwidget = {
+			msv_fancy_tooltip_decree = {}
+		}
+
+		background = {
+			using = entry_bg_fancy_dark
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = add
+				alpha = 0.24
+				texture = "gfx/interface/backgrounds/paper_texture.dds"
+			}
+		}
+
+		background = {
+			visible = "[ScriptedButton.HasIcon]"
+			alpha = 0.26
+			using = top_illu_properties
+			texture = "[ScriptedButton.GetIcon]"
+		}
+
+		vbox = {
+			size = { 100% 100% }
+			margin = { 6 6 }
+			spacing = 4
+
+			default_header_clean = {
+				blockoverride "size" {
+					layoutpolicy_horizontal = expanding
+					size = { 0 32 }
+				}
+				blockoverride "text_mod" {
+					max_width = 230
+				}
+				blockoverride "margin" {
+					margin = { 6 0 }
+				}
+				blockoverride "header_background" {
+					background = {
+						color = { 0.0 0.0 0.0 1.0 }
+						alpha = 0.36
+						using = entry_bg_mask_top
+						texture = "gfx/interface/backgrounds/white.dds"
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							blend_mode = alphamultiply
+							texture = "gfx/interface/masks/fade_vertical_top.dds"
+						}
+					}
+				}
+				blockoverride "text_size" {
+					fontsize = 14
+				}
+				blockoverride "text" {
+					raw_text = "#b [ScriptedButton.GetName]#!"
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 4 2 }
+
+				expand = {}
+
+				flowcontainer = {
+					spacing = 5
+					margin = { 8 3 }
+
+					background = {
+						using = entry_bg_simple_solid
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							color = { 0.40 0.40 0.40 1.0 }
+							blend_mode = multiply
+							texture = "gfx/interface/backgrounds/white.dds"
+						}
+					}
+
+					icon = {
+						visible = "[ScriptedButton.IsPossible]"
+						size = { 15 15 }
+						parentanchor = vcenter
+						texture = "gfx/interface/icons/generic_icons/approval_icon.dds"
+					}
+
+					icon = {
+						visible = "[Not(ScriptedButton.IsPossible)]"
+						size = { 15 15 }
+						parentanchor = vcenter
+						texture = "gfx/interface/icons/generic_icons/map_list_lock.dds"
+					}
+
+					textbox = {
+						visible = "[ScriptedButton.IsPossible]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						text = "msv_decree_status_ready"
+					}
+
+					textbox = {
+						visible = "[Not(ScriptedButton.IsPossible)]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						text = "msv_decree_status_blocked"
+					}
+				}
+
+				expand = {}
+			}
+
+			widget = {
+				layoutpolicy_vertical = expanding
+			}
+
+			button = {
+				size = { 226 30 }
+				using = default_button_action
+				enabled = "[IsValid( ScriptedButton.ExecuteEffect )]"
+				onclick = "[Execute( ScriptedButton.ExecuteEffect )]"
+				tooltipwidget = {
+					msv_fancy_tooltip_decree = {}
+				}
+
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 14
+					text = "msv_decree_btn_enact"
+				}
+			}
+		}
+	}
+}
+
+widget = {
+	name = "widget_msv_hide_default_buttons"
+	size = { 0 0 }
+}
+
+# Illustrated Admiralty Chartroom Panoramic Banner
+widget = {
+	name = "widget_msv_admiralty_banner"
+	size = { 510 174 }
+	visible = "[JournalEntry.GetCountry.IsValid]"
+
+	background = {
+		using = entry_bg_fancy_dark
+		margin = { 2 0 }
+
+		modify_texture = {
+			spriteType = Corneredstretched
+			spriteborder = { 0 0 }
+			blend_mode = add
+			alpha = 0.18
+			texture = "gfx/interface/backgrounds/paper_texture.dds"
+		}
+	}
+
+	background = {
+		margin = { 4 2 }
+		alpha = 0.90
+		using = top_illu_properties
+		texture = "gfx/interface/illustrations/journal/msv_admiralty_chart_banner.png"
+	}
+
+	# Top Ribbon: Admiralty Compass Crest + Flag + Live Status Pill
+	widget = {
+		parentanchor = top|hcenter
+		size = { 496 36 }
+		position = { 0 6 }
+
+		background = {
+			using = dark_area
+			alpha = 0.74
+
+			modify_texture = {
+				texture = "gfx/interface/masks/fade_horizontal_center.dds"
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = alphamultiply
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			margin = { 10 0 }
+			spacing = 8
+
+			icon = {
+				size = { 28 28 }
+				texture = "gfx/interface/icons/event_icons/msv_sovereignty_crest.png"
+			}
+
+			tiny_flag = {
+				datacontext = "[JournalEntry.GetCountry]"
+			}
+
+			textbox = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 24 }
+				align = left|nobaseline
+				elide = right
+				fontsize = 14
+				text = "msv_banner_ribbon_title"
+			}
+
+			# Status Pill: Overextended (Red)
+			flowcontainer = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_overextension').GetValue, '(CFixedPoint)1')]"
+				spacing = 4
+				margin = { 8 3 }
+
+				background = {
+					using = entry_bg_simple_solid
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						color = { 0.62 0.22 0.20 1.0 }
+						blend_mode = multiply
+						texture = "gfx/interface/backgrounds/white.dds"
+					}
+				}
+
+				textbox = {
+					autoresize = yes
+					align = nobaseline
+					fontsize = 13
+					text = "msv_pill_overextended"
+				}
+			}
+
+			# Status Pill: Contested Waters (Amber)
+			flowcontainer = {
+				visible = "[And(LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_overextension').GetValue, '(CFixedPoint)1'), JournalEntry.GetCountry.MakeScope.Var('msv_fonop_alert_flag').IsSet)]"
+				spacing = 4
+				margin = { 8 3 }
+
+				background = {
+					using = entry_bg_simple_solid
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						color = { 0.68 0.48 0.16 1.0 }
+						blend_mode = multiply
+						texture = "gfx/interface/backgrounds/white.dds"
+					}
+				}
+
+				textbox = {
+					autoresize = yes
+					align = nobaseline
+					fontsize = 13
+					text = "msv_pill_contested"
+				}
+			}
+
+			# Status Pill: Lanes Secured (Teal/Green)
+			flowcontainer = {
+				visible = "[And(LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_overextension').GetValue, '(CFixedPoint)1'), And(Not(JournalEntry.GetCountry.MakeScope.Var('msv_fonop_alert_flag').IsSet), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_owned_zone_count').GetValue, '(CFixedPoint)1')))]"
+				spacing = 4
+				margin = { 8 3 }
+
+				background = {
+					using = entry_bg_simple_solid
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						color = { 0.22 0.48 0.36 1.0 }
+						blend_mode = multiply
+						texture = "gfx/interface/backgrounds/white.dds"
+					}
+				}
+
+				textbox = {
+					autoresize = yes
+					align = nobaseline
+					fontsize = 13
+					text = "msv_pill_secured"
+				}
+			}
+
+			# Status Pill: Ready to Deploy (Neutral Slate)
+			flowcontainer = {
+				visible = "[LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_owned_zone_count').GetValue, '(CFixedPoint)1')]"
+				spacing = 4
+				margin = { 8 3 }
+
+				background = {
+					using = entry_bg_simple_solid
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						color = { 0.34 0.38 0.42 1.0 }
+						blend_mode = multiply
+						texture = "gfx/interface/backgrounds/white.dds"
+					}
+				}
+
+				textbox = {
+					autoresize = yes
+					align = nobaseline
+					fontsize = 13
+					text = "msv_pill_ready"
+				}
+			}
+		}
+	}
+
+	# Bottom Admiralty Telemetry Strip
+	widget = {
+		parentanchor = bottom|hcenter
+		size = { 498 54 }
+		position = { 0 -6 }
+
+		background = {
+			using = dark_area
+			alpha = 0.84
+		}
+
+		widget = {
+			parentanchor = top|hcenter
+			size = { 496 1 }
+			background = {
+				texture = "gfx/interface/backgrounds/white.dds"
+				color = { 0.70 0.56 0.30 0.68 }
+			}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			margin = { 12 6 }
+			spacing = 4
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 22 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 15
+					raw_text = "[Localize('msv_banner_zones_prefix')] #v [JournalEntry.GetCountry.MakeScope.Var('msv_owned_zone_count').GetValue|0]#! / #v [JournalEntry.GetCountry.MakeScope.Var('msv_capacity').GetValue|0]#!"
+				}
+
+				textbox = {
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 15
+					raw_text = "[Localize('msv_banner_dues_prefix')] #g @money!+[JournalEntry.GetCountry.MakeScope.Var('msv_monthly_dues').GetValue|0]#!"
+				}
+			}
+
+			widget = {
+				size = { 474 10 }
+
+				gold_progressbar_horizontal = {
+					visible = "[Not(JournalEntry.GetCountry.MakeScope.Var('msv_fonop_alert_flag').IsSet)]"
+					size = { 100% 100% }
+					blockoverride "values" {
+						min = 0
+						max = 150
+						value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.Var('msv_effective_score').GetValue )]"
+					}
+				}
+
+				bad_progressbar_horizontal = {
+					visible = "[JournalEntry.GetCountry.MakeScope.Var('msv_fonop_alert_flag').IsSet]"
+					size = { 100% 100% }
+					blockoverride "values" {
+						min = 0
+						max = 150
+						value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.Var('msv_effective_score').GetValue )]"
+					}
+				}
+			}
+		}
+	}
+}
+
+# Victorian Admiralty Sovereignty & Tri-Mod Synergy Ledger
+flowcontainer = {
+	name = "widget_msv_admiralty_ledger"
+	direction = vertical
+	parentanchor = hcenter
+	visible = "[JournalEntry.GetCountry.IsValid]"
+	margin = { 0 4 }
+
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+		margin = { 6 6 }
+
+		background = {
+			using = entry_bg_fancy_dark
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = add
+				alpha = 0.20
+				texture = "gfx/interface/backgrounds/paper_texture.dds"
+			}
+		}
+
+		default_header_clean = {
+			blockoverride "size" {
+				size = { 496 32 }
+			}
+			blockoverride "text_mod" {
+				max_width = 480
+			}
+			blockoverride "margin" {
+				margin = { 8 0 }
+			}
+			blockoverride "text_size" {
+				fontsize = 15
+			}
+			blockoverride "text" {
+				text = "msv_ledger_header"
+			}
+		}
+
+		# Row 1: Weighted Sovereignty Score
+		widget = {
+			size = { 496 26 }
+			background = { using = dark_area alpha = 0.28 }
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 12 0 }
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 20 }
+					align = left|nobaseline
+					fontsize = 14
+					text = "msv_ledger_score_label"
+				}
+				textbox = {
+					autoresize = yes
+					minimumsize = { 100 0 }
+					align = right|nobaseline
+					fontsize = 14
+					raw_text = "#v [JournalEntry.GetCountry.MakeScope.Var('msv_effective_score').GetValue|0]#!"
+				}
+			}
+		}
+
+		# Row 2: Active Admiralty Posture
+		widget = {
+			size = { 496 26 }
+			background = { using = dark_area alpha = 0.14 }
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 12 0 }
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 20 }
+					align = left|nobaseline
+					fontsize = 14
+					text = "msv_ledger_posture_label"
+				}
+				textbox = {
+					visible = "[EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_posture').GetValue, '(CFixedPoint)1')]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "msv_ledger_posture_open"
+				}
+				textbox = {
+					visible = "[EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_posture').GetValue, '(CFixedPoint)3')]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "msv_ledger_posture_armed"
+				}
+				textbox = {
+					visible = "[And(Not(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_posture').GetValue, '(CFixedPoint)1')), Not(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_posture').GetValue, '(CFixedPoint)3')))]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "msv_ledger_posture_dues"
+				}
+			}
+		}
+
+		# Row 3 (Conditional Tri-Mod Synergy): Naval Treaty Expanded Status
+		widget = {
+			visible = "[GetGlobalVariable('nte_mod_loaded').IsSet]"
+			size = { 496 26 }
+			background = { using = dark_area alpha = 0.28 }
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 12 0 }
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 20 }
+					align = left|nobaseline
+					fontsize = 14
+					text = "msv_ledger_nte_label"
+				}
+				textbox = {
+					visible = "[JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "msv_ledger_nte_mothballed"
+				}
+				textbox = {
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), JournalEntry.GetCountry.MakeScope.Var('nte_global_over_limit_flag').IsSet)]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "msv_ledger_nte_breach"
+				}
+				textbox = {
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_global_over_limit_flag').IsSet), JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet))]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "msv_ledger_nte_compliant"
+				}
+				textbox = {
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), Not(JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet))]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "msv_ledger_nte_unbound"
+				}
+			}
+		}
+
+		# Row 4 (Conditional Tri-Mod Synergy): Iron & Steam Arms Race / Fleet Mobilization
+		widget = {
+			visible = "[GetGlobalVariable('naval_overhaul_active').IsSet]"
+			size = { 496 26 }
+			background = { using = dark_area alpha = 0.14 }
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin = { 12 0 }
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 20 }
+					align = left|nobaseline
+					fontsize = 14
+					text = "msv_ledger_isno_label"
+				}
+				textbox = {
+					visible = "[JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "msv_ledger_isno_arms_race"
+				}
+				textbox = {
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid), JournalEntry.GetCountry.MakeScope.Var('msv_wartime_artery_secured').IsSet)]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "msv_ledger_isno_wartime_artery"
+				}
+				textbox = {
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid), Not(JournalEntry.GetCountry.MakeScope.Var('msv_wartime_artery_secured').IsSet))]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "msv_ledger_isno_peacetime"
+				}
+			}
+		}
+	}
+}
+
+# Two-Column Victorian Admiralty Directive Cards Grid
+flowcontainer = {
+	name = "widget_msv_decree_grid"
+	direction = vertical
+	parentanchor = hcenter
+	spacing = 4
+	margin = { 0 4 }
+	visible = "[GreaterThan_int32(GetDataModelSize(JournalEntry.GetScriptedButtons), '(int32)0')]"
+
+	divider_clean = {}
+
+	dynamicgridbox = {
+		datamodel = "[JournalEntry.GetScriptedButtons]"
+		datamodel_wrap = 2
+		flipdirection = yes
+
+		item = {
+			widget = {
+				size = { 254 122 }
+				visible = "[ScriptedButton.IsVisible]"
+
+				msv_decree_card = {
+					parentanchor = center
+				}
+			}
+		}
+	}
+}

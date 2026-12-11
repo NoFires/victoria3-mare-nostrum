@@ -5,6 +5,7 @@
 msv_btn_posture_open_seas = {
 	name = "msv_btn_posture_open_seas_name"
 	desc = "msv_btn_posture_open_seas_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_foreign_affairs.dds"
 
 	visible = {
 		has_port_country = yes
@@ -40,6 +41,7 @@ msv_btn_posture_open_seas = {
 msv_btn_posture_charter_dues = {
 	name = "msv_btn_posture_charter_dues_name"
 	desc = "msv_btn_posture_charter_dues_desc"
+	icon = "gfx/interface/illustrations/journal/msv_admiralty_chart_banner.png"
 
 	visible = {
 		has_port_country = yes
@@ -75,6 +77,7 @@ msv_btn_posture_charter_dues = {
 msv_btn_posture_armed_inspection = {
 	name = "msv_btn_posture_armed_inspection_name"
 	desc = "msv_btn_posture_armed_inspection_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_crises.dds"
 
 	visible = {
 		has_dlc_feature = ep2_content
@@ -113,6 +116,7 @@ msv_btn_posture_armed_inspection = {
 msv_btn_retrench_weakest_zone = {
 	name = "msv_btn_retrench_weakest_zone_name"
 	desc = "msv_btn_retrench_weakest_zone_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_internal_affairs.dds"
 
 	visible = {
 		has_variable = msv_owned_zone_count
@@ -151,6 +155,7 @@ msv_btn_retrench_weakest_zone = {
 msv_btn_freedom_of_seas_declaration = {
 	name = "msv_btn_freedom_of_seas_declaration_name"
 	desc = "msv_btn_freedom_of_seas_declaration_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_international_situations.dds"
 
 	visible = {
 		has_variable = msv_owned_zone_count
@@ -191,6 +196,7 @@ msv_btn_freedom_of_seas_declaration = {
 msv_btn_admiralty_show_of_force = {
 	name = "msv_btn_admiralty_show_of_force_name"
 	desc = "msv_btn_admiralty_show_of_force_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_expeditions.dds"
 
 	visible = {
 		has_port_country = yes

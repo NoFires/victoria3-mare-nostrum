@@ -5,7 +5,7 @@
 # ==============================================================================
 
 je_msv_maritime_sovereignty = {
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/event_icons/msv_sovereignty_crest.png"
 
 	group = je_group_foreign_affairs
 
@@ -20,6 +20,27 @@ je_msv_maritime_sovereignty = {
 	scripted_button = msv_btn_retrench_weakest_zone
 	scripted_button = msv_btn_freedom_of_seas_declaration
 	scripted_button = msv_btn_admiralty_show_of_force
+
+	widget = {
+		gui = "gui/journal_entry_widgets/msv_sovereignty_widgets.gui"
+		name = "widget_msv_hide_default_buttons"
+		container = "custom_widget_container_buttons"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/msv_sovereignty_widgets.gui"
+		name = "widget_msv_admiralty_banner"
+		container = "custom_widget_container_je_icon"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/msv_sovereignty_widgets.gui"
+		name = "widget_msv_admiralty_ledger"
+		container = "custom_widget_container_2"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/msv_sovereignty_widgets.gui"
+		name = "widget_msv_decree_grid"
+		container = "custom_widget_container_3"
+	}
 
 	status_desc = {
 		first_valid = {

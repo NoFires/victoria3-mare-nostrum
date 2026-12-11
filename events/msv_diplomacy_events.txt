@@ -20,7 +20,7 @@ msv_diplomacy.1 = {
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/event_icons/msv_sovereignty_crest.png"
 
 	option = {
 		name = msv_diplomacy.1.a # Stand firm & reinforce naval squadron
@@ -136,7 +136,7 @@ msv_diplomacy.2 = {
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/event_icons/msv_sovereignty_crest.png"
 
 	option = {
 		name = msv_diplomacy.2.a # Vow naval rebuilding & Admiralty reform

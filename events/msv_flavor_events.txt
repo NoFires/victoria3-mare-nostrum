@@ -136,11 +136,11 @@ msv_flavor.3 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_military_parade"
+		texture = "gfx/interface/illustrations/event_images/msv_fleet_review_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/event_icons/msv_sovereignty_crest.png"
 
 	trigger = {
 		has_variable = msv_owned_zone_count
@@ -192,7 +192,7 @@ msv_flavor.4 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_gears_pistons"
+		texture = "gfx/interface/illustrations/event_images/msv_fleet_review_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

@@ -76,7 +76,36 @@ msv_freedom_of_navigation = {
 		}
 	}
 
-	on_entry_into_force = {}
+	on_entry_into_force = {
+		if = {
+			limit = {
+				exists = scope:article_options.first_country
+				exists = scope:article_options.second_country
+			}
+			scope:article_options.first_country = { save_temporary_scope_as = msv_treaty_a }
+			scope:article_options.second_country = { save_temporary_scope_as = msv_treaty_b }
+			every_state_region = {
+				limit = {
+					is_state_region_land = no
+					OR = {
+						AND = {
+							has_variable = msv_owner
+							var:msv_owner ?= scope:msv_treaty_a
+							has_variable = msv_top_challenger
+							var:msv_top_challenger ?= scope:msv_treaty_b
+						}
+						AND = {
+							has_variable = msv_owner
+							var:msv_owner ?= scope:msv_treaty_b
+							has_variable = msv_top_challenger
+							var:msv_top_challenger ?= scope:msv_treaty_a
+						}
+					}
+				}
+				set_variable = { name = msv_tension value = 0 }
+			}
+		}
+	}
 	on_withdrawal = {}
 	on_break = {
 		scope:withdrawing_country = {
@@ -225,7 +254,36 @@ msv_maritime_charter = {
 		}
 	}
 
-	on_entry_into_force = {}
+	on_entry_into_force = {
+		if = {
+			limit = {
+				exists = scope:article_options.source_country
+				exists = scope:article_options.target_country
+			}
+			scope:article_options.source_country = { save_temporary_scope_as = msv_treaty_a }
+			scope:article_options.target_country = { save_temporary_scope_as = msv_treaty_b }
+			every_state_region = {
+				limit = {
+					is_state_region_land = no
+					OR = {
+						AND = {
+							has_variable = msv_owner
+							var:msv_owner ?= scope:msv_treaty_a
+							has_variable = msv_top_challenger
+							var:msv_top_challenger ?= scope:msv_treaty_b
+						}
+						AND = {
+							has_variable = msv_owner
+							var:msv_owner ?= scope:msv_treaty_b
+							has_variable = msv_top_challenger
+							var:msv_top_challenger ?= scope:msv_treaty_a
+						}
+					}
+				}
+				set_variable = { name = msv_tension value = 0 }
+			}
+		}
+	}
 	on_withdrawal = {}
 	on_break = {
 		scope:withdrawing_country = {

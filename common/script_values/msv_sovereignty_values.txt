@@ -205,16 +205,20 @@ msv_country_sea_capacity = {
 		limit = { country_rank >= rank_value:minor_power }
 		add = 1
 	}
-	# Overseas naval base network expands global projection capacity (up to +4)
-	every_scope_state = {
-		limit = {
-			is_coastal = yes
-			OR = {
-				has_building = building_naval_logistics_center
-				has_building = building_naval_fortification
+	# Overseas naval base network expands global projection capacity (strictly capped at +3)
+	add = {
+		value = 0
+		every_scope_state = {
+			limit = {
+				is_coastal = yes
+				OR = {
+					has_building = building_naval_logistics_center
+					has_building = building_naval_fortification
+				}
 			}
+			add = 0.35
 		}
-		add = 0.35
+		max = 3
 	}
 	# Doctrine & technology bonuses
 	if = {

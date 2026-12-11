@@ -1,0 +1,351 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - Victorian Maritime Flavor Events
+# ==============================================================================
+
+namespace = msv_flavor
+
+# 1. Imperial Coaling Stations & Sea-Lane Boom
+msv_flavor.1 = {
+	type = country_event
+	placement = root
+	title = msv_flavor.1.t
+	desc = msv_flavor.1.d
+	flavor = msv_flavor.1.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_steam_ship"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+		has_variable = msv_owned_zone_count
+		var:msv_owned_zone_count >= 2
+		has_variable = msv_has_primary_artery
+		var:msv_has_primary_artery >= 1
+		NOT = { has_variable = msv_flavor_coaling_cd }
+	}
+
+	immediate = {
+		set_variable = { name = msv_flavor_coaling_cd days = 2555 }
+	}
+
+	option = {
+		name = msv_flavor.1.a # Charter imperial steamship & coaling syndicates
+		default_option = yes
+		add_modifier = {
+			name = msv_mod_coaling_network_boom
+			days = 1095
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = msv_ig_merchants_prospering
+				days = 730
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = msv_flavor.1.b # Fortify overseas Admiralty supply depots first
+		add_modifier = {
+			name = msv_mod_cruiser_endurance_trials
+			days = 1095
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = msv_ig_admiralty_elated
+				days = 730
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 2. Maritime Underwriters & Lloyd's Premiums Boom
+msv_flavor.2 = {
+	type = country_event
+	placement = root
+	title = msv_flavor.2.t
+	desc = msv_flavor.2.d
+	flavor = msv_flavor.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+		has_variable = msv_effective_score
+		var:msv_effective_score >= 40
+		NOT = { has_variable = msv_fonop_alert_flag }
+		NOT = { has_variable = msv_flavor_lloyds_cd }
+	}
+
+	immediate = {
+		set_variable = { name = msv_flavor_lloyds_cd days = 2555 }
+	}
+
+	option = {
+		name = msv_flavor.2.a # Back marine underwriting houses with Admiralty charts
+		default_option = yes
+		add_modifier = {
+			name = msv_mod_lloyds_maritime_insurance
+			days = 1095
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = {
+				name = msv_ig_merchants_prospering
+				days = 730
+			}
+		}
+		ai_chance = { base = 65 }
+	}
+
+	option = {
+		name = msv_flavor.2.b # Levy a modest maritime registry stamp duty
+		add_treasury = {
+			value = gdp
+			divide = 400
+			min = 2500
+			max = 60000
+		}
+		add_modifier = {
+			name = msv_mod_merchant_charter_boom
+			days = 730
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+# 3. The Grand Admiralty Review (Flagship & Ship Design Showcase)
+msv_flavor.3 = {
+	type = country_event
+	placement = root
+	title = msv_flavor.3.t
+	desc = msv_flavor.3.d
+	flavor = msv_flavor.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	trigger = {
+		has_variable = msv_owned_zone_count
+		var:msv_owned_zone_count >= 2
+		any_scope_ship = {
+			is_flagship = yes
+		}
+		NOT = { has_variable = msv_flavor_review_cd }
+	}
+
+	immediate = {
+		set_variable = { name = msv_flavor_review_cd days = 3285 }
+	}
+
+	option = {
+		name = msv_flavor.3.a # Stage a grand Spithead-style imperial fleet review
+		default_option = yes
+		add_modifier = {
+			name = msv_mod_grand_admiralty_review
+			days = 1095
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = msv_ig_admiralty_elated
+				days = 1095
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = msv_flavor.3.b # Invite foreign naval attaches to witness our ships
+		add_modifier = {
+			name = msv_mod_freedom_of_seas_declaration
+			days = 730
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 4. Blue-Water Cruiser Endurance Trials (Rewards Good Ship Design Range & Recon)
+msv_flavor.4 = {
+	type = country_event
+	placement = root
+	title = msv_flavor.4.t
+	desc = msv_flavor.4.d
+	flavor = msv_flavor.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_gears_pistons"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	trigger = {
+		has_variable = msv_owned_zone_count
+		var:msv_owned_zone_count >= 1
+		any_scope_fleet = {
+			is_fleet = yes
+			has_ship_outside_max_port_distance = no
+			any_scope_ship = {
+				ship_group = ship_group:ship_group_cruisers
+			}
+		}
+		NOT = { has_variable = msv_flavor_endurance_cd }
+	}
+
+	immediate = {
+		set_variable = { name = msv_flavor_endurance_cd days = 2920 }
+	}
+
+	option = {
+		name = msv_flavor.4.a # Standardize long-range station cruiser specifications
+		default_option = yes
+		add_modifier = {
+			name = msv_mod_cruiser_endurance_trials
+			days = 1095
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = msv_flavor.4.b # Share hull-efficiency patents with domestic shipyards
+		add_modifier = {
+			name = msv_mod_coaling_network_boom
+			days = 1095
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 5. Strained Imperial Lifelines (Overextension Pressure Event)
+msv_flavor.5 = {
+	type = country_event
+	placement = root
+	title = msv_flavor.5.t
+	desc = msv_flavor.5.d
+	flavor = msv_flavor.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	trigger = {
+		has_variable = msv_overextension
+		var:msv_overextension >= 1
+		NOT = { has_variable = msv_flavor_strain_cd }
+	}
+
+	immediate = {
+		set_variable = { name = msv_flavor_strain_cd days = 1825 }
+	}
+
+	option = {
+		name = msv_flavor.5.a # Relinquish our weakest station to consolidate the line
+		default_option = yes
+		msv_relinquish_weakest_zone_effect = yes
+		add_modifier = {
+			name = msv_mod_overextension_retrenchment
+			days = 730
+		}
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = { var:msv_overextension >= 2 }
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = msv_flavor.5.b # Hold every sea lane regardless of Treasury objections
+		add_modifier = {
+			name = msv_mod_fonop_standoff_resolve
+			days = 730
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = msv_ig_merchants_alarmed
+				days = 730
+			}
+		}
+		ai_chance = { base = 45 }
+	}
+}
+
+# 6. Merchant Marine Protection Charter
+msv_flavor.6 = {
+	type = country_event
+	placement = root
+	title = msv_flavor.6.t
+	desc = msv_flavor.6.d
+	flavor = msv_flavor.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	trigger = {
+		has_variable = msv_owned_zone_count
+		var:msv_owned_zone_count >= 1
+		has_variable = msv_contested_count
+		var:msv_contested_count = 0
+		NOT = { has_variable = msv_flavor_charter_cd }
+	}
+
+	immediate = {
+		set_variable = { name = msv_flavor_charter_cd days = 2555 }
+	}
+
+	option = {
+		name = msv_flavor.6.a # Grant merchant syndicates priority naval escort charters
+		default_option = yes
+		add_modifier = {
+			name = msv_mod_merchant_charter_boom
+			days = 1095
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = msv_ig_merchants_prospering
+				days = 730
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = msv_flavor.6.b # Keep Admiralty patrol orders strictly independent
+		add_modifier = {
+			name = msv_mod_grand_admiralty_review
+			days = 730
+		}
+		ai_chance = { base = 40 }
+	}
+}

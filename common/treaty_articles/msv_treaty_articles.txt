@@ -1,0 +1,267 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - Bilateral Maritime Diplomacy Treaties
+# Zero overwrite of vanilla non_piracy_agreement / abandon_piracy.
+# ==============================================================================
+
+# 1. Mutual Freedom of Navigation Pact:
+#    Exempts both powers from FONOP friction in each other's sovereign sea zones,
+#    grants mutual trade synergy, and integrates with maritime peace diplomacy.
+msv_freedom_of_navigation = {
+	kind = mutual
+	cost = 25
+
+	relations_progress_per_day = 0.5
+	relations_improvement_max = 30
+
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/toll_exemption_treaties.dds"
+
+	flags = {
+		show_in_lens
+		can_be_renegotiated
+		friendly
+	}
+
+	usage_limit = once_per_side
+
+	unlocked_by_technologies = {
+		international_relations
+	}
+
+	mutual_modifier = {
+		state_trade_capacity_mult = 0.04
+		country_diplomatic_reputation_add = 5
+	}
+
+	visible = {
+		has_port_country = yes
+		NOT = { is_country_type = decentralized }
+	}
+
+	possible = {
+		has_port_country = yes
+		scope:other_country ?= {
+			has_port_country = yes
+		}
+		OR = {
+			AND = {
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+			}
+			scope:other_country ?= {
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+			}
+		}
+	}
+
+	can_ratify = {
+		NOT = {
+			custom_tooltip = {
+				text = DUPLICATE_ARTICLE_SAME_INPUTS_TREATY
+				scope:first_country = {
+					any_scope_treaty = {
+						binds = scope:second_country
+						hidden_trigger = {
+							OR = {
+								scope:treaty = { is_renegotiation = no }
+								scope:treaty.amended_treaty != this
+							}
+						}
+						any_scope_article = {
+							has_type = msv_freedom_of_navigation
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_entry_into_force = {}
+	on_withdrawal = {}
+	on_break = {
+		scope:withdrawing_country = {
+			change_relations = { country = scope:non_withdrawing_country value = -15 }
+		}
+	}
+
+	ai = {
+		treaty_categories = {
+			trade
+			economy
+		}
+
+		evaluation_chance = {
+			value = 0.03
+			if = {
+				limit = {
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 1
+				}
+				add = 0.05
+			}
+		}
+
+		article_ai_usage = {
+			request
+			offer
+		}
+
+		proposal_weight = {
+			value = 2
+			if = {
+				limit = { has_law_or_variant = law_type:law_free_trade }
+				add = 3
+			}
+			if = {
+				limit = { has_law_or_variant = law_type:law_diplomatic_navy }
+				add = 2
+			}
+		}
+
+		inherent_accept_score = {
+			value = -5
+			if = {
+				limit = { has_law_or_variant = law_type:law_free_trade }
+				add = 15
+			}
+			if = {
+				limit = { has_law_or_variant = law_type:law_diplomatic_navy }
+				add = 10
+			}
+			if = {
+				limit = {
+					has_global_variable = nte_mod_loaded
+					has_variable = gnl_participating_country
+				}
+				add = 10
+			}
+		}
+	}
+}
+
+# 2. Directed Maritime Escort Charter:
+#    A maritime hegemon (source) extends commercial sea-lane protection & FONOP exemption
+#    to a trading partner (target), granting trade efficiency to target & diplomatic clout to source.
+msv_maritime_charter = {
+	kind = directed
+	cost = 25
+
+	relations_progress_per_day = 0.4
+	relations_improvement_max = 25
+
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/transit_rights_treaties.dds"
+
+	flags = {
+		show_in_lens
+		can_be_renegotiated
+		giftable
+		friendly
+	}
+
+	maintenance_paid_by = target_country
+	usage_limit = once_per_side
+
+	unlocked_by_technologies = {
+		international_relations
+	}
+
+	source_modifier = {
+		country_prestige_from_navy_power_projection_mult = 0.04
+		country_influence_add = 25
+	}
+
+	target_modifier = {
+		building_trade_center_throughput_add = 0.06
+		state_trade_capacity_mult = 0.06
+		country_influence_add = -35
+	}
+
+	visible = {
+		has_port_country = yes
+		has_variable = msv_owned_zone_count
+		var:msv_owned_zone_count >= 1
+	}
+
+	possible = {
+		has_port_country = yes
+		has_variable = msv_owned_zone_count
+		var:msv_owned_zone_count >= 1
+		scope:other_country ?= {
+			has_port_country = yes
+		}
+	}
+
+	can_ratify = {
+		NOT = {
+			custom_tooltip = {
+				text = DUPLICATE_ARTICLE_SAME_INPUTS_TREATY
+				scope:source_country = {
+					any_scope_treaty = {
+						binds = scope:target_country
+						hidden_trigger = {
+							OR = {
+								scope:treaty = { is_renegotiation = no }
+								scope:treaty.amended_treaty != this
+							}
+						}
+						any_scope_article = {
+							has_type = msv_maritime_charter
+							source_country = scope:source_country
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_entry_into_force = {}
+	on_withdrawal = {}
+	on_break = {
+		scope:withdrawing_country = {
+			change_relations = { country = scope:non_withdrawing_country value = -10 }
+		}
+	}
+
+	ai = {
+		treaty_categories = {
+			trade
+			economy
+		}
+
+		evaluation_chance = {
+			value = 0.02
+			if = {
+				limit = { country_rank >= rank_value:major_power }
+				add = 0.04
+			}
+		}
+
+		article_ai_usage = {
+			request
+			offer
+		}
+
+		proposal_weight = {
+			value = 2
+		}
+
+		inherent_accept_score = {
+			value = -10
+			if = {
+				limit = {
+					scope:source_country ?= this
+				}
+				add = 12
+			}
+			else = {
+				if = {
+					limit = {
+						navy_size < 25
+						has_port_country = yes
+					}
+					add = 18
+				}
+			}
+		}
+	}
+}

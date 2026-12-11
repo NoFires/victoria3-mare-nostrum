@@ -1,0 +1,306 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - Script Values
+# Blue-Water Ship-Design Weighted Projection, Soft Capacity & Charter Dues
+# ==============================================================================
+
+# Unscaled hull max HP helper (ship scope)
+msv_ship_max_hp = {
+	value = hit_points
+	if = {
+		limit = {
+			hit_points_percent > 0.05
+			hit_points_percent < 0.999
+		}
+		divide = hit_points_percent
+	}
+	round = yes
+}
+
+# Ship-class & design-quality weighted Blue-Water Sea Control score (ship scope)
+# Rewards Capital Ships & Combat Cruisers upgraded in the 10-slot Ship Designer;
+# excludes transports/supply/coastal/submarines and heavily discounts DD/TB to prevent 0-ton spam.
+msv_ship_bluewater_power = {
+	value = 0
+	if = {
+		limit = {
+			NOR = {
+				is_ship_type = ship_type:ship_type_supply_ship
+				is_ship_type = ship_type:ship_type_early_troop_ship
+				is_ship_type = ship_type:ship_type_troop_ship
+				is_ship_type = ship_type:ship_type_monitor
+				is_ship_type = ship_type:ship_type_coastal_defense_ship
+				is_ship_type = ship_type:ship_type_submarine
+			}
+		}
+		if = {
+			limit = { ship_group = ship_group:ship_group_capital_ships }
+			add = power_projection
+			# Design quality bonus: armor belt, hull durability, and weapon/refit value
+			add = {
+				value = armor
+				multiply = 0.65
+				max = 220
+			}
+			add = {
+				value = msv_ship_max_hp
+				divide = 45
+				max = 180
+			}
+			add = {
+				value = ai_ship_value
+				divide = 3000
+				max = 160
+			}
+			if = {
+				limit = { is_flagship = yes }
+				multiply = 1.25
+			}
+		}
+		else_if = {
+			limit = { ship_group = ship_group:ship_group_cruisers }
+			add = {
+				value = power_projection
+				multiply = 0.85
+			}
+			# Cruisers excel at wide sea-lane patrol via speed + armament/hull design
+			add = {
+				value = speed
+				multiply = 14
+				max = 150
+			}
+			add = {
+				value = armor
+				multiply = 0.45
+				max = 120
+			}
+			add = {
+				value = ai_ship_value
+				divide = 3500
+				max = 110
+			}
+			if = {
+				limit = { is_flagship = yes }
+				multiply = 1.20
+			}
+		}
+		else = {
+			# Destroyers & Torpedo Boats: essential screens/ASW, heavily discounted for blue-water claims
+			add = {
+				value = power_projection
+				multiply = 0.12
+				max = 30
+			}
+		}
+		# Damaged ships project proportionally less authority
+		if = {
+			limit = { hit_points_percent < 0.80 }
+			multiply = {
+				value = hit_points_percent
+				min = 0.25
+			}
+		}
+	}
+}
+
+# Fleet-level Blue-Water Sea Control score (military_formation scope)
+# Integrates Ship Designer Recon (detection), Escort Balance (screening), and Endurance (port range).
+msv_fleet_bluewater_power = {
+	value = 0
+	if = {
+		limit = {
+			is_fleet = yes
+			num_ships >= 1
+		}
+		every_scope_ship = {
+			add = msv_ship_bluewater_power
+		}
+		# Reconnaissance & escort screening design bonus (up to +25%)
+		if = {
+			limit = {
+				detection > 0
+				num_ships >= 3
+			}
+			multiply = {
+				value = 1.0
+				add = {
+					value = detection
+					divide = {
+						value = num_ships
+						multiply = 120
+						min = 120
+					}
+					max = 0.18
+				}
+				add = {
+					value = screening
+					divide = {
+						value = num_ships
+						multiply = 200
+						min = 200
+					}
+					max = 0.07
+				}
+				max = 1.25
+			}
+		}
+		# Logistics & Readiness enforcement: out-of-range ships or disorganized fleets lose sea authority
+		if = {
+			limit = { has_ship_outside_max_port_distance = yes }
+			multiply = 0.25
+		}
+		if = {
+			limit = { organization < 0.40 }
+			multiply = 0.25
+		}
+		else_if = {
+			limit = { organization < 0.70 }
+			multiply = 0.70
+		}
+		# Overhaul 10-slot scaling normalization so single-mod and joint-mod thresholds stay balanced
+		if = {
+			limit = { has_global_variable = naval_overhaul_active }
+			multiply = 0.88
+		}
+		round = yes
+	}
+}
+
+# Country soft sea-zone maintenance capacity before super-linear overextension strain (country scope)
+msv_country_sea_capacity = {
+	value = 1
+	# Country rank baseline
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		add = 3
+	}
+	else_if = {
+		limit = { country_rank >= rank_value:major_power }
+		add = 2
+	}
+	else_if = {
+		limit = { country_rank >= rank_value:minor_power }
+		add = 1
+	}
+	# Overseas naval base network expands global projection capacity (up to +4)
+	every_scope_state = {
+		limit = {
+			is_coastal = yes
+			OR = {
+				has_building = building_naval_logistics_center
+				has_building = building_naval_fortification
+			}
+		}
+		add = 0.35
+	}
+	# Doctrine & technology bonuses
+	if = {
+		limit = { has_law_or_variant = law_type:law_professional_navy }
+		add = 1
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_diplomatic_navy }
+		add = 1
+	}
+	if = {
+		limit = { has_technology_researched = sea_lane_strategies }
+		add = 1
+	}
+	if = {
+		limit = { has_technology_researched = dreadnought_tech }
+		add = 1
+	}
+	# NTE global tonnage cap synergy: treaty signatories receive diplomatic efficiency for patrol capacity
+	if = {
+		limit = {
+			has_global_variable = nte_mod_loaded
+			has_variable = gnl_participating_country
+			NOT = { has_variable = nte_global_over_limit_flag }
+		}
+		add = 1
+	}
+	floor = yes
+	min = 1
+	max = 10
+}
+
+# Country overextension count above soft capacity (country scope)
+msv_country_overextension = {
+	value = 0
+	if = {
+		limit = { has_variable = msv_owned_zone_count }
+		add = var:msv_owned_zone_count
+		subtract = msv_country_sea_capacity
+	}
+	min = 0
+	round = yes
+}
+
+# Monthly Maritime Charter & Escort Dues (country scope, modest per node, stacks via network)
+msv_country_monthly_charter_dues = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = msv_effective_score
+			var:msv_effective_score > 0
+			OR = {
+				NOT = { has_variable = msv_posture }
+				var:msv_posture != 1 # Posture 1 = Open Seas (no charter dues)
+			}
+		}
+		# Base modest payout per weighted sovereignty score point (Tier 3 full control ~ 30 pts)
+		add = var:msv_effective_score
+		multiply = 110
+		# Network chaining synergy bonus when controlling 3+ zones
+		if = {
+			limit = {
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 5
+			}
+			multiply = 1.30
+		}
+		else_if = {
+			limit = {
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 3
+			}
+			multiply = 1.15
+		}
+		# Era scaling with global trade expansion
+		if = {
+			limit = { has_technology_researched = dreadnought_tech }
+			multiply = 1.45
+		}
+		else_if = {
+			limit = { has_technology_researched = ironclad_tech }
+			multiply = 1.20
+		}
+		# Posture modifier
+		if = {
+			limit = {
+				has_variable = msv_posture
+				var:msv_posture = 3 # Armed Inspection adds extra escort surcharge
+			}
+			multiply = 1.20
+		}
+		# Hard economic guardrail: never exceed 4% of monthly GDP proxy so it supports navy upkeep without printing infinite cash
+		max = {
+			value = gdp
+			divide = 300
+			min = 1500
+		}
+		round = yes
+	}
+}
+
+# Sovereignty Progress Bar reading (0-100) for Journal Entry
+msv_je_hegemony_bar_value = {
+	value = 0
+	if = {
+		limit = { has_variable = msv_effective_score }
+		add = var:msv_effective_score
+		divide = 1.5
+		max = 100
+		min = 0
+		round = yes
+	}
+}

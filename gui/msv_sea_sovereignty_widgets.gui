@@ -1,0 +1,190 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - Sea Region Sovereignty Panel Card
+# Single clean Victorian card embedded inside gui/sea_region_panel.gui.
+# 100% dynamic via Province.GetStateRegion.MakeScope; strictly observer-safe.
+# ==============================================================================
+
+types msv_sea_sovereignty_types
+{
+	type msv_sea_sovereignty_card = widget {
+		size = { 540 156 }
+
+		vbox = {
+			size = { 100% 100% }
+			margin = { 12 10 }
+			spacing = 6
+			using = entry_bg_fancy
+
+			# Header Row: Title + Sea-Lane Tier Badge
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+
+				textbox = {
+					text = "msv_panel_header"
+					autoresize = yes
+					align = left|nobaseline
+					using = fontsize_large
+					default_format = "#bold"
+				}
+
+				expand = {}
+
+				textbox = {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint(Province.GetStateRegion.MakeScope.Var('msv_tier').GetValue, '(CFixedPoint)3')]"
+					text = "msv_tier_primary_badge"
+					autoresize = yes
+					align = right|nobaseline
+					using = fontsize_medium
+					tooltip = "msv_tier_primary_tt"
+				}
+
+				textbox = {
+					visible = "[EqualTo_CFixedPoint(Province.GetStateRegion.MakeScope.Var('msv_tier').GetValue, '(CFixedPoint)2')]"
+					text = "msv_tier_secondary_badge"
+					autoresize = yes
+					align = right|nobaseline
+					using = fontsize_medium
+					tooltip = "msv_tier_secondary_tt"
+				}
+
+				textbox = {
+					visible = "[LessThanOrEqualTo_CFixedPoint(Province.GetStateRegion.MakeScope.Var('msv_tier').GetValue, '(CFixedPoint)1')]"
+					text = "msv_tier_frontier_badge"
+					autoresize = yes
+					align = right|nobaseline
+					using = fontsize_medium
+					tooltip = "msv_tier_frontier_tt"
+				}
+			}
+
+			divider_clean = {
+				layoutpolicy_horizontal = expanding
+			}
+
+			# Status Row: Sovereign / Claim-in-Progress / International High Seas
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 10
+				visible = "[Province.GetStateRegion.MakeScope.Var('msv_owner').GetCountry.IsValid]"
+
+				tiny_flag = {
+					datacontext = "[Province.GetStateRegion.MakeScope.Var('msv_owner').GetCountry]"
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 2
+
+					textbox = {
+						datacontext = "[Province.GetStateRegion.MakeScope.Var('msv_owner').GetCountry]"
+						raw_text = "[Localize('msv_panel_sovereign_label')] #bold [Country.GetNameNoFlag]#!"
+						autoresize = yes
+						align = left|nobaseline
+						using = fontsize_medium
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 12
+
+						textbox = {
+							raw_text = "[Localize('msv_panel_control_label')] #v [Province.GetStateRegion.MakeScope.Var('msv_control').GetValue|0]%#!"
+							autoresize = yes
+							align = left|nobaseline
+							tooltip = "msv_panel_control_tt"
+						}
+
+						textbox = {
+							raw_text = "[Localize('msv_panel_owner_power_label')] #v [Province.GetStateRegion.MakeScope.Var('msv_owner_power').GetValue|0]#!"
+							autoresize = yes
+							align = left|nobaseline
+							tooltip = "msv_panel_power_tt"
+						}
+
+						textbox = {
+							visible = "[GreaterThan_CFixedPoint(Province.GetStateRegion.MakeScope.Var('msv_fonop_power').GetValue, '(CFixedPoint)0')]"
+							raw_text = "[Localize('msv_panel_fonop_power_label')] #n [Province.GetStateRegion.MakeScope.Var('msv_fonop_power').GetValue|0]#!"
+							autoresize = yes
+							align = left|nobaseline
+							tooltip = "msv_panel_fonop_tt"
+						}
+
+						expand = {}
+					}
+				}
+			}
+
+			# Claim-in-Progress Row (when unowned but actively being claimed)
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 10
+				visible = "[And(Not(Province.GetStateRegion.MakeScope.Var('msv_owner').GetCountry.IsValid), Province.GetStateRegion.MakeScope.Var('msv_claimant').GetCountry.IsValid)]"
+
+				tiny_flag = {
+					datacontext = "[Province.GetStateRegion.MakeScope.Var('msv_claimant').GetCountry]"
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 2
+
+					textbox = {
+						datacontext = "[Province.GetStateRegion.MakeScope.Var('msv_claimant').GetCountry]"
+						raw_text = "[Localize('msv_panel_claiming_label')] #bold [Country.GetNameNoFlag]#! (#v [Province.GetStateRegion.MakeScope.Var('msv_control').GetValue|0]%#!)"
+						autoresize = yes
+						align = left|nobaseline
+						using = fontsize_medium
+					}
+
+					textbox = {
+						raw_text = "[Localize('msv_panel_owner_power_label')] #v [Province.GetStateRegion.MakeScope.Var('msv_owner_power').GetValue|0]#!"
+						autoresize = yes
+						align = left|nobaseline
+						tooltip = "msv_panel_power_tt"
+					}
+				}
+			}
+
+			# Unclaimed High Seas Row
+			textbox = {
+				visible = "[And(Not(Province.GetStateRegion.MakeScope.Var('msv_owner').GetCountry.IsValid), Not(Province.GetStateRegion.MakeScope.Var('msv_claimant').GetCountry.IsValid))]"
+				text = "msv_panel_unclaimed_desc"
+				layoutpolicy_horizontal = expanding
+				max_width = 510
+				autoresize = yes
+				multiline = yes
+				align = left|nobaseline
+			}
+
+			# Observer-Safe Action Buttons Row (Single Dynamic ScriptedGui)
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+				visible = "[And(GetPlayer.IsValid, Not(GetMetaPlayer.IsObserver))]"
+
+				button = {
+					using = default_button_action
+					size = { 246 34 }
+					visible = "[GetScriptedGui('msv_claim_sea_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					enabled = "[GetScriptedGui('msv_claim_sea_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					onclick = "[GetScriptedGui('msv_claim_sea_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					tooltip = "[GetScriptedGui('msv_claim_sea_sgui').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					text = "msv_btn_assert_claim"
+				}
+
+				button = {
+					using = default_button
+					size = { 246 34 }
+					visible = "[GetScriptedGui('msv_relinquish_sea_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					enabled = "[GetScriptedGui('msv_relinquish_sea_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					onclick = "[GetScriptedGui('msv_relinquish_sea_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					tooltip = "msv_btn_relinquish_tt"
+					text = "msv_btn_relinquish_claim"
+				}
+
+				expand = {}
+			}
+		}
+	}
+}

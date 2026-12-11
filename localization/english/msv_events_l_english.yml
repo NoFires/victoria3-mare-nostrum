@@ -1,0 +1,63 @@
+﻿l_english:
+ # Diplomacy & FONOP Crisis Events
+ msv_diplomacy.1.t: "Freedom of Navigation Standoff"
+ msv_diplomacy.1.d: "For months, foreign warships have steamed brazenly back and forth across waters claimed by our Admiralty, refusing to recognize our maritime jurisdiction. Underwriters in our ports are raising premiums as rival flags shadow our patrol squadrons."
+ msv_diplomacy.1.f: "\"The sea is no nation's private estate,\" read the foreign envoy's dispatch. Our Rear-Admiral replied by ordering boilers kept at full steam and main batteries cleared for action."
+ msv_diplomacy.1.a: "Hold the station and reinforce our battle squadrons."
+ msv_diplomacy.1.b: "Offer a diplomatic maritime accommodation to cool tempers."
+ msv_diplomacy.1.c: "Relinquish the contested sea zone before shots are fired."
+
+ msv_diplomacy.2.t: "Loss of a Sovereign Sea Corridor"
+ msv_diplomacy.2.d: "Outmatched on station, our squadrons have been forced to yield command of a strategic sea corridor to a rival naval power. Newspapers in the capital denounce the Admiralty's failure to keep our merchant flag supreme."
+ msv_diplomacy.2.f: "\"A single unguarded chokepoint undoes a decade of dockyard labor,\" warned a furious editorial in the morning gazette."
+ msv_diplomacy.2.a: "Rally the nation behind a resolute Admiralty revival."
+ msv_diplomacy.2.b: "Calm the shipping exchanges and economize on overseas stations."
+
+ msv_diplomacy.3.t: "International Outcry Over High-Seas Seizures"
+ msv_diplomacy.3.d: "Envoys from leading maritime nations have delivered a joint diplomatic protest: our Armed Maritime Inspection squadrons have continued seizing neutral cargoes outside our recognized sovereign waters past the Admiralty's warning period."
+ msv_diplomacy.3.f: "\"Stop-and-search on the open ocean without sovereignty is indistinguishable from privateering,\" the joint memorandum bluntly declared."
+ msv_diplomacy.3.a: "Disavow overzealous captains and revert to Imperial Escort Dues."
+ msv_diplomacy.3.b: "Stand behind our captains regardless of foreign outrage."
+
+ msv_diplomacy.4.t: "Treaty Powers Censure Maritime Monopoly"
+ msv_diplomacy.4.d: "Delegates at the Global Naval Limitation Council have tabled a formal protest accusing our government of exploiting naval treaty parity while monopolizing an excessive share of the world's sovereign sea corridors."
+ msv_diplomacy.4.f: "\"What value has a tonnage treaty,\" asked a rival plenipotentiary, \"if one flag alone claims the oceans through which every signatory must trade?\""
+ msv_diplomacy.4.a: "Relinquish a peripheral sea zone to preserve treaty harmony."
+ msv_diplomacy.4.b: "Defend our imperial lifelines and endure the conference censure."
+
+ # Victorian Maritime Flavor Events
+ msv_flavor.1.t: "Imperial Coaling Stations & Sea-Lane Boom"
+ msv_flavor.1.d: "Secured by our blue-water squadrons along vital trade arteries, steamship companies are rapidly expanding coaling piers, repair basins, and scheduled cargo lines under our flag's protection."
+ msv_flavor.1.f: "\"Where the cruiser patrols, the collier follows; and where the collier anchors, commerce doubles within a season.\""
+ msv_flavor.1.a: "Charter imperial steamship and coaling syndicates."
+ msv_flavor.1.b: "Prioritize Admiralty supply depots and cruiser endurance."
+
+ msv_flavor.2.t: "Marine Underwriters Celebrate Safe Passages"
+ msv_flavor.2.d: "With our primary sea lanes uncontested and shipping losses negligible, marine insurance syndicates are slashing war-risk rates and routing unprecedented freight volumes through our ports."
+ msv_flavor.2.f: "In the great underwriting halls, the bell rang not for lost hulls, but for record quarterly clearings."
+ msv_flavor.2.a: "Share Admiralty hydrographic charts with marine underwriters."
+ msv_flavor.2.b: "Levy a modest registry stamp duty on insured sea-lane cargo."
+
+ msv_flavor.3.t: "The Grand Admiralty Fleet Review"
+ msv_flavor.3.d: "To celebrate our command of sovereign sea lanes, our flagship leads miles of steel and canvas in a grand naval review before Parliament, foreign attaches, and cheering coastal crowds."
+ msv_flavor.3.f: "Line upon line of armored hulls fired a rolling twenty-one-gun salute, reminding every embassy ashore that sea power underpins prosperity."
+ msv_flavor.3.a: "Stage an unforgettable display of blue-water supremacy."
+ msv_flavor.3.b: "Host foreign naval attaches to foster maritime goodwill."
+
+ msv_flavor.4.t: "Blue-Water Cruiser Endurance Trials"
+ msv_flavor.4.d: "Extended patrols across our sovereign sea lanes have put our cruisers' machinery, range, and scouting gear to the ultimate peacetime test—yielding invaluable operational data for our naval architects."
+ msv_flavor.4.f: "\"Speed wins the chase, endurance holds the station, and sharp eyes spot the enemy before his smoke clears the horizon.\""
+ msv_flavor.4.a: "Adopt the new long-range station cruiser standards across the fleet."
+ msv_flavor.4.b: "License our hull and boiler refinements to domestic shipyards."
+
+ msv_flavor.5.t: "Strained Imperial Lifelines"
+ msv_flavor.5.d: "Treasury clerks and Admiralty planners are clashing in Cabinet: maintaining sovereign patrols across so many far-flung sea zones is stretching our coal supply, diplomatic bandwidth, and naval appropriations."
+ msv_flavor.5.f: "\"An empire that defends every reef risks losing the channel at its own doorstep,\" cautioned the Chancellor of the Exchequer."
+ msv_flavor.5.a: "Consolidate our stations and relinquish the weakest sea zone."
+ msv_flavor.5.b: "Refuse to yield an inch of ocean—the flag stays hoisted."
+
+ msv_flavor.6.t: "Merchant Marine Protection Charter"
+ msv_flavor.6.d: "Leading shipping houses have petitioned the Admiralty for formal convoy timetables and commercial escort charters across our quiet sovereign sea corridors, promising brisker exports in return."
+ msv_flavor.6.f: "\"Give our captains certainty on the open sea, and we shall fill every warehouse from the docks to the railhead.\""
+ msv_flavor.6.a: "Grant formal merchant escort charters across our sea lanes."
+ msv_flavor.6.b: "Keep naval deployments strictly under independent Admiralty command."

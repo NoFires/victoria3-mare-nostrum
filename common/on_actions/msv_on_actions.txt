@@ -1,0 +1,120 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - On Actions & Lifecycle Self-Healing
+# Appends ONLY to Vanilla on_actions lists (zero effect-block overwrite).
+# Dispatches naval-mission checks to hidden events/msv_engine_events.txt.
+# ==============================================================================
+
+on_game_started_after_lobby = {
+	on_actions = {
+		msv_startup_action
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		msv_monthly_global_action
+	}
+}
+
+on_yearly_pulse = {
+	on_actions = {
+		msv_yearly_global_action
+	}
+}
+
+on_monthly_pulse_country = {
+	random_events = {
+		chance_to_happen = 8
+		100 = 0
+		6 = msv_flavor.1
+		6 = msv_flavor.2
+		5 = msv_flavor.3
+		5 = msv_flavor.4
+		6 = msv_flavor.5
+		5 = msv_flavor.6
+	}
+}
+
+# Lifecycle Self-Healing Hooks (Loss of Ports, Subject Status, War End)
+on_state_owner_change = {
+	on_actions = {
+		msv_check_landlocked_cleanup
+	}
+}
+
+on_become_subject = {
+	on_actions = {
+		msv_check_subject_cleanup
+	}
+}
+
+on_war_end = {
+	on_actions = {
+		msv_post_war_tension_relief
+	}
+}
+
+msv_startup_action = {
+	effect = {
+		msv_init_global_system = yes
+	}
+}
+
+msv_monthly_global_action = {
+	effect = {
+		random_country = {
+			limit = { is_country_alive = yes }
+			trigger_event = { id = msv_engine.1 }
+		}
+	}
+}
+
+msv_yearly_global_action = {
+	effect = {
+		msv_yearly_maintenance_and_telemetry = yes
+	}
+}
+
+msv_check_landlocked_cleanup = {
+	effect = {
+		if = {
+			limit = {
+				exists = owner
+				owner = {
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 1
+					has_port_country = no
+				}
+			}
+			owner = {
+				msv_release_all_country_zones_effect = yes
+			}
+		}
+	}
+}
+
+msv_check_subject_cleanup = {
+	effect = {
+		if = {
+			limit = {
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+				has_port_country = no
+			}
+			msv_release_all_country_zones_effect = yes
+		}
+	}
+}
+
+msv_post_war_tension_relief = {
+	effect = {
+		every_state_region = {
+			limit = {
+				is_state_region_land = no
+				has_variable = msv_tension
+				var:msv_tension > 30
+			}
+			set_variable = { name = msv_tension value = 20 }
+		}
+	}
+}

@@ -1,0 +1,268 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - Diplomatic & FONOP Crisis Events
+# ==============================================================================
+
+namespace = msv_diplomacy
+
+# 1. Freedom of Navigation Standoff (FONOP Crisis)
+# Triggered when a defiant foreign blue-water fleet sustains presence in our claimed sea zone
+msv_diplomacy.1 = {
+	type = country_event
+	placement = root
+	title = msv_diplomacy.1.t
+	desc = msv_diplomacy.1.d
+	flavor = msv_diplomacy.1.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_naval_battle"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	option = {
+		name = msv_diplomacy.1.a # Stand firm & reinforce naval squadron
+		default_option = yes
+		add_modifier = {
+			name = msv_mod_fonop_standoff_resolve
+			days = 730
+		}
+		if = {
+			limit = {
+				has_variable = msv_last_fonop_rival
+				var:msv_last_fonop_rival ?= { is_country_alive = yes }
+			}
+			var:msv_last_fonop_rival = {
+				change_relations = { country = root value = -20 }
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = msv_ig_admiralty_elated
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = msv_diplomacy.1.b # Offer diplomatic compromise & ease sea-lane friction
+		add_modifier = {
+			name = msv_mod_freedom_of_seas_declaration
+			days = 730
+		}
+		if = {
+			limit = {
+				has_variable = msv_last_fonop_rival
+				var:msv_last_fonop_rival ?= { is_country_alive = yes }
+			}
+			var:msv_last_fonop_rival = {
+				change_relations = { country = root value = 15 }
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = msv_ig_admiralty_aggrieved
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						has_law_or_variant = law_type:law_free_trade
+					}
+				}
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = msv_diplomacy.1.c # Withdraw claim to avoid wider entanglement
+		if = {
+			limit = {
+				exists = scope:msv_crisis_sea
+				scope:msv_crisis_sea = {
+					has_variable = msv_owner
+					var:msv_owner ?= root
+				}
+			}
+			scope:msv_crisis_sea = {
+				msv_clear_sea_region_state = yes
+			}
+		}
+		add_modifier = {
+			name = msv_mod_fonop_humiliation
+			days = 730
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						scaled_debt >= 0.30
+					}
+				}
+				add = 40
+			}
+		}
+	}
+}
+
+# 2. Loss of Strategic Sea Zone Shock
+msv_diplomacy.2 = {
+	type = country_event
+	placement = root
+	title = msv_diplomacy.2.t
+	desc = msv_diplomacy.2.d
+	flavor = msv_diplomacy.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	option = {
+		name = msv_diplomacy.2.a # Vow naval rebuilding & Admiralty reform
+		default_option = yes
+		add_modifier = {
+			name = msv_mod_fonop_standoff_resolve
+			days = 730
+		}
+		add_modifier = {
+			name = msv_mod_insurance_panic
+			days = 365
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = msv_ig_admiralty_aggrieved
+				days = 730
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = msv_diplomacy.2.b # Reassure maritime underwriters & retrench fleet spending
+		add_modifier = {
+			name = msv_mod_overextension_retrenchment
+			days = 730
+		}
+		add_modifier = {
+			name = msv_mod_fonop_humiliation
+			days = 730
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 3. Unlawful High-Seas Seizure Protest (Armed Inspection OOB Violation)
+msv_diplomacy.3 = {
+	type = country_event
+	placement = root
+	title = msv_diplomacy.3.t
+	desc = msv_diplomacy.3.d
+	flavor = msv_diplomacy.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	option = {
+		name = msv_diplomacy.3.a # Disavow overzealous captains & step down to Escort Dues
+		default_option = yes
+		set_variable = { name = msv_posture value = 2 }
+		msv_clear_country_posture_modifiers = yes
+		add_modifier = { name = msv_posture_charter_dues }
+		change_infamy = 3
+		ai_chance = { base = 80 }
+	}
+
+	option = {
+		name = msv_diplomacy.3.b # Defend our captains' right of search on the high seas
+		change_infamy = 8
+		add_modifier = {
+			name = msv_mod_unlawful_seizure_censure
+			days = 1095
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# 4. NTE Soft-Compat Event: International Conference Censure of Maritime Monopoly
+msv_diplomacy.4 = {
+	type = country_event
+	placement = root
+	title = msv_diplomacy.4.t
+	desc = msv_diplomacy.4.d
+	flavor = msv_diplomacy.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	option = {
+		name = msv_diplomacy.4.a # Relinquish peripheral sea zone to uphold treaty concord
+		default_option = yes
+		msv_relinquish_weakest_zone_effect = yes
+		add_modifier = {
+			name = msv_mod_freedom_of_seas_declaration
+			days = 730
+		}
+		ai_chance = {
+			base = 65
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_diplomatic_navy }
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = msv_diplomacy.4.b # Retain global sea corridors & absorb diplomatic censure
+		change_infamy = 4
+		add_modifier = {
+			name = msv_mod_treaty_monopoly_censure
+			days = 1095
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = msv_ig_admiralty_elated
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 30
+			}
+		}
+	}
+}

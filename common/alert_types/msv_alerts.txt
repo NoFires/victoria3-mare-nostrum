@@ -1,0 +1,38 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - Top-Bar Alerts
+# ==============================================================================
+
+msv_zone_contested_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/naval_hostilities.dds"
+	open_panel = journal
+	type = alert
+	color = yellow
+
+	valid = {
+		has_variable = msv_fonop_alert_flag
+	}
+}
+
+msv_overextension_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/critical_supply_network.dds"
+	open_panel = journal
+	type = important_action
+
+	valid = {
+		has_variable = msv_overextension
+		var:msv_overextension >= 1
+	}
+}
+
+msv_inspection_oob_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/treaty_non_fulfillment.dds"
+	open_panel = military
+	type = angry_important_action
+
+	valid = {
+		has_variable = msv_oob_inspection_flag
+	}
+}

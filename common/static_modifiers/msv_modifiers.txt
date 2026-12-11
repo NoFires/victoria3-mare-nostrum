@@ -1,0 +1,201 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - Static Modifiers
+# Scheme A: Peacetime Blue-Water Dividends + Super-Linear Overextension + Flavor
+# ==============================================================================
+
+# Peacetime Maritime Sovereignty Hegemony Tiers (driven by weighted sea-node network)
+msv_hegemony_tier_1 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_trade_capacity_mult = 0.04
+	building_trade_center_throughput_add = 0.03
+	country_prestige_from_navy_power_projection_mult = 0.05
+}
+
+msv_hegemony_tier_2 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_trade_capacity_mult = 0.08
+	state_trade_advantage_mult = 0.04
+	building_trade_center_throughput_add = 0.06
+	building_port_throughput_add = 0.04
+	country_prestige_from_navy_power_projection_mult = 0.10
+}
+
+msv_hegemony_tier_3 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_trade_capacity_mult = 0.12
+	state_trade_advantage_mult = 0.08
+	building_trade_center_throughput_add = 0.09
+	building_port_throughput_add = 0.08
+	country_prestige_from_navy_power_projection_mult = 0.15
+	country_influence_mult = 0.05
+}
+
+msv_hegemony_tier_4 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_trade_capacity_mult = 0.16
+	state_trade_advantage_mult = 0.12
+	building_trade_center_throughput_add = 0.12
+	building_port_throughput_add = 0.12
+	country_prestige_from_navy_power_projection_mult = 0.22
+	country_influence_mult = 0.08
+}
+
+msv_hegemony_tier_5 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_trade_capacity_mult = 0.20
+	state_trade_advantage_mult = 0.15
+	building_trade_center_throughput_add = 0.15
+	building_port_throughput_add = 0.15
+	country_prestige_from_navy_power_projection_mult = 0.30
+	country_influence_mult = 0.12
+}
+
+# Super-Linear Maritime Overextension Strain (prevents 1836 Britain global monopoly snowball)
+msv_overextension_tier_1 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_influence_mult = -0.10
+	country_navy_goods_cost_mult = 0.08
+	country_bureaucracy_mult = -0.03
+}
+
+msv_overextension_tier_2 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_influence_mult = -0.22
+	country_navy_goods_cost_mult = 0.18
+	country_bureaucracy_mult = -0.07
+	country_infamy_decay_mult = -0.10
+}
+
+msv_overextension_tier_3 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_influence_mult = -0.38
+	country_navy_goods_cost_mult = 0.32
+	country_bureaucracy_mult = -0.12
+	country_infamy_decay_mult = -0.20
+	country_diplomatic_reputation_add = -10
+}
+
+# Admiralty Posture Modifiers
+msv_posture_open_seas = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_diplomatic_reputation_add = 10
+	country_infamy_decay_mult = 0.10
+	state_trade_advantage_mult = 0.05
+}
+
+msv_posture_charter_dues = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	building_trade_center_throughput_add = 0.04
+	country_influence_add = -25
+}
+
+msv_posture_armed_inspection = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds"
+	country_navy_goods_cost_mult = 0.06
+	country_diplomatic_reputation_add = -8
+	country_infamy_decay_mult = -0.10
+}
+
+# Diplomatic, FONOP & Flavor Event Modifiers
+msv_mod_fonop_standoff_resolve = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	ship_readiness_gain_mult = 0.10
+	country_prestige_from_navy_power_projection_mult = 0.12
+	country_navy_goods_cost_mult = 0.05
+}
+
+msv_mod_fonop_humiliation = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_prestige_mult = -0.08
+	country_prestige_from_navy_power_projection_mult = -0.15
+}
+
+msv_mod_freedom_of_seas_declaration = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_diplomatic_reputation_add = 15
+	country_infamy_decay_mult = 0.15
+	state_trade_capacity_mult = 0.06
+	country_prestige_from_navy_power_projection_mult = -0.08
+}
+
+msv_mod_coaling_network_boom = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
+	building_port_throughput_add = 0.12
+	building_shipyard_throughput_add = 0.10
+	ship_supply_efficiency_mult = 0.10
+}
+
+msv_mod_lloyds_maritime_insurance = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	building_trade_center_throughput_add = 0.10
+	state_trade_capacity_mult = 0.08
+	country_prestige_mult = 0.04
+}
+
+msv_mod_insurance_panic = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
+	building_trade_center_throughput_add = -0.10
+	state_trade_capacity_mult = -0.08
+}
+
+msv_mod_grand_admiralty_review = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
+	country_prestige_mult = 0.06
+	country_prestige_from_navy_power_projection_mult = 0.15
+	ship_readiness_gain_mult = 0.08
+}
+
+msv_mod_cruiser_endurance_trials = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
+	ship_movement_speed_mult = 0.06
+	ship_detection_add = 6
+	ship_supply_efficiency_mult = 0.10
+}
+
+msv_mod_overextension_retrenchment = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_navy_goods_cost_mult = -0.10
+	country_influence_mult = 0.08
+}
+
+msv_mod_unlawful_seizure_censure = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_diplomatic_reputation_add = -18
+	country_infamy_decay_mult = -0.25
+	state_trade_advantage_mult = -0.10
+}
+
+msv_mod_treaty_monopoly_censure = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_diplomatic_reputation_add = -12
+	country_influence_mult = -0.10
+	state_trade_capacity_mult = -0.08
+}
+
+msv_mod_merchant_charter_boom = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	state_trade_capacity_mult = 0.10
+	state_trade_advantage_mult = 0.06
+	country_influence_add = -30
+}
+
+# Interest Group Scoped Reactions
+msv_ig_admiralty_elated = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds"
+	interest_group_approval_add = 3
+}
+
+msv_ig_admiralty_aggrieved = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	interest_group_approval_add = -3
+}
+
+msv_ig_merchants_prospering = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	interest_group_approval_add = 3
+}
+
+msv_ig_merchants_alarmed = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
+	interest_group_approval_add = -3
+}

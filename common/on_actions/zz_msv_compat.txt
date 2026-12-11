@@ -1,0 +1,32 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - 3-Mod Unidirectional Pub/Sub Compat Bus
+# Reads ONLY public variables from Iron & Steam Naval Overhaul (naval_overhaul_active)
+# and Naval Treaty Expanded (nte_mod_loaded, gnl_formed, gnl_participating_country).
+# Zero cross-mod hard modifier references; Absent = No-Op in any load order.
+# ==============================================================================
+
+on_monthly_pulse_country = {
+	on_actions = {
+		msv_compat_monthly_country_pulse
+	}
+}
+
+msv_compat_monthly_country_pulse = {
+	effect = {
+		# NTE Soft-Compat Synergy: Treaty Censure of Maritime Monopoly
+		# If a Global Naval Limitation Treaty signatory hoards excessive sea zones (overextended >= 2),
+		# trigger an international conference diplomatic pressure event (with 5-year cooldown).
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				has_global_variable = gnl_formed
+				has_variable = gnl_participating_country
+				has_variable = msv_overextension
+				var:msv_overextension >= 2
+				NOT = { has_variable = msv_nte_censure_cd }
+			}
+			set_variable = { name = msv_nte_censure_cd days = 1825 }
+			trigger_event = { id = msv_diplomacy.4 days = 3 }
+		}
+	}
+}

@@ -1,0 +1,8 @@
+﻿colors = {
+	msv_sovereign_blue = rgb{ 28 96 168 }
+	msv_contested_amber = rgb{ 214 148 34 }
+	msv_rival_crimson = rgb{ 176 46 52 }
+	msv_exempt_teal = rgb{ 42 152 138 }
+	msv_fonop_violet = rgb{ 138 66 178 }
+	msv_high_seas_slate = rgb{ 84 102 120 }
+}

@@ -1,0 +1,77 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - Optional High-Risk Aggressive Mission
+# Standalone mission: NEVER overwrites vanilla naval_mission_type_piracy or privateer.
+# Requires ep2_content DLC, active Armed Inspection posture, and an assigned commander
+# (prevents commanderless 6.7x bypass; avoids negative capacity mults broken by pirate traits).
+# ==============================================================================
+
+msv_naval_mission_armed_inspection = {
+	icon = "gfx/interface/icons/commander_order_icons/escort_convoys.dds"
+	map_texture = "gfx/map/map_painting/naval_missions_map_patterns/naval_mission_piracy.dds"
+	clicksound = "event:/SFX/UI/NavalBattle/Missions/naval_mission_piracy"
+
+	piracy = yes
+	piracy_targets = { non_allies }
+	ai_will_cancel_for_transportation = yes
+	experience = 2
+
+	command_modifier = {
+		ship_detection_add = 6
+		ship_visibility_add = 4
+	}
+
+	potential = {
+		has_dlc_feature = ep2_content
+		owner ?= {
+			has_port_country = yes
+			has_variable = msv_owned_zone_count
+			var:msv_owned_zone_count >= 1
+			NOT = {
+				any_scope_treaty = {
+					any_scope_article = {
+						has_type = abandon_piracy
+						source_country ?= root.owner
+					}
+				}
+			}
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = msv_mission_need_commander_tt
+			exists = commander
+		}
+		custom_tooltip = {
+			text = msv_mission_need_posture_tt
+			owner ?= { msv_can_run_armed_inspection = yes }
+		}
+		custom_tooltip = {
+			text = msv_mission_need_range_tt
+			has_ship_outside_max_port_distance = no
+		}
+	}
+
+	ai_will_do = {
+		exists = commander
+		owner ?= {
+			msv_can_run_armed_inspection = yes
+			is_at_war = no
+			infamy < 25
+		}
+	}
+
+	ai_weight = {
+		value = 0
+		if = {
+			limit = {
+				owner ?= {
+					msv_can_run_armed_inspection = yes
+					is_at_war = no
+					infamy < 20
+				}
+			}
+			add = 15
+		}
+	}
+}

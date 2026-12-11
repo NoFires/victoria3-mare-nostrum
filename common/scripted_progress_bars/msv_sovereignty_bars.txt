@@ -1,0 +1,13 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - Progress Bars
+# ==============================================================================
+
+msv_hegemony_progress_bar = {
+	name = "msv_hegemony_progress_bar_name"
+	desc = "msv_hegemony_progress_bar_desc"
+	default_green = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}

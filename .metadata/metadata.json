@@ -1,0 +1,12 @@
+{
+  "name" : "Mare Nostrum: Maritime Sovereignty",
+  "id" : "mare_nostrum_maritime_sovereignty",
+  "version" : "0.1.0",
+  "supported_game_version" : "1.15.*",
+  "short_description" : "Dynamic global maritime sovereignty, blue-water fleet control, sea-lane commerce dividends, FONOP counterplay, and soft-compat integration with Iron & Steam: Naval Overhaul and Naval Treaty Expanded.",
+  "tags" : [ "Gameplay", "Military", "Economy", "Diplomacy" ],
+  "relationships" : [],
+  "game_custom_data" : {
+    "multiplayer_synchronized" : true
+  }
+}

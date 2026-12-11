@@ -1,0 +1,109 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - Scripted Triggers
+# Zero has_naval_mission_in_region references here (engine initializes
+# CNavalMissionTypeDatabase after scripted_guis / scripted_effects).
+# ==============================================================================
+
+msv_is_naval_power_eligible = {
+	is_country_alive = yes
+	NOT = { is_country_type = decentralized }
+	has_port_country = yes
+	navy_size >= 8
+}
+
+# Checks if THIS country is exempt from FONOP / friction in scope:cur_owner's sovereign waters
+msv_is_exempt_from_owner = {
+	OR = {
+		this = scope:cur_owner
+		is_subject_of = scope:cur_owner
+		scope:cur_owner = { is_subject_of = prev }
+		is_in_same_power_bloc = scope:cur_owner
+		has_treaty_alliance_with = { TARGET = scope:cur_owner }
+		has_treaty_defensive_pact_with = { TARGET = scope:cur_owner }
+		any_scope_treaty = {
+			binds = scope:cur_owner
+			any_scope_article = {
+				OR = {
+					has_type = msv_freedom_of_navigation
+					has_type = msv_maritime_charter
+				}
+			}
+		}
+	}
+}
+
+# Checks if scope:cur_owner owns an adjacent coastal state with a Naval Base next to scope:cur_sea (state_region)
+msv_has_nearby_naval_base = {
+	scope:cur_sea = {
+		any_neighbouring_state = {
+			owner ?= scope:cur_owner
+			OR = {
+				has_building = building_naval_logistics_center
+				has_building = building_naval_fortification
+			}
+		}
+	}
+}
+
+# O(1) UI check for asserting or contesting sovereignty over scope:sea_sr (state_region)
+# Uses msv_present_countries refreshed weekly & on startup by events/msv_engine_events.txt.
+msv_can_claim_sea_region_ui = {
+	msv_is_naval_power_eligible = yes
+	is_at_war = no
+	NOT = { has_variable = msv_claim_action_cd }
+	scope:sea_sr = {
+		is_state_region_land = no
+		NOT = {
+			AND = {
+				has_variable = msv_owner
+				var:msv_owner ?= root
+			}
+		}
+		NOT = {
+			AND = {
+				has_variable = msv_claimant
+				var:msv_claimant ?= root
+			}
+		}
+		NOT = {
+			AND = {
+				has_variable = msv_ban_country
+				var:msv_ban_country ?= root
+			}
+		}
+	}
+	custom_tooltip = {
+		text = msv_claim_need_fleet_on_station_tt
+		scope:sea_sr = {
+			is_target_in_variable_list = {
+				name = msv_present_countries
+				target = root
+			}
+		}
+	}
+}
+
+msv_can_relinquish_sea_region = {
+	scope:sea_sr = {
+		is_state_region_land = no
+		OR = {
+			AND = {
+				has_variable = msv_owner
+				var:msv_owner ?= root
+			}
+			AND = {
+				has_variable = msv_claimant
+				var:msv_claimant ?= root
+			}
+		}
+	}
+}
+
+# Checks if country has at least one sovereign sea zone & enabled Armed Inspection posture
+msv_can_run_armed_inspection = {
+	has_dlc_feature = ep2_content
+	has_variable = msv_owned_zone_count
+	var:msv_owned_zone_count >= 1
+	has_variable = msv_posture
+	var:msv_posture = 3
+}

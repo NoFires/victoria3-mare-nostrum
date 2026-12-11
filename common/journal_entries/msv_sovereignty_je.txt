@@ -1,0 +1,200 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - Admiralty Maritime Sovereignty Journal
+# Zero clutter for landlocked / small-navy casual nations: activates only for
+# naval powers (navy_size >= 10) or nations holding sovereign sea zones.
+# ==============================================================================
+
+je_msv_maritime_sovereignty = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	group = je_group_foreign_affairs
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = msv_hegemony_progress_bar
+	scripted_button = msv_btn_posture_charter_dues
+	scripted_button = msv_btn_posture_open_seas
+	scripted_button = msv_btn_posture_armed_inspection
+	scripted_button = msv_btn_retrench_weakest_zone
+	scripted_button = msv_btn_freedom_of_seas_declaration
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_msv_status_overextended
+				trigger = {
+					has_variable = msv_overextension
+					var:msv_overextension >= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_msv_status_contested
+				trigger = {
+					has_variable = msv_fonop_alert_flag
+				}
+			}
+			triggered_desc = {
+				desc = je_msv_status_armed_inspection
+				trigger = {
+					has_variable = msv_posture
+					var:msv_posture = 3
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_msv_status_active_hegemony
+				trigger = {
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_msv_status_ready
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
+
+	map_color = {
+		if = {
+			limit = {
+				owner ?= {
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 3
+				}
+			}
+			value = "msv_sovereign_blue"
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 1
+				}
+			}
+			value = "msv_exempt_teal"
+		}
+	}
+
+	map_color_second = {
+		if = {
+			limit = {
+				owner ?= {
+					has_variable = msv_fonop_alert_flag
+				}
+			}
+			value = "msv_contested_amber"
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					has_variable = msv_overextension
+					var:msv_overextension >= 1
+				}
+			}
+			value = "msv_rival_crimson"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				owner ?= {
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 3
+				}
+			}
+			custom_tooltip_no_bullet = "msv_map_tt_hegemon"
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					has_variable = msv_owned_zone_count
+					var:msv_owned_zone_count >= 1
+				}
+			}
+			custom_tooltip_no_bullet = "msv_map_tt_regional"
+		}
+		if = {
+			limit = {
+				owner ?= { has_variable = msv_fonop_alert_flag }
+			}
+			custom_tooltip_no_bullet = "msv_map_tt_contested"
+		}
+	}
+
+	is_shown_when_inactive = {
+		has_port_country = yes
+		NOT = { is_country_type = decentralized }
+		navy_size >= 8
+	}
+
+	possible = {
+		has_port_country = yes
+		NOT = { is_country_type = decentralized }
+		OR = {
+			navy_size >= 10
+			AND = {
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_variable = msv_posture } }
+			set_variable = { name = msv_posture value = 2 }
+		}
+		if = {
+			limit = { NOT = { has_variable = msv_owned_zone_count } }
+			set_variable = { name = msv_owned_zone_count value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_variable = msv_effective_score } }
+			set_variable = { name = msv_effective_score value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_variable = msv_monthly_dues } }
+			set_variable = { name = msv_monthly_dues value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_variable = msv_capacity } }
+			set_variable = { name = msv_capacity value = msv_country_sea_capacity }
+		}
+		if = {
+			limit = { NOT = { has_variable = msv_overextension } }
+			set_variable = { name = msv_overextension value = 0 }
+		}
+		scope:journal_entry = {
+			set_bar_progress = {
+				value = ROOT.msv_je_hegemony_bar_value
+				name = msv_hegemony_progress_bar
+			}
+		}
+	}
+
+	on_weekly_pulse = {
+		effect = {
+			trigger_event = { id = msv_engine.3 }
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			scope:journal_entry = {
+				set_bar_progress = {
+					value = ROOT.msv_je_hegemony_bar_value
+					name = msv_hegemony_progress_bar
+				}
+			}
+		}
+	}
+
+	weight = 120
+}

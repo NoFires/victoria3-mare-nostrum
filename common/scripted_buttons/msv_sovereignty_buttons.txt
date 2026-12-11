@@ -1,0 +1,162 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (msv_) - Journal Entry Scripted Buttons
+# ==============================================================================
+
+msv_btn_posture_open_seas = {
+	name = "msv_btn_posture_open_seas_name"
+	desc = "msv_btn_posture_open_seas_desc"
+
+	visible = {
+		has_port_country = yes
+	}
+
+	possible = {
+		has_variable = msv_owned_zone_count
+		var:msv_owned_zone_count >= 1
+		NOT = {
+			AND = {
+				has_variable = msv_posture
+				var:msv_posture = 1
+			}
+		}
+	}
+
+	effect = {
+		set_variable = { name = msv_posture value = 1 }
+		msv_clear_country_posture_modifiers = yes
+		add_modifier = { name = msv_posture_open_seas }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+msv_btn_posture_charter_dues = {
+	name = "msv_btn_posture_charter_dues_name"
+	desc = "msv_btn_posture_charter_dues_desc"
+
+	visible = {
+		has_port_country = yes
+	}
+
+	possible = {
+		has_variable = msv_owned_zone_count
+		var:msv_owned_zone_count >= 1
+		NOT = {
+			AND = {
+				has_variable = msv_posture
+				var:msv_posture = 2
+			}
+		}
+	}
+
+	effect = {
+		set_variable = { name = msv_posture value = 2 }
+		msv_clear_country_posture_modifiers = yes
+		add_modifier = { name = msv_posture_charter_dues }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+msv_btn_posture_armed_inspection = {
+	name = "msv_btn_posture_armed_inspection_name"
+	desc = "msv_btn_posture_armed_inspection_desc"
+
+	visible = {
+		has_dlc_feature = ep2_content
+		has_port_country = yes
+	}
+
+	possible = {
+		has_dlc_feature = ep2_content
+		has_variable = msv_owned_zone_count
+		var:msv_owned_zone_count >= 1
+		NOT = {
+			AND = {
+				has_variable = msv_posture
+				var:msv_posture = 3
+			}
+		}
+	}
+
+	effect = {
+		set_variable = { name = msv_posture value = 3 }
+		msv_clear_country_posture_modifiers = yes
+		add_modifier = { name = msv_posture_armed_inspection }
+		change_infamy = 2
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+msv_btn_retrench_weakest_zone = {
+	name = "msv_btn_retrench_weakest_zone_name"
+	desc = "msv_btn_retrench_weakest_zone_desc"
+
+	visible = {
+		has_variable = msv_owned_zone_count
+		var:msv_owned_zone_count >= 1
+	}
+
+	possible = {
+		has_variable = msv_owned_zone_count
+		var:msv_owned_zone_count >= 1
+	}
+
+	effect = {
+		msv_relinquish_weakest_zone_effect = yes
+		add_modifier = {
+			name = msv_mod_overextension_retrenchment
+			days = 365
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+msv_btn_freedom_of_seas_declaration = {
+	name = "msv_btn_freedom_of_seas_declaration_name"
+	desc = "msv_btn_freedom_of_seas_declaration_desc"
+
+	visible = {
+		has_variable = msv_owned_zone_count
+		var:msv_owned_zone_count >= 1
+	}
+
+	possible = {
+		NOT = { has_variable = msv_fots_declaration_cd }
+		has_variable = msv_owned_zone_count
+		var:msv_owned_zone_count >= 1
+	}
+
+	effect = {
+		set_variable = { name = msv_fots_declaration_cd days = 1825 }
+		set_variable = { name = msv_posture value = 1 }
+		msv_clear_country_posture_modifiers = yes
+		add_modifier = { name = msv_posture_open_seas }
+		add_modifier = {
+			name = msv_mod_freedom_of_seas_declaration
+			days = 1095
+		}
+		every_state_region = {
+			limit = {
+				is_state_region_land = no
+				has_variable = msv_owner
+				var:msv_owner ?= root
+			}
+			set_variable = { name = msv_tension value = 0 }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}

@@ -13,6 +13,10 @@ msv_btn_posture_open_seas = {
 	possible = {
 		has_variable = msv_owned_zone_count
 		var:msv_owned_zone_count >= 1
+		custom_tooltip = {
+			text = msv_posture_cd_tt
+			NOT = { has_variable = msv_posture_change_cd }
+		}
 		NOT = {
 			AND = {
 				has_variable = msv_posture
@@ -23,6 +27,7 @@ msv_btn_posture_open_seas = {
 
 	effect = {
 		set_variable = { name = msv_posture value = 1 }
+		set_variable = { name = msv_posture_change_cd days = 180 }
 		msv_clear_country_posture_modifiers = yes
 		add_modifier = { name = msv_posture_open_seas }
 	}
@@ -43,6 +48,10 @@ msv_btn_posture_charter_dues = {
 	possible = {
 		has_variable = msv_owned_zone_count
 		var:msv_owned_zone_count >= 1
+		custom_tooltip = {
+			text = msv_posture_cd_tt
+			NOT = { has_variable = msv_posture_change_cd }
+		}
 		NOT = {
 			AND = {
 				has_variable = msv_posture
@@ -53,6 +62,7 @@ msv_btn_posture_charter_dues = {
 
 	effect = {
 		set_variable = { name = msv_posture value = 2 }
+		set_variable = { name = msv_posture_change_cd days = 180 }
 		msv_clear_country_posture_modifiers = yes
 		add_modifier = { name = msv_posture_charter_dues }
 	}
@@ -75,6 +85,10 @@ msv_btn_posture_armed_inspection = {
 		has_dlc_feature = ep2_content
 		has_variable = msv_owned_zone_count
 		var:msv_owned_zone_count >= 1
+		custom_tooltip = {
+			text = msv_posture_cd_tt
+			NOT = { has_variable = msv_posture_change_cd }
+		}
 		NOT = {
 			AND = {
 				has_variable = msv_posture
@@ -85,6 +99,7 @@ msv_btn_posture_armed_inspection = {
 
 	effect = {
 		set_variable = { name = msv_posture value = 3 }
+		set_variable = { name = msv_posture_change_cd days = 180 }
 		msv_clear_country_posture_modifiers = yes
 		add_modifier = { name = msv_posture_armed_inspection }
 		change_infamy = 2
@@ -107,14 +122,25 @@ msv_btn_retrench_weakest_zone = {
 	possible = {
 		has_variable = msv_owned_zone_count
 		var:msv_owned_zone_count >= 1
+		custom_tooltip = {
+			text = msv_retrench_cd_tt
+			NOT = { has_variable = msv_retrench_cd }
+		}
 	}
 
 	effect = {
-		msv_relinquish_weakest_zone_effect = yes
-		add_modifier = {
-			name = msv_mod_overextension_retrenchment
-			days = 365
+		set_variable = { name = msv_retrench_cd days = 730 }
+		if = {
+			limit = {
+				has_variable = msv_overextension
+				var:msv_overextension >= 1
+			}
+			add_modifier = {
+				name = msv_mod_overextension_retrenchment
+				days = 365
+			}
 		}
+		msv_relinquish_weakest_zone_effect = yes
 	}
 
 	ai_chance = {
@@ -140,6 +166,7 @@ msv_btn_freedom_of_seas_declaration = {
 	effect = {
 		set_variable = { name = msv_fots_declaration_cd days = 1825 }
 		set_variable = { name = msv_posture value = 1 }
+		set_variable = { name = msv_posture_change_cd days = 180 }
 		msv_clear_country_posture_modifiers = yes
 		add_modifier = { name = msv_posture_open_seas }
 		add_modifier = {
@@ -153,6 +180,73 @@ msv_btn_freedom_of_seas_declaration = {
 				var:msv_owner ?= root
 			}
 			set_variable = { name = msv_tension value = 0 }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+msv_btn_admiralty_show_of_force = {
+	name = "msv_btn_admiralty_show_of_force_name"
+	desc = "msv_btn_admiralty_show_of_force_desc"
+
+	visible = {
+		has_port_country = yes
+		navy_size >= 10
+	}
+
+	possible = {
+		influence >= 50
+		custom_tooltip = {
+			text = msv_show_of_force_cd_tt
+			NOT = { has_variable = msv_show_of_force_cd }
+		}
+		custom_tooltip = {
+			text = msv_show_of_force_need_target_tt
+			OR = {
+				has_variable = msv_fonop_alert_flag
+				any_state_region = {
+					is_state_region_land = no
+					has_variable = msv_claimant
+					var:msv_claimant ?= root
+				}
+			}
+		}
+	}
+
+	effect = {
+		set_variable = { name = msv_show_of_force_cd days = 1095 }
+		change_infamy = 1.5
+		add_modifier = {
+			name = msv_mod_fonop_standoff_resolve
+			days = 365
+		}
+		custom_tooltip = msv_btn_show_of_force_effect_tt
+		hidden_effect = {
+			every_state_region = {
+				limit = {
+					is_state_region_land = no
+					OR = {
+						AND = {
+							has_variable = msv_owner
+							var:msv_owner ?= root
+							has_variable = msv_fonop_streak
+							var:msv_fonop_streak >= 1
+						}
+						AND = {
+							has_variable = msv_claimant
+							var:msv_claimant ?= root
+						}
+					}
+				}
+				change_variable = { name = msv_control add = 15 }
+				if = {
+					limit = { var:msv_control > 100 }
+					set_variable = { name = msv_control value = 100 }
+				}
+			}
 		}
 	}
 

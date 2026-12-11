@@ -54,6 +54,12 @@ on_war_end = {
 	}
 }
 
+on_naval_battle_won = {
+	on_actions = {
+		msv_on_naval_battle_control_swing
+	}
+}
+
 msv_startup_action = {
 	effect = {
 		msv_init_global_system = yes
@@ -115,6 +121,33 @@ msv_post_war_tension_relief = {
 				var:msv_tension > 30
 			}
 			set_variable = { name = msv_tension value = 20 }
+		}
+	}
+}
+
+# Decisive naval victories swing contested sea-zone control toward the victor
+msv_on_naval_battle_control_swing = {
+	effect = {
+		if = {
+			limit = {
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 1
+			}
+			save_temporary_scope_as = msv_victor
+			every_state_region = {
+				limit = {
+					is_state_region_land = no
+					has_variable = msv_owner
+					var:msv_owner ?= scope:msv_victor
+					has_variable = msv_fonop_streak
+					var:msv_fonop_streak >= 1
+				}
+				change_variable = { name = msv_control add = 12 }
+				if = {
+					limit = { var:msv_control > 100 }
+					set_variable = { name = msv_control value = 100 }
+				}
+			}
 		}
 	}
 }

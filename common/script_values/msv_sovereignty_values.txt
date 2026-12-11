@@ -161,6 +161,22 @@ msv_fleet_bluewater_power = {
 			limit = { has_global_variable = naval_overhaul_active }
 			multiply = 0.88
 		}
+		# 3-Mod Anti-Cheese (NTE Mothballed Fleet): laid-up reserve hulls cannot project full blue-water sovereignty
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				owner ?= { has_variable = nte_mothballed_fleet_flag }
+			}
+			multiply = 0.75
+		}
+		# 3-Mod Synergy (Overhaul Arms Race): mobilized battlefleets exert heightened oceanic resolve
+		if = {
+			limit = {
+				has_global_variable = naval_overhaul_active
+				owner ?= { has_variable = naval_arms_race_rival }
+			}
+			multiply = 1.10
+		}
 		round = yes
 	}
 }
@@ -209,14 +225,20 @@ msv_country_sea_capacity = {
 		limit = { has_technology_researched = dreadnought_tech }
 		add = 1
 	}
-	# NTE global tonnage cap synergy: treaty signatories receive diplomatic efficiency for patrol capacity
+	# NTE global tonnage cap synergy: compliant treaty signatories gain diplomatic patrol efficiency,
+	# while sanctioned treaty breakers suffer diplomatic drag on overseas sea-lane charters.
 	if = {
 		limit = {
 			has_global_variable = nte_mod_loaded
 			has_variable = gnl_participating_country
-			NOT = { has_variable = nte_global_over_limit_flag }
 		}
-		add = 1
+		if = {
+			limit = { has_variable = nte_global_over_limit_flag }
+			subtract = 1
+		}
+		else = {
+			add = 1
+		}
 	}
 	floor = yes
 	min = 1

@@ -45,6 +45,8 @@ msv_engine.1 = {
 			set_variable = { name = msv_has_primary_artery value = 0 }
 			remove_variable = msv_fonop_alert_flag
 			remove_variable = msv_oob_inspection_flag
+			remove_variable = msv_under_naval_shadowing
+			remove_variable = msv_wartime_artery_secured
 		}
 
 		# Step C: Active-Set Evaluation of Owned & Contested Sea Regions ONLY
@@ -187,13 +189,37 @@ msv_engine.1 = {
 							var:msv_fonop_streak >= 2
 							var:msv_fonop_power > var:msv_owner_power
 						}
-						# Adversary dominates the sea zone -> accelerated takeover!
+						# Adversary dominates the sea zone -> accelerated takeover (even sharper in active war)!
 						set_variable = { name = msv_grace_months value = 0 }
-						change_variable = { name = msv_control add = -18 }
+						if = {
+							limit = {
+								has_variable = msv_top_challenger
+								var:msv_top_challenger ?= { has_war_with = scope:cur_owner }
+							}
+							change_variable = { name = msv_control add = -24 }
+						}
+						else = {
+							change_variable = { name = msv_control add = -18 }
+						}
 						change_variable = { name = msv_tension add = 15 }
 						scope:cur_owner = {
 							change_variable = { name = msv_contested_count add = 1 }
 							set_variable = msv_fonop_alert_flag
+							set_variable = msv_under_naval_shadowing
+						}
+						if = {
+							limit = {
+								has_variable = msv_top_challenger
+								var:msv_top_challenger ?= { is_country_alive = yes }
+							}
+							var:msv_top_challenger = {
+								save_temporary_scope_as = cur_top_challenger
+								set_variable = msv_under_naval_shadowing
+								set_variable = { name = msv_last_fonop_rival value = scope:cur_owner }
+							}
+							scope:cur_owner = {
+								set_variable = { name = msv_last_fonop_rival value = scope:cur_top_challenger }
+							}
 						}
 					}
 					else_if = {
@@ -207,6 +233,21 @@ msv_engine.1 = {
 							scope:cur_owner = {
 								change_variable = { name = msv_contested_count add = 1 }
 								set_variable = msv_fonop_alert_flag
+								set_variable = msv_under_naval_shadowing
+							}
+							if = {
+								limit = {
+									has_variable = msv_top_challenger
+									var:msv_top_challenger ?= { is_country_alive = yes }
+								}
+								var:msv_top_challenger = {
+									save_temporary_scope_as = cur_top_challenger
+									set_variable = msv_under_naval_shadowing
+									set_variable = { name = msv_last_fonop_rival value = scope:cur_owner }
+								}
+								scope:cur_owner = {
+									set_variable = { name = msv_last_fonop_rival value = scope:cur_top_challenger }
+								}
 							}
 						}
 						else_if = {
@@ -317,6 +358,13 @@ msv_engine.1 = {
 							if = {
 								limit = { scope:cur_sea = { var:msv_tier >= 3 } }
 								set_variable = { name = msv_has_primary_artery value = 1 }
+								if = {
+									limit = {
+										is_at_war = yes
+										NOT = { has_variable = msv_fonop_alert_flag }
+									}
+									set_variable = msv_wartime_artery_secured
+								}
 							}
 						}
 					}
@@ -518,7 +566,7 @@ msv_engine.1 = {
 						is_fleet = yes
 						has_ship_outside_max_port_distance = no
 						organization >= 0.50
-						msv_fleet_bluewater_power >= 250
+						msv_fleet_bluewater_power >= 340
 					}
 				}
 				save_temporary_scope_as = msv_ai_country
@@ -537,6 +585,7 @@ msv_engine.1 = {
 							}
 						}
 					}
+					save_temporary_scope_as = msv_ai_cand_sea
 					region = { save_temporary_scope_as = msv_ai_cand_sr }
 					if = {
 						limit = {
@@ -551,7 +600,16 @@ msv_engine.1 = {
 										has_naval_mission_in_region = { type = naval_mission_type_intercept region = scope:msv_ai_cand_sr }
 										has_naval_mission_in_region = { type = naval_mission_type_protect_supply region = scope:msv_ai_cand_sr }
 									}
-									msv_fleet_bluewater_power >= 250
+									OR = {
+										AND = {
+											scope:msv_ai_cand_sea = { var:msv_tier >= 3 }
+											msv_fleet_bluewater_power >= 420
+										}
+										AND = {
+											scope:msv_ai_cand_sea = { var:msv_tier < 3 }
+											msv_fleet_bluewater_power >= 320
+										}
+									}
 								}
 							}
 						}
@@ -610,7 +668,7 @@ msv_engine.1 = {
 							has_naval_mission_in_region = { type = naval_mission_type_intercept region = scope:cache_sea_sr }
 							has_naval_mission_in_region = { type = naval_mission_type_protect_supply region = scope:cache_sea_sr }
 						}
-						msv_fleet_bluewater_power >= 200
+						msv_fleet_bluewater_power >= 320
 					}
 				}
 				save_temporary_scope_as = cache_country
@@ -677,7 +735,7 @@ msv_engine.2 = {
 							has_naval_mission_in_region = { type = naval_mission_type_intercept region = scope:cur_sea_sr }
 							has_naval_mission_in_region = { type = naval_mission_type_protect_supply region = scope:cur_sea_sr }
 						}
-						msv_fleet_bluewater_power >= 200
+						msv_fleet_bluewater_power >= 320
 					}
 				}
 				msv_commit_claim_core_effect = yes
@@ -716,7 +774,7 @@ msv_engine.3 = {
 									has_naval_mission_in_region = { type = naval_mission_type_intercept region = scope:cache_sea_sr }
 									has_naval_mission_in_region = { type = naval_mission_type_protect_supply region = scope:cache_sea_sr }
 								}
-								msv_fleet_bluewater_power >= 200
+								msv_fleet_bluewater_power >= 320
 							}
 						}
 					}

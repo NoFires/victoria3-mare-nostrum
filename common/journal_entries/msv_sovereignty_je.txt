@@ -19,6 +19,7 @@ je_msv_maritime_sovereignty = {
 	scripted_button = msv_btn_posture_armed_inspection
 	scripted_button = msv_btn_retrench_weakest_zone
 	scripted_button = msv_btn_freedom_of_seas_declaration
+	scripted_button = msv_btn_admiralty_show_of_force
 
 	status_desc = {
 		first_valid = {

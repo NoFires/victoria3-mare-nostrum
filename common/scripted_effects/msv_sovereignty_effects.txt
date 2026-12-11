@@ -47,26 +47,26 @@ msv_reclassify_all_sea_tiers = {
 			}
 		}
 		if = {
-			limit = { var:msv_raw_trade_score >= 145 }
+			limit = { var:msv_raw_trade_score >= 220 }
 			set_variable = { name = msv_tier value = 3 }
 		}
 		else_if = {
 			limit = {
 				has_variable = msv_tier
 				var:msv_tier = 3
-				var:msv_raw_trade_score >= 125
+				var:msv_raw_trade_score >= 195
 			}
 			set_variable = { name = msv_tier value = 3 }
 		}
 		else_if = {
-			limit = { var:msv_raw_trade_score >= 65 }
+			limit = { var:msv_raw_trade_score >= 85 }
 			set_variable = { name = msv_tier value = 2 }
 		}
 		else_if = {
 			limit = {
 				has_variable = msv_tier
 				var:msv_tier >= 2
-				var:msv_raw_trade_score >= 50
+				var:msv_raw_trade_score >= 70
 			}
 			set_variable = { name = msv_tier value = 2 }
 		}
@@ -74,7 +74,7 @@ msv_reclassify_all_sea_tiers = {
 			set_variable = { name = msv_tier value = 1 }
 		}
 	}
-	# Safe optional (?=) trunk-artery baseline floor for historic oceanic corridors
+	# Safe optional (?=) trunk-artery baseline floor for iconic global oceanic corridors (~11 primary arteries)
 	s:STATE_ENGLISH_CHANNEL ?= { set_variable = { name = msv_tier value = 3 } }
 	s:STATE_NORTH_SEA ?= { set_variable = { name = msv_tier value = 3 } }
 	s:STATE_WESTERN_MEDITERRANEAN_SEA ?= { set_variable = { name = msv_tier value = 3 } }
@@ -86,7 +86,9 @@ msv_reclassify_all_sea_tiers = {
 	s:STATE_EAST_CHINA_SEA ?= { set_variable = { name = msv_tier value = 3 } }
 	s:STATE_CAPE_OF_GOOD_HOPE ?= { set_variable = { name = msv_tier value = 3 } }
 	s:STATE_ARABIAN_SEA ?= { set_variable = { name = msv_tier value = 3 } }
-	s:STATE_BAY_OF_BISCAY ?= { set_variable = { name = msv_tier value = 3 } }
+	s:STATE_BAY_OF_BISCAY ?= {
+		if = { limit = { var:msv_tier < 2 } set_variable = { name = msv_tier value = 2 } }
+	}
 	s:STATE_NORTH_ATLANTIC_CURRENT ?= {
 		if = { limit = { var:msv_tier < 2 } set_variable = { name = msv_tier value = 2 } }
 	}
@@ -157,10 +159,26 @@ msv_clear_country_posture_modifiers = {
 # ------------------------------------------------------------------------------
 msv_commit_claim_core_effect = {
 	save_temporary_scope_as = msv_claimer
-	set_variable = { name = msv_claim_action_cd days = 60 }
+	set_variable = { name = msv_claim_action_cd days = 120 }
 	if = {
 		limit = { NOT = { has_variable = msv_posture } }
 		set_variable = { name = msv_posture value = 2 } # Default: Imperial Escort Dues
+	}
+	# 3-Mod Synergy (NTE Naval Holiday Deterrence): grabbing sea lanes during a Naval Holiday doubles infamy and shakes treaty stability
+	if = {
+		limit = {
+			has_global_variable = nte_mod_loaded
+			has_global_variable = gnl_naval_holiday_active
+			has_variable = gnl_participating_country
+		}
+		set_variable = { name = msv_holiday_claim_breach days = 365 }
+		if = {
+			limit = { scope:sea_sr = { NOT = { has_variable = msv_owner } } }
+			change_infamy = 1.5
+		}
+		else = {
+			change_infamy = 2.0
+		}
 	}
 	if = {
 		limit = {

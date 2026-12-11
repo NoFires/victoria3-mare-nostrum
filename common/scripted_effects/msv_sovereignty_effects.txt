@@ -454,4 +454,25 @@ msv_yearly_maintenance_and_telemetry = {
 	remove_global_variable = msv_tel_owned
 	remove_global_variable = msv_tel_contested
 	remove_global_variable = msv_tel_active
+	# Per-country sovereignty telemetry snapshot for balance & AI auditing
+	every_country = {
+		limit = {
+			is_country_alive = yes
+			has_variable = msv_owned_zone_count
+			var:msv_owned_zone_count >= 1
+		}
+		set_variable = { name = msv_tel_cap value = msv_country_sea_capacity }
+		set_variable = { name = msv_tel_dues value = msv_country_monthly_charter_dues }
+		if = {
+			limit = { NOT = { has_variable = msv_posture } }
+			set_variable = { name = msv_posture value = 2 }
+		}
+		if = {
+			limit = { NOT = { has_variable = msv_contested_count } }
+			set_variable = { name = msv_contested_count value = 0 }
+		}
+		debug_log = "MSV_COUNTRY|date=[TimeKeeper.GetCurrentDate.GetString]|country=[THIS.GetCountry.GetNameNoFormatting]|zones=[THIS.GetCountry.MakeScope.Var('msv_owned_zone_count').GetValue|0]|cap=[THIS.GetCountry.MakeScope.Var('msv_tel_cap').GetValue|0]|score=[THIS.GetCountry.MakeScope.Var('msv_effective_score').GetValue|0]|dues=[THIS.GetCountry.MakeScope.Var('msv_tel_dues').GetValue|0]|posture=[THIS.GetCountry.MakeScope.Var('msv_posture').GetValue|0]|con=[THIS.GetCountry.MakeScope.Var('msv_contested_count').GetValue|0]"
+		remove_variable = msv_tel_cap
+		remove_variable = msv_tel_dues
+	}
 }

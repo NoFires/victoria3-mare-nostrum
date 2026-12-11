@@ -335,8 +335,25 @@ msv_engine.1 = {
 								change_local_variable = { name = msv_zone_contrib divide = local_var:msv_denom }
 							}
 						}
-						# Fire long-cooldown FONOP standoff crisis if tension crosses 60
+						# Fire illustrated Tier-3 Chokepoint Gunboat Incident at tension >= 40, or general FONOP standoff at >= 60
 						if = {
+							limit = {
+								var:msv_tier >= 3
+								var:msv_tension >= 40
+								has_variable = msv_top_challenger
+								var:msv_top_challenger ?= { is_country_alive = yes }
+								scope:cur_owner = { NOT = { has_variable = msv_strait_incident_cd } }
+							}
+							set_variable = { name = msv_tension value = 15 }
+							var:msv_top_challenger = { save_scope_as = msv_fonop_rival }
+							scope:cur_sea = { save_scope_as = msv_crisis_sea }
+							scope:cur_owner = {
+								set_variable = { name = msv_strait_incident_cd days = 2920 }
+								set_variable = { name = msv_last_fonop_rival value = scope:msv_fonop_rival }
+								trigger_event = { id = msv_diplomacy.5 days = 2 }
+							}
+						}
+						else_if = {
 							limit = {
 								var:msv_tension >= 60
 								has_variable = msv_top_challenger

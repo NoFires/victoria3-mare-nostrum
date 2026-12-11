@@ -25,6 +25,16 @@
  msv_diplomacy.4.a: "Relinquish a peripheral sea zone to preserve treaty harmony."
  msv_diplomacy.4.b: "Defend our imperial lifelines and endure the conference censure."
 
+ msv_diplomacy.5.t: "Chokepoint Gunboat Incident"
+ msv_diplomacy.5.d: "As dusk settled over [SCOPE.sStateRegion('msv_crisis_sea').GetName], steam cruisers flying the ensign of [SCOPE.sCountry('msv_fonop_rival').GetName] cut directly across the bows of our patrol flagship along this vital trade artery. Signal lamps are flashing warnings through the mist while merchant steamers drop anchor outside the narrows."
+ msv_diplomacy.5.f: "\"In a narrow strait at twilight, a single misread signal flag can light the fuse of a continental naval war.\""
+ msv_diplomacy.5.a: "Clear for action and surge armored cruisers into the narrows."
+ msv_diplomacy.5.a.tt: "Sovereign control in [SCOPE.sStateRegion('msv_crisis_sea').GetName] increases by #p +15%#!."
+ msv_diplomacy.5.b: "Convene neutral maritime arbitration to restore calm."
+ msv_diplomacy.5.b.tt: "Maritime tension in [SCOPE.sStateRegion('msv_crisis_sea').GetName] resets to #v 0#!. If we are a Global Naval Treaty signatory, global treaty stability increases by #p +3#!."
+ msv_diplomacy.5.c: "Offer bilateral merchant navigation concessions through the narrows."
+ msv_diplomacy.5.c.tt: "Sovereign control in [SCOPE.sStateRegion('msv_crisis_sea').GetName] falls by #n -12%#!, and maritime tension resets to #v 0#!."
+
  # Victorian Maritime Flavor Events
  msv_flavor.1.t: "Imperial Coaling Stations & Sea-Lane Boom"
  msv_flavor.1.d: "Secured by our blue-water squadrons along vital trade arteries, steamship companies are rapidly expanding coaling piers, repair basins, and scheduled cargo lines under our flag's protection."

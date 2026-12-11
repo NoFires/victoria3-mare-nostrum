@@ -25,6 +25,16 @@
  msv_diplomacy.4.a: "主动让出一处边缘海区，维护条约和睦。"
  msv_diplomacy.4.b: "寸海不让，强硬承受国际会议的舆论谴责。"
 
+ msv_diplomacy.5.t: "咽喉海峡炮舰危机"
+ msv_diplomacy.5.d: "暮色笼罩 [SCOPE.sStateRegion('msv_crisis_sea').GetName] 之际，悬挂 [SCOPE.sCountry('msv_fonop_rival').GetName] 军旗的装甲巡洋舰径直横切过我国巡防旗舰的舰首，强闯这条黄金海运咽喉。雾气中双方信号灯频频闪烁示警，大批商轮被迫在海峡外紧急下锚观望。"
+ msv_diplomacy.5.f: "“在黄昏的狭长水道里，哪怕看错一面信号旗，都足以点燃一场席卷大洋的海上大战。”"
+ msv_diplomacy.5.a: "鸣笛备战，增调装甲巡洋舰强守海峡咽喉。"
+ msv_diplomacy.5.a.tt: "我国在 [SCOPE.sStateRegion('msv_crisis_sea').GetName] 的主权控制度提升 #p +15%#!。"
+ msv_diplomacy.5.b: "提请中立海事仲裁，平息海峡紧张局势。"
+ msv_diplomacy.5.b.tt: "[SCOPE.sStateRegion('msv_crisis_sea').GetName] 的海上紧张度归零；若我国为全球海军限武条约缔约国，条约全球稳定度提升 #p +3#!。"
+ msv_diplomacy.5.c: "签署双边商船通航让步协定，以退为进。"
+ msv_diplomacy.5.c.tt: "我国在 [SCOPE.sStateRegion('msv_crisis_sea').GetName] 的主权控制度下降 #n -12%#!，且海上紧张度归零。"
+
  # 维多利亚海权风味事件
  msv_flavor.1.t: "帝国加煤站与航道轮船繁荣"
  msv_flavor.1.d: "随着我国蓝水舰队牢牢守住核心黄金航道，各大轮船公司正依托海军庇护加紧扩建海外加煤码头、修船船坞与定期班轮航线。"

@@ -16,7 +16,7 @@ msv_diplomacy.1 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_naval_battle"
+		texture = "gfx/interface/illustrations/event_images/msv_strait_standoff_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -261,6 +261,184 @@ msv_diplomacy.4 = {
 			base = 35
 			modifier = {
 				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 30
+			}
+		}
+	}
+}
+
+# 5. Chokepoint Gunboat Incident (Primary Trade Artery Standoff — 3-Mod Illustrated Crisis)
+msv_diplomacy.5 = {
+	type = country_event
+	placement = root
+	title = msv_diplomacy.5.t
+	desc = msv_diplomacy.5.d
+	flavor = msv_diplomacy.5.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/msv_strait_standoff_event.png"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/msv_sovereignty_crest.png"
+
+	option = {
+		name = msv_diplomacy.5.a # Dispatch armored cruisers to hold the chokepoint
+		default_option = yes
+		change_infamy = 2
+		add_modifier = {
+			name = msv_mod_fonop_standoff_resolve
+			days = 730
+		}
+		custom_tooltip = msv_diplomacy.5.a.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = scope:msv_crisis_sea
+					scope:msv_crisis_sea = {
+						has_variable = msv_owner
+						var:msv_owner ?= root
+					}
+				}
+				scope:msv_crisis_sea = {
+					change_variable = { name = msv_control add = 15 }
+					if = {
+						limit = { var:msv_control > 100 }
+						set_variable = { name = msv_control value = 100 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:msv_fonop_rival
+				scope:msv_fonop_rival = { is_country_alive = yes }
+			}
+			scope:msv_fonop_rival = {
+				change_relations = { country = root value = -20 }
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = msv_ig_admiralty_elated
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 30
+			}
+			modifier = {
+				trigger = { infamy >= 25 }
+				add = -25
+			}
+		}
+	}
+
+	option = {
+		name = msv_diplomacy.5.b # Convene neutral maritime arbitration to defuse the strait
+		add_modifier = {
+			name = msv_mod_freedom_of_seas_declaration
+			days = 730
+		}
+		if = {
+			limit = {
+				exists = scope:msv_fonop_rival
+				scope:msv_fonop_rival = { is_country_alive = yes }
+			}
+			scope:msv_fonop_rival = {
+				change_relations = { country = root value = 10 }
+			}
+		}
+		custom_tooltip = msv_diplomacy.5.b.tt
+		hidden_effect = {
+			if = {
+				limit = { exists = scope:msv_crisis_sea }
+				scope:msv_crisis_sea = {
+					set_variable = { name = msv_tension value = 0 }
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = gnl_treaty_stability
+					has_variable = gnl_participating_country
+				}
+				change_global_variable = { name = gnl_treaty_stability add = 3 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						has_variable = gnl_participating_country
+					}
+				}
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = msv_diplomacy.5.c # Grant bilateral merchant navigation concessions
+		add_modifier = {
+			name = msv_mod_merchant_charter_boom
+			days = 730
+		}
+		custom_tooltip = msv_diplomacy.5.c.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = scope:msv_crisis_sea
+					scope:msv_crisis_sea = {
+						has_variable = msv_owner
+						var:msv_owner ?= root
+					}
+				}
+				scope:msv_crisis_sea = {
+					change_variable = { name = msv_control add = -12 }
+					if = {
+						limit = { var:msv_control < 15 }
+						set_variable = { name = msv_control value = 15 }
+					}
+					set_variable = { name = msv_tension value = 0 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:msv_fonop_rival
+				scope:msv_fonop_rival = { is_country_alive = yes }
+			}
+			scope:msv_fonop_rival = {
+				change_relations = { country = root value = 20 }
+			}
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = msv_ig_merchants_prospering
+				days = 730
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = msv_ig_admiralty_aggrieved
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_merchant_navy }
 				add = 30
 			}
 		}

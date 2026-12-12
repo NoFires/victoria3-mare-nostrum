@@ -125,27 +125,65 @@ msv_post_war_tension_relief = {
 	}
 }
 
-# Decisive naval victories swing contested sea-zone control toward the victor
+# Decisive naval victories swing contested, claimed, and rival sea-zone control toward the victor
 msv_on_naval_battle_control_swing = {
 	effect = {
 		if = {
 			limit = {
-				has_variable = msv_owned_zone_count
-				var:msv_owned_zone_count >= 1
+				is_country_alive = yes
+				has_port_country = yes
 			}
 			save_temporary_scope_as = msv_victor
 			every_state_region = {
 				limit = {
 					is_state_region_land = no
-					has_variable = msv_owner
-					var:msv_owner ?= scope:msv_victor
-					has_variable = msv_fonop_streak
-					var:msv_fonop_streak >= 1
+					OR = {
+						AND = {
+							has_variable = msv_owner
+							var:msv_owner ?= scope:msv_victor
+							has_variable = msv_fonop_streak
+							var:msv_fonop_streak >= 1
+						}
+						AND = {
+							has_variable = msv_claimant
+							var:msv_claimant ?= scope:msv_victor
+						}
+						AND = {
+							has_variable = msv_owner
+							has_variable = msv_top_challenger
+							var:msv_top_challenger ?= scope:msv_victor
+						}
+					}
 				}
-				change_variable = { name = msv_control add = 12 }
 				if = {
-					limit = { var:msv_control > 100 }
-					set_variable = { name = msv_control value = 100 }
+					limit = {
+						OR = {
+							AND = {
+								has_variable = msv_owner
+								var:msv_owner ?= scope:msv_victor
+							}
+							AND = {
+								has_variable = msv_claimant
+								var:msv_claimant ?= scope:msv_victor
+							}
+						}
+					}
+					change_variable = { name = msv_control add = 12 }
+					if = {
+						limit = { var:msv_control > 100 }
+						set_variable = { name = msv_control value = 100 }
+					}
+				}
+				else_if = {
+					limit = {
+						has_variable = msv_top_challenger
+						var:msv_top_challenger ?= scope:msv_victor
+					}
+					change_variable = { name = msv_control add = -12 }
+					if = {
+						limit = { var:msv_control < 0 }
+						set_variable = { name = msv_control value = 0 }
+					}
 				}
 			}
 		}

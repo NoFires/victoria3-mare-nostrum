@@ -106,6 +106,21 @@ msv_btn_posture_armed_inspection = {
 		msv_clear_country_posture_modifiers = yes
 		add_modifier = { name = msv_posture_armed_inspection }
 		change_infamy = 2
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = msv_btn_armed_nte_shock_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = -3 }
+				if = {
+					limit = { global_var:gnl_treaty_stability < 0 }
+					set_global_variable = { name = gnl_treaty_stability value = 0 }
+				}
+			}
+		}
 	}
 
 	ai_chance = {
@@ -142,6 +157,21 @@ msv_btn_retrench_weakest_zone = {
 			add_modifier = {
 				name = msv_mod_overextension_retrenchment
 				days = 365
+			}
+			if = {
+				limit = {
+					has_global_variable = nte_mod_loaded
+					has_global_variable = gnl_treaty_stability
+					has_variable = gnl_participating_country
+				}
+				custom_tooltip = msv_btn_retrench_nte_tt
+				hidden_effect = {
+					change_global_variable = { name = gnl_treaty_stability add = 2 }
+					if = {
+						limit = { global_var:gnl_treaty_stability > 100 }
+						set_global_variable = { name = gnl_treaty_stability value = 100 }
+					}
+				}
 			}
 		}
 		msv_relinquish_weakest_zone_effect = yes
@@ -185,6 +215,21 @@ msv_btn_freedom_of_seas_declaration = {
 				var:msv_owner ?= root
 			}
 			set_variable = { name = msv_tension value = 0 }
+		}
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = msv_btn_fots_nte_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = 4 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
 		}
 	}
 
@@ -230,6 +275,16 @@ msv_btn_admiralty_show_of_force = {
 			days = 365
 		}
 		custom_tooltip = msv_btn_show_of_force_effect_tt
+		if = {
+			limit = {
+				has_global_variable = naval_overhaul_active
+				has_variable = naval_arms_race_rival
+			}
+			custom_tooltip = msv_btn_show_of_force_isno_tt
+			hidden_effect = {
+				set_variable = { name = msv_show_of_force_surge_flag days = 45 }
+			}
+		}
 		hidden_effect = {
 			every_state_region = {
 				limit = {

@@ -1,13 +1,14 @@
 [English](README.md) | [简体中文](README_CN.md)
 
-# 海权霸业：海洋主权拓展 Mare Nostrum: Maritime Sovereignty `[早期测试版 v0.1.0]`
+# 我们的海：海洋主权 Mare Nostrum: Maritime Sovereignty `[早期测试版 v0.1.0]`
 
+[![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3854945281-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281&l=schinese)
 [![Victoria 3](https://img.shields.io/badge/Victoria%203-1.15.*-blue)](https://store.steampowered.com/app/529340)
 [![Multiplayer](https://img.shields.io/badge/Multiplayer-Synchronized-brightgreen)](#版本信息)
 
 > **⚠ 早期测试版说明（v0.1.0 Demo）：**首个公开发布版本。全图动态海洋主权、交互式帝国主权海域名录、基于舰船设计的蓝水制海算法、方案 A 双层海权经济、航行自由巡航（FONOP）对冲、全套维多利亚定制美术与三模组软兼容联动均已实装并实机验证；长线平衡与更多事件将持续打磨，欢迎反馈与协作！
 
-**《海权霸业：海洋主权拓展》**是面向 **Victoria 3（`1.15.*`）** 的独立海洋主权与蓝水航道控制 Mod，全面提升和平期与战时远洋舰队的战略与经济分量，并与 **[铁与蒸汽：海军大修](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)** 及 **[海军条约拓展](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)** 在任意加载顺序下实现零硬依赖软兼容联动。
+**《我们的海：海洋主权》**是面向 **Victoria 3（`1.15.*`）** 的独立海洋主权与蓝水航道控制 Mod，全面提升和平期与战时远洋舰队的战略与经济分量，并与 **[铁与蒸汽：海军大修](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)** 及 **[海军条约拓展](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)** 在任意加载顺序下实现零硬依赖软兼容联动。
 
 **加载顺序：**与 **[铁与蒸汽：海军大修](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)**、**[海军条约拓展](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)** 及 Gora UI+ 等界面 Mod 在任意加载顺序下完全兼容。
 
@@ -61,4 +62,5 @@
 - **支持语言**：简体中文、English（完整双语本地化）
 - **联机支持**：完全支持多人联机同步
 - **支持游戏版本**：Victoria 3 **`1.15.*`**（已适配 `1.15.3`）
+- **Steam 创意工坊**：<https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281>
 - **GitHub 开源地址**：<https://github.com/NoFires/victoria3-mare-nostrum>

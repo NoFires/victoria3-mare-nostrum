@@ -2,6 +2,7 @@
 
 # Mare Nostrum: Maritime Sovereignty `[Early Demo v0.1.0]`
 
+[![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3854945281-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)
 [![Victoria 3](https://img.shields.io/badge/Victoria%203-1.15.*-blue)](https://store.steampowered.com/app/529340)
 [![Multiplayer](https://img.shields.io/badge/Multiplayer-Synchronized-brightgreen)](#version-info)
 
@@ -61,4 +62,5 @@ This project is open source on GitHub — **players and modders are warmly invit
 - **Supported Languages**: English, 简体中文 (Full bilingual localization)
 - **Multiplayer**: Fully `multiplayer_synchronized = true`
 - **Game Version**: Victoria 3 **`1.15.*`** (updated for `1.15.3`)
+- **Steam Workshop**: <https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281>
 - **GitHub Repository**: <https://github.com/NoFires/victoria3-mare-nostrum>

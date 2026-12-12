@@ -37,6 +37,8 @@
  mnms_btn_fots_nte_tt: "Strengthens Global Naval Treaty stability by #p +4#!."
  mnms_btn_retrench_nte_tt: "Voluntary overextension retrenchment strengthens Global Naval Treaty stability by #p +2#!."
  mnms_btn_armed_nte_shock_tt: "Adopting Armed Maritime Inspection while a treaty signatory reduces Global Naval Treaty stability by #n -3#!."
+ mnms_btn_armed_nte_sanction_warn_tt: "#r Sanction Warning:#! Enforcing Armed Inspection while severely overextended immediately makes us eligible for #r Council Isolation Sanctions & Collective Trade Embargoes#!!"
+ mnms_btn_open_seas_deescalate_tt: "Stepping down from Armed Inspection to Open Seas Stewardship reduces maritime tension by #g -15#! across all of our contested sea zones."
  mnms_posture_cd_tt: "180 days have passed since our last Admiralty posture change"
  mnms_retrench_cd_tt: "Two years have passed since our last peripheral sea-zone retrenchment"
  mnms_show_of_force_cd_tt: "Three years have passed since our last Blue-Water Naval Demonstration"

@@ -37,6 +37,8 @@
  mnms_btn_fots_nte_tt: "全球海军限武条约稳定度提升 #p +4#!。"
  mnms_btn_retrench_nte_tt: "主动收缩过度扩张海区，使全球海军限武条约稳定度提升 #p +2#!。"
  mnms_btn_armed_nte_shock_tt: "以缔约国身份启用武装海上临检，将冲击全球海军限武条约稳定度 #n -3#!。"
+ mnms_btn_armed_nte_sanction_warn_tt: "#r 制裁预警：#!在严重海权过扩下强推武装海上临检，将立即使他国得以对我国发起#r 理事院外交孤立制裁与联合贸易禁运#!！"
+ mnms_btn_open_seas_deescalate_tt: "从武装临检主动退让至公海自由巡护，将立即使我国所有对峙主权海区的海上紧张度降低 #g -15#!。"
  mnms_posture_cd_tt: "距前次海军部巡航姿态调整已满 180 日整备期"
  mnms_retrench_cd_tt: "距前次边缘海区收缩令已满两年间隔"
  mnms_show_of_force_cd_tt: "距前次远洋武力示威已满三年间隔"

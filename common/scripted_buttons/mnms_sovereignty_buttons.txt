@@ -27,6 +27,30 @@ mnms_btn_posture_open_seas = {
 	}
 
 	effect = {
+		if = {
+			limit = {
+				has_variable = mnms_posture
+				var:mnms_posture = 3
+			}
+			custom_tooltip = mnms_btn_open_seas_deescalate_tt
+			hidden_effect = {
+				save_temporary_scope_as = mnms_deescalate_actor
+				every_state_region = {
+					limit = {
+						is_state_region_land = no
+						has_variable = mnms_owner
+						var:mnms_owner ?= scope:mnms_deescalate_actor
+						has_variable = mnms_tension
+						var:mnms_tension > 0
+					}
+					change_variable = { name = mnms_tension add = -15 }
+					if = {
+						limit = { var:mnms_tension < 0 }
+						set_variable = { name = mnms_tension value = 0 }
+					}
+				}
+			}
+		}
 		set_variable = { name = mnms_posture value = 1 }
 		set_variable = { name = mnms_posture_change_cd days = 180 }
 		mnms_clear_country_posture_modifiers = yes
@@ -113,6 +137,13 @@ mnms_btn_posture_armed_inspection = {
 				has_variable = gnl_participating_country
 			}
 			custom_tooltip = mnms_btn_armed_nte_shock_tt
+			if = {
+				limit = {
+					has_variable = mnms_overextension
+					var:mnms_overextension >= 2
+				}
+				custom_tooltip = mnms_btn_armed_nte_sanction_warn_tt
+			}
 			hidden_effect = {
 				change_global_variable = { name = gnl_treaty_stability add = -3 }
 				if = {

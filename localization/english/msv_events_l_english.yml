@@ -39,6 +39,18 @@
  msv_diplomacy.5.c: "Offer bilateral merchant navigation concessions through the narrows."
  msv_diplomacy.5.c.tt: "Sovereign control in [SCOPE.sStateRegion('msv_crisis_sea').GetName] falls by #n -12%#!, and maritime tension resets to #v 0#!."
 
+ msv_diplomacy.6.t: "Submarine Menace Along Sovereign Trade Arteries"
+ msv_diplomacy.6.d: "Merchant captains docking from our primary maritime corridors report periscope sightings and shadowed steamer convoys at dusk. Rival admiralties are commissioning long-range submarines capable of striking beneath the surface of the very trade arteries our surface battlefleets hold."
+ msv_diplomacy.6.f: "\"No dreadnought's broadside can sink what refuses to rise above the swell,\" warned the First Sea Lord, tapping a shipping-loss chart pinned to the Admiralty wall."
+ msv_diplomacy.6.a: "Organize armed convoy escorts and hydrophone destroyer sweeps."
+ msv_diplomacy.6.a.tt: "Sovereign control in all owned First-Class Primary Trade Arteries increases by #p +8%#! (and boosts any active Naval Arms Race momentum)."
+ msv_diplomacy.6.b: "Champion international cruiser-rule restraints on submarine warfare."
+ msv_diplomacy.6.b.tt: "Maritime tension across all owned First-Class Primary Trade Arteries decreases by #p -15#!."
+ msv_diplomacy.6.b.nte_tt: "Global Naval Treaty stability increases by #p +4#!."
+ msv_diplomacy.6.c: "Authorize armed decoy Q-ships and unannounced corridor sweeps."
+ msv_diplomacy.6.c.tt: "Sovereign control in all owned First-Class Primary Trade Arteries increases by #p +12%#!."
+ msv_diplomacy.6.c.nte_tt: "Global Naval Treaty stability falls by #n -3#!."
+
  # Victorian Maritime Flavor Events
  msv_flavor.1.t: "Imperial Coaling Stations & Sea-Lane Boom"
  msv_flavor.1.d: "Secured by our blue-water squadrons along vital trade arteries, steamship companies are rapidly expanding coaling piers, repair basins, and scheduled cargo lines under our flag's protection."

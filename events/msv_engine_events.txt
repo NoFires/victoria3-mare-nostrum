@@ -766,6 +766,7 @@ msv_engine.1 = {
 					}
 				}
 				set_variable = { name = msv_show_of_force_cd days = 1095 }
+				set_variable = { name = msv_show_of_force_surge_flag days = 45 }
 				change_infamy = 1.5
 				add_modifier = {
 					name = msv_mod_fonop_standoff_resolve

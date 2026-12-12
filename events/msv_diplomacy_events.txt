@@ -500,3 +500,185 @@ msv_diplomacy.5 = {
 		}
 	}
 }
+
+# 6. Late-Era 3-Mod Crisis: Submarine Menace Along Sovereign Trade Arteries
+msv_diplomacy.6 = {
+	type = country_event
+	placement = root
+	title = msv_diplomacy.6.t
+	desc = msv_diplomacy.6.d
+	flavor = msv_diplomacy.6.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/msv_strait_standoff_event.png"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/msv_sovereignty_crest.png"
+
+	option = {
+		name = msv_diplomacy.6.a # Institute armed convoy escorts & hydrophone sweeps
+		default_option = yes
+		add_modifier = {
+			name = msv_mod_cruiser_endurance_trials
+			days = 1095
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = msv_ig_admiralty_elated
+				days = 730
+			}
+		}
+		custom_tooltip = msv_diplomacy.6.a.tt
+		hidden_effect = {
+			set_variable = { name = msv_show_of_force_surge_flag days = 45 }
+			save_temporary_scope_as = msv_sub_owner
+			every_state_region = {
+				limit = {
+					is_state_region_land = no
+					has_variable = msv_owner
+					var:msv_owner ?= scope:msv_sub_owner
+					has_variable = msv_tier
+					var:msv_tier >= 3
+				}
+				change_variable = { name = msv_control add = 8 }
+				if = {
+					limit = { var:msv_control > 100 }
+					set_variable = { name = msv_control value = 100 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						has_law_or_variant = law_type:law_professional_navy
+					}
+				}
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = msv_diplomacy.6.b # Champion international cruiser-rule restraints on submarine warfare
+		add_modifier = {
+			name = msv_mod_freedom_of_seas_declaration
+			days = 730
+		}
+		custom_tooltip = msv_diplomacy.6.b.tt
+		if = {
+			limit = {
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = msv_diplomacy.6.b.nte_tt
+		}
+		hidden_effect = {
+			save_temporary_scope_as = msv_sub_owner
+			every_state_region = {
+				limit = {
+					is_state_region_land = no
+					has_variable = msv_owner
+					var:msv_owner ?= scope:msv_sub_owner
+					has_variable = msv_tier
+					var:msv_tier >= 3
+					has_variable = msv_tension
+					var:msv_tension > 0
+				}
+				change_variable = { name = msv_tension add = -15 }
+				if = {
+					limit = { var:msv_tension < 0 }
+					set_variable = { name = msv_tension value = 0 }
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = gnl_treaty_stability
+					has_variable = gnl_participating_country
+				}
+				change_global_variable = { name = gnl_treaty_stability add = 4 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						has_law_or_variant = law_type:law_merchant_navy
+						has_variable = gnl_participating_country
+					}
+				}
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = msv_diplomacy.6.c # Deploy armed decoy Q-ships & unannounced high-seas inspection
+		change_infamy = 3
+		add_modifier = {
+			name = msv_mod_fonop_standoff_resolve
+			days = 1095
+		}
+		custom_tooltip = msv_diplomacy.6.c.tt
+		if = {
+			limit = {
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = msv_diplomacy.6.c.nte_tt
+		}
+		hidden_effect = {
+			save_temporary_scope_as = msv_sub_owner
+			every_state_region = {
+				limit = {
+					is_state_region_land = no
+					has_variable = msv_owner
+					var:msv_owner ?= scope:msv_sub_owner
+					has_variable = msv_tier
+					var:msv_tier >= 3
+				}
+				change_variable = { name = msv_control add = 12 }
+				if = {
+					limit = { var:msv_control > 100 }
+					set_variable = { name = msv_control value = 100 }
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = gnl_treaty_stability
+					has_variable = gnl_participating_country
+				}
+				change_global_variable = { name = gnl_treaty_stability add = -3 }
+				if = {
+					limit = { global_var:gnl_treaty_stability < 0 }
+					set_global_variable = { name = gnl_treaty_stability value = 0 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = {
+					is_at_war = yes
+					infamy < 25
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = { infamy >= 35 }
+				add = -20
+			}
+		}
+	}
+}

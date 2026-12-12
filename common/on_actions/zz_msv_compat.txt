@@ -28,5 +28,36 @@ msv_compat_monthly_country_pulse = {
 			set_variable = { name = msv_nte_censure_cd days = 1825 }
 			trigger_event = { id = msv_diplomacy.4 days = 3 }
 		}
+		# 3-Mod Late-Era Crisis: Submarine Commerce Menace Along Sovereign Trade Arteries
+		# Fires when foreign powers field submarines threatening a maritime hegemon's primary arteries
+		# (peacetime ratification of NTE's Submarine Protocol shields signatories from peacetime alarms).
+		if = {
+			limit = {
+				has_variable = msv_owned_zone_count
+				var:msv_owned_zone_count >= 2
+				has_variable = msv_has_primary_artery
+				var:msv_has_primary_artery >= 1
+				NOT = { has_variable = msv_sub_raiding_crisis_cd }
+				OR = {
+					is_at_war = yes
+					NOT = { has_variable = nte_submarine_protocol_active }
+				}
+				any_country = {
+					is_country_alive = yes
+					NOT = { this = root }
+					has_technology_researched = submarine
+					any_scope_ship = {
+						is_ship_type = ship_type:ship_type_submarine
+					}
+					OR = {
+						has_war_with = root
+						any_rival_country = { this = root }
+						"relations(root)" < 0
+					}
+				}
+			}
+			set_variable = { name = msv_sub_raiding_crisis_cd days = 2920 }
+			trigger_event = { id = msv_diplomacy.6 days = 4 }
+		}
 	}
 }

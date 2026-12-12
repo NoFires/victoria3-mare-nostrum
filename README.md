@@ -1,58 +1,64 @@
 [English](README.md) | [简体中文](README_CN.md)
 
-# Mare Nostrum: Maritime Sovereignty `[v0.1.0 Demo]`
+# Mare Nostrum: Maritime Sovereignty `[Early Demo v0.1.0]`
 
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3854945281-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)
 [![Victoria 3](https://img.shields.io/badge/Victoria%203-1.15.*-blue)](https://store.steampowered.com/app/529340)
 [![Multiplayer](https://img.shields.io/badge/Multiplayer-Synchronized-brightgreen)](#version-info)
 
-> **Early Demo (`v0.1.0`):** First public test release. Core mechanics, UI, and events are live and verified; long-campaign balance and extra flavor are still being tuned. Feedback, bug reports, and PRs are always welcome!
+> **⚠️ Early Demo Notice (`v0.1.0`):** Initial public test release. Core sea-zone sovereignty, blue-water control, commerce dividends, and maritime events are playable, while long-campaign balance and additional events remain in progress. Feedback and bug reports are welcome.
 
-In vanilla Victoria 3, your navy spends peacetime sitting in port burning upkeep until a war breaks out. **Mare Nostrum: Maritime Sovereignty** gives ocean-going fleets a real job in peacetime: send your capital ships and cruisers out to claim and police sea lanes, collect maritime charter dues and trade leverage, push back against rival claims with Freedom of Navigation patrols, and turn command of the sea into tangible national power.
+**Mare Nostrum: Maritime Sovereignty** is a maritime sovereignty and sea-lane control mod for **Victoria 3 (`1.15.*`)**. It allows nations to deploy blue-water fleets to claim and hold sea zones in both peacetime and war, collect trade and passage dividends, and contest rival claims on the high seas.
 
----
-
-## What It Adds
-
-### 1. Claim & Contest Sea Lanes Across the Map
-- Every navigable sea zone on the map can be claimed (works automatically with map mods), dynamically ranked into three value tiers (**Primary Trade Arteries**, **Secondary Sea Lanes**, and **Frontier Waters**) based on neighboring ports and maritime trade.
-- Send a fleet to a sea node and use the sea-region panel to **Proclaim High-Seas Sovereignty** (unclaimed waters) or **Contest Foreign Sovereignty** (rival-held lanes), with fleet requirements, infamy, and diplomatic costs shown upfront.
-- Manage your empire's waters from the **Imperial Sea-Zone Ledger** inside the journal: check tier stars, control %, and rival flags at a glance, click any zone to jump straight to it on the map, or relinquish unprofitable frontier zones anytime.
-
-### 2. Real Blue-Water Fleets, No Cheap-Hull Spam
-- Sea control comes primarily from **Capital Ships** and **Combat Cruisers**, factoring in armor, hull durability, armament investment, cruiser speed, flagship bonuses, fleet screening/detection, and range from home ports.
-- Troopships, supply ships, coastal monitors, and submarines cannot claim open oceans, and destroyers/torpedo boats carry heavily reduced weight. Ruling the waves requires a real blue-water fleet.
-- Fleets returning to port for refits get a **2-month grace period**, and sea zones backed by friendly Naval Logistics Centers or Coastal Fortifications hold out longer. Leave a zone unguarded, or let a stronger rival move in, and control will steadily slip away.
-
-### 3. Maritime Dividends, Armed Inspections & Overextension
-- **Peacetime Commerce Layer (no DLC required):** Holding linked sea corridors grants trade advantage, port/trade-center throughput, naval prestige, and stacking monthly **Maritime Charter Dues**. Expand beyond your **Admiralty Capacity**, however, and diplomatic influence and naval supply costs ramp up sharply.
-- **Optional Armed Maritime Inspection (requires *The Great Wave* DLC):** Switch to a hardline posture and assign an admiral to enforce armed inspections for `+20%` extra charter dues at the risk of border protests, international censure, and escort interception (standalone mission, does not touch vanilla privateering).
-
-### 4. Innocent Passage, FONOP Standoffs & Maritime Diplomacy
-- Foreign warships passing through get **1 month of Innocent Passage**; linger past that and they actively drain your control and charter dues while pushing sea-zone tension toward diplomatic standoffs.
-- Adds two bilateral maritime treaties (**Mutual Freedom of Navigation Pact** and **Directed Maritime Escort Charter**) plus **14 diplomatic and flavor events** illustrated with bespoke Victorian paintings, from strategic strait proclamations and shots across the bow to late-game submarine raiding crises.
+**Load Order:** Standalone and compatible with **[Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)**, **[Naval Treaty Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)**, and UI mods such as Gora UI+ in any load order.
 
 ---
 
-## Companion Mod Synergy
+## Open Source & Feedback
 
-Works completely standalone, and automatically integrates with our other two naval mods in any load order:
-
-- **With [Naval Treaty Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983):** Compliant signatories gain `+1` Admiralty Capacity and up to `+35` Conference voting clout; claiming new waters during a Naval Holiday doubles infamy; Submarine Protocols boost sea control (`+6%`) and charter dues (`+10%`); Council Isolation Sanctions hit pariahs with `-30%` sea control, `-2` Admiralty Capacity, and `-50%` charter dues.
-- **With [Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174):** Active Naval Arms Races boost blue-water projection (`+10%`), holding primary trade lanes sustains wartime fleet morale and unlocks Tier 2–3 Oceanic/Thalassocracy hegemony, and the **Wireless Hydrography** refit improves sea-lane reconnaissance.
+- **GitHub Repository**: <https://github.com/NoFires/victoria3-mare-nostrum>
+- Issues, balance feedback, and Pull Requests are welcome.
 
 ---
 
-## Compatibility & Load Order
+## Compatibility
 
-- Does not modify vanilla ship types, the Ship Designer UI, privateering missions, ship tooltips, or right-click menus; only adds a sovereignty widget to the sea-region panel.
-- Compatible with **[Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)**, **[Naval Treaty Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)**, Gora UI+, and map mods in any load order.
+- Uses isolated namespaces (`mnms_*`), hooks a sovereignty widget into `gui/sea_region_panel.gui`, and adds fleet composition weights to AI strategies.
+- Does not overwrite vanilla piracy/privateering missions, `custom_tooltip.gui`, `ship_designer_popup.gui`, or `right_click_menu.gui`; compatible with map mods and most UI mods.
+- No hard dependencies on **[Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)** or **[Naval Treaty Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)**; cross-mod interactions activate automatically when loaded together.
 
 ---
 
-## Version Info & Source
+## Current Features (`v0.1.0`)
 
-- **Version:** `v0.1.0` for Victoria 3 **`1.15.*`** (tested on `1.15.3`)
-- **Languages & MP:** Full English & Simplified Chinese localization, multiplayer synchronized
-- **Steam Workshop:** <https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281>
-- **GitHub:** <https://github.com/NoFires/victoria3-mare-nostrum> (issues, balance feedback, and PRs welcome)
+### Sea-Zone Sovereignty & Imperial Sea-Zone Ledger
+- Covers all navigable water regions on the map (compatible with map mods), classifying sea zones dynamically into three tiers (**Primary Trade Artery**, **Secondary Sea Lane**, and **Frontier Waters**) based on neighboring ports and maritime trade volume.
+- Includes an **Imperial Owned & Contested Sea-Zone Ledger** in the journal showing tier stars, zone names, contesting rivals, and control percentages, with map hover highlighting, one-click camera focus, and individual zone relinquishment.
+- Splits sea-region actions into **Proclaim High-Seas Sovereignty** (unclaimed waters) and **Contest Foreign Sovereignty** (claimed zones), displaying fleet thresholds, infamy, relation hits, and tension costs upfront.
+
+### Blue-Water Control Weighting & Decay
+- Control score relies primarily on **Capital Ships** and **Combat Cruisers**, factoring in armor, hull durability, armament cost, cruiser speed, flagship bonuses, fleet detection/screening, and range from home ports. Troopships, supply ships, coastal monitors, and submarines cannot claim open seas, and destroyers/torpedo boats carry low weight.
+- Control decays based on fleet presence and nearby infrastructure: returning to port grants a 2-month repair grace period, zones near owned Naval Logistics Centers or Coastal Fortifications decay slowly, unsupported open-ocean zones decay steadily, and zones contested by stronger rival fleets change hands faster.
+
+### Maritime Dividends, Admiralty Capacity & Armed Inspection
+- **Peacetime Commercial Layer (no DLC required)**: Controlling sea zones grants trade advantage, port/trade-center throughput, naval prestige, and stacking monthly **Maritime Charter Dues**. Expanding past **Admiralty Capacity** increases diplomatic influence and naval supply strain.
+- **Armed Maritime Inspection (optional, requires *The Great Wave* DLC)**: Standalone admiral-led naval mission that leaves vanilla privateering intact. Under Armed Inspection posture, fleets inspect non-allied shipping in sovereign waters for `+20%` charter dues at the cost of diplomatic resentment, escort interception risk, and international protest events if crossing into foreign or unclaimed waters.
+
+### Innocent Passage, High-Seas Standoffs & Maritime Diplomacy
+- Foreign warships passing through receive a 1-month Innocent Passage grace period; sustained presence lowers control and charter dues while raising tension toward standoff events.
+- Adds two bilateral treaties (**Mutual Freedom of Navigation Pact** and **Directed Maritime Escort Charter**) plus **14 illustrated diplomatic and flavor events** covering strategic corridor claims, high-seas interceptions, and late-game submarine raiding crises.
+
+### Mod Synergy
+- **With [Naval Treaty Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3838936983)**: Compliant signatories gain `+1` Admiralty Capacity and up to `+35` Conference voting weight; claiming new zones during a Naval Holiday doubles infamy; Submarine Protocols grant `+6%` sea control and `+10%` charter dues; Council Isolation Sanctions impose `-30%` sea control, `-2` Admiralty Capacity, and `-50%` charter dues.
+- **With [Iron & Steam: Naval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3726415174)**: Active Naval Arms Races add `+10%` blue-water projection, holding primary arteries sustains wartime fleet morale and unlocks Tier 2–3 oceanic hegemony bonuses, and the **Wireless Hydrography** refit improves sea-lane spotting.
+
+---
+
+## Version Info
+
+- **Current Version**: `v0.1.0` (Early Demo)
+- **Supported Languages**: English, 简体中文
+- **Multiplayer**: Synchronized
+- **Game Version**: Victoria 3 **`1.15.*`** (updated for `1.15.3`)
+- **Steam Workshop**: <https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281>
+- **GitHub Repository**: <https://github.com/NoFires/victoria3-mare-nostrum>

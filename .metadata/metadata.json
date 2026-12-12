@@ -3,7 +3,7 @@
   "id" : "mare_nostrum_maritime_sovereignty",
   "version" : "0.1.0",
   "supported_game_version" : "1.15.*",
-  "short_description" : "Claim and police sea lanes in peacetime with blue-water fleets, earn maritime charter dues, contest rival waters, and pair seamlessly with Iron & Steam: Naval Overhaul and Naval Treaty Expanded.",
+  "short_description" : "Adds dynamic global sea-zone sovereignty, blue-water fleet control, maritime passage dividends, high-seas standoffs, and optional integration with Iron & Steam: Naval Overhaul and Naval Treaty Expanded.",
   "tags" : [ "Gameplay", "Military", "Economy", "Diplomacy" ],
   "relationships" : [],
   "game_custom_data" : {

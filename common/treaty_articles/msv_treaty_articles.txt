@@ -104,6 +104,19 @@ msv_freedom_of_navigation = {
 				}
 				set_variable = { name = msv_tension value = 0 }
 			}
+			if = {
+				limit = {
+					has_global_variable = nte_mod_loaded
+					has_global_variable = gnl_treaty_stability
+					scope:msv_treaty_a = { has_variable = gnl_participating_country }
+					scope:msv_treaty_b = { has_variable = gnl_participating_country }
+				}
+				change_global_variable = { name = gnl_treaty_stability add = 2 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
 		}
 	}
 	on_withdrawal = {}
@@ -145,6 +158,17 @@ msv_freedom_of_navigation = {
 				limit = { has_law_or_variant = law_type:law_diplomatic_navy }
 				add = 2
 			}
+			if = {
+				limit = {
+					has_variable = msv_overextension
+					var:msv_overextension >= 1
+				}
+				add = 2
+			}
+			if = {
+				limit = { has_global_variable = gnl_naval_holiday_active }
+				add = 2
+			}
 		}
 
 		inherent_accept_score = {
@@ -161,6 +185,17 @@ msv_freedom_of_navigation = {
 				limit = {
 					has_global_variable = nte_mod_loaded
 					has_variable = gnl_participating_country
+				}
+				add = 10
+			}
+			if = {
+				limit = { has_global_variable = gnl_naval_holiday_active }
+				add = 12
+			}
+			if = {
+				limit = {
+					has_variable = msv_overextension
+					var:msv_overextension >= 1
 				}
 				add = 10
 			}
@@ -282,6 +317,19 @@ msv_maritime_charter = {
 				}
 				set_variable = { name = msv_tension value = 0 }
 			}
+			if = {
+				limit = {
+					has_global_variable = nte_mod_loaded
+					has_global_variable = gnl_treaty_stability
+					scope:msv_treaty_a = { has_variable = gnl_participating_country }
+					scope:msv_treaty_b = { has_variable = gnl_participating_country }
+				}
+				change_global_variable = { name = gnl_treaty_stability add = 2 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
 		}
 	}
 	on_withdrawal = {}
@@ -312,6 +360,21 @@ msv_maritime_charter = {
 
 		proposal_weight = {
 			value = 2
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							has_variable = msv_owned_zone_count
+							var:msv_owned_zone_count >= 3
+						}
+						AND = {
+							has_global_variable = naval_overhaul_active
+							has_variable = overhaul_arms_race_victor_flag
+						}
+					}
+				}
+				add = 2
+			}
 		}
 
 		inherent_accept_score = {
@@ -333,6 +396,13 @@ msv_maritime_charter = {
 				if = {
 					limit = { has_law_or_variant = law_type:law_free_trade }
 					add = 10
+				}
+				if = {
+					limit = {
+						has_global_variable = nte_mod_loaded
+						has_variable = nte_bilateral_restricted_flag
+					}
+					add = 12
 				}
 			}
 		}

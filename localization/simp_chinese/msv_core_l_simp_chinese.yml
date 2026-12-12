@@ -108,12 +108,12 @@
 
  msv_freedom_of_navigation: "自由航行协定"
  msv_freedom_of_navigation_desc: "双边海事协定，相互保障和平军舰通行权与主权航道内的商业善意。"
- msv_freedom_of_navigation_effects_desc: "• 豁免双方军舰在彼此主权海区内的“航行自由”摩擦与战力对冲。\n• 双方共同获得贸易容量与外交声誉加成。"
+ msv_freedom_of_navigation_effects_desc: "• 豁免双方军舰在彼此主权海区内的“航行自由”摩擦与战力对冲，生效时立即清零双方争议航道的海上紧张度。\n• 双方共同获得贸易容量与外交声誉加成。"
  msv_freedom_of_navigation_article_short_desc: "[FIRST_COUNTRY.GetNameNoFormatting]与[SECOND_COUNTRY.GetNameNoFormatting]在彼此主权海域互享和平通行权"
 
  msv_maritime_charter: "海洋护航特许状"
  msv_maritime_charter_desc: "由海权国家向贸易伙伴提供主权航道护航庇护与免摩擦通行特权。"
- msv_maritime_charter_effects_desc: "• 豁免伙伴国在我方主权海域内的通航摩擦。\n• 提升伙伴国贸易中心吞吐与贸易容量，以换取海权主导国的外交筹码与海军威望。"
+ msv_maritime_charter_effects_desc: "• 豁免伙伴国在我方主权海域内的通航摩擦，生效时立即清零双方争议航道的海上紧张度。\n• 提升伙伴国贸易中心吞吐与贸易容量，以换取海权主导国的外交筹码与海军威望。"
  msv_maritime_charter_article_short_desc: "[SOURCE_COUNTRY.GetNameNoFormatting]向[TARGET_COUNTRY.GetNameNoFormatting]提供主权航道护航庇护"
 
  # 顶部预警 (1.15.3 引擎键名)

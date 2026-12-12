@@ -108,12 +108,12 @@
 
  msv_freedom_of_navigation: "Freedom of Navigation Pact"
  msv_freedom_of_navigation_desc: "A mutual maritime accord guaranteeing peaceful naval passage and commercial goodwill across both nations' sovereign sea lanes."
- msv_freedom_of_navigation_effects_desc: "• Exempts both signatories' warships from Freedom of Navigation friction inside each other's sovereign sea zones.\n• Grants mutual maritime trade capacity and diplomatic reputation."
+ msv_freedom_of_navigation_effects_desc: "• Exempts both signatories' warships from Freedom of Navigation friction inside each other's sovereign sea zones and immediately resets mutual sea-lane tension to zero.\n• Grants mutual maritime trade capacity and diplomatic reputation."
  msv_freedom_of_navigation_article_short_desc: "Mutual peaceful passage across [FIRST_COUNTRY.GetNameNoFormatting] and [SECOND_COUNTRY.GetNameNoFormatting] sovereign waters"
 
  msv_maritime_charter: "Maritime Escort Charter"
  msv_maritime_charter_desc: "Extends a naval power's commercial sea-lane protection and sovereign passage rights to a trading partner."
- msv_maritime_charter_effects_desc: "• Exempts the partner from sovereign sea-lane friction.\n• Boosts the partner's trade centers and trade capacity in exchange for diplomatic leverage and naval prestige for the protector."
+ msv_maritime_charter_effects_desc: "• Exempts the partner from sovereign sea-lane friction and immediately resets bilateral sea-lane tension to zero.\n• Boosts the partner's trade centers and trade capacity in exchange for diplomatic leverage and naval prestige for the protector."
  msv_maritime_charter_article_short_desc: "[SOURCE_COUNTRY.GetNameNoFormatting] extends maritime escort protection to [TARGET_COUNTRY.GetNameNoFormatting]"
 
  # Alerts (1.15.3 engine keys)

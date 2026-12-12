@@ -54,10 +54,17 @@ msv_naval_mission_armed_inspection = {
 
 	ai_will_do = {
 		exists = commander
+		NOT = { has_global_variable = gnl_naval_holiday_active }
 		owner ?= {
 			msv_can_run_armed_inspection = yes
 			is_at_war = no
 			infamy < 25
+			NOT = {
+				AND = {
+					has_variable = msv_overextension
+					var:msv_overextension >= 2
+				}
+			}
 		}
 	}
 
@@ -65,10 +72,17 @@ msv_naval_mission_armed_inspection = {
 		value = 0
 		if = {
 			limit = {
+				NOT = { has_global_variable = gnl_naval_holiday_active }
 				owner ?= {
 					msv_can_run_armed_inspection = yes
 					is_at_war = no
 					infamy < 20
+					NOT = {
+						AND = {
+							has_variable = msv_overextension
+							var:msv_overextension >= 2
+						}
+					}
 				}
 			}
 			add = 15

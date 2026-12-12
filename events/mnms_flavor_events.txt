@@ -15,7 +15,7 @@ mnms_flavor.1 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_steam_ship"
+		texture = "gfx/interface/illustrations/event_images/mnms_coaling_arteries_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -99,7 +99,7 @@ mnms_flavor.2 = {
 	duration = 3
 
 	event_image = {
-		video = "europenorthamerica_capitalists_meeting"
+		texture = "gfx/interface/illustrations/event_images/mnms_maritime_exchange_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -365,7 +365,7 @@ mnms_flavor.5 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_politicians_arguing"
+		texture = "gfx/interface/illustrations/event_images/mnms_maritime_exchange_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -459,7 +459,7 @@ mnms_flavor.6 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_signed_contract"
+		texture = "gfx/interface/illustrations/event_images/mnms_maritime_exchange_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

@@ -1,0 +1,13 @@
+[English](CHANGELOG.md) | [简体中文](CHANGELOG_CN.md)
+
+# Changelog — Mare Nostrum: Maritime Sovereignty
+
+## [v0.1.0] - 2026-12-12
+
+### Added
+- Initial public release of Mare Nostrum: Maritime Sovereignty for Victoria 3 (1.15.*), bringing dynamic full-map navigable sea-zone sovereignty across all 106 water state regions with dynamic 3-tier sea-lane valuation (Primary Trade Artery, Secondary Sea Lane, Frontier Waters).
+- Ship-design weighted blue-water sea control scoring rewarding Capital Ships, Combat Cruisers, flagships, armor, durability, speed, detection/screening, and port endurance while blocking transport, supply, coastal, and destroyer/torpedo-boat spam.
+- Imperial Owned & Contested Sea-Zone Ledger inside the Maritime Sovereignty journal featuring interactive map hover highlighting, one-click camera focus, and individual sea-zone relinquishment, paired with clean split sea-region panel actions (Proclaim High-Seas Sovereignty vs. Contest Foreign Sovereignty) with transparent pre-click thresholds and costs.
+- Scheme A dual-layer maritime economy (peacetime trade dividends + stacking monthly Maritime Charter Dues with super-linear Admiralty Capacity overextension strain) plus optional high-risk Armed Maritime Inspection mission (ep2_content, zero overwrite of vanilla piracy/privateering).
+- Innocent Passage grace, Freedom of Navigation (FONOP) counterplay, bespoke bilateral treaties (Mutual Freedom of Navigation Pact & Directed Maritime Escort Charter), and 14 bespoke Victorian diplomatic and flavor events (including Strategic Corridor Proclaimed, High-Seas Interception & Shot Across the Bow, and Submarine Menace Along Sovereign Arteries).
+- Full zero-dependency soft compatibility with Iron & Steam: Naval Overhaul and Naval Treaty Expanded (arbitrary load order), including Naval Holiday double claim infamy, Submarine Protocol patrol/dues dividends, Council Isolation pariah penalties (-30% sea control, -2 capacity, -50% dues), and 100% bespoke Victorian event paintings, treaty/mission icons, and 1280x720 oil painting cover artwork.

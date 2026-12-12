@@ -125,14 +125,16 @@ msv_post_war_tension_relief = {
 	}
 }
 
-# Decisive naval victories swing contested, claimed, and rival sea-zone control toward the victor
+# Decisive naval victories swing contested, claimed, and rival sea-zone control toward the victor (30-day throttle prevents skirmish spam)
 msv_on_naval_battle_control_swing = {
 	effect = {
 		if = {
 			limit = {
 				is_country_alive = yes
 				has_port_country = yes
+				NOT = { has_variable = msv_battle_swing_cd }
 			}
+			set_variable = { name = msv_battle_swing_cd days = 30 }
 			save_temporary_scope_as = msv_victor
 			every_state_region = {
 				limit = {

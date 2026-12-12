@@ -1,11 +1,11 @@
 ﻿# ==============================================================================
-# Mare Nostrum: Maritime Sovereignty (msv_) - Victorian Admiralty Journal Widgets
+# Mare Nostrum: Maritime Sovereignty (mnms_) - Victorian Admiralty Journal Widgets
 # Zero vanilla GUI overrides; 100% observer-safe; dynamic Tri-Mod Synergy Ledger.
 # ==============================================================================
 
-types msv_admiralty_widget_types
+types mnms_admiralty_widget_types
 {
-	type msv_fancy_tooltip_decree = FancyTooltipWidgetType {
+	type mnms_fancy_tooltip_decree = FancyTooltipWidgetType {
 		blockoverride "text" {}
 
 		blockoverride "color" {
@@ -13,7 +13,7 @@ types msv_admiralty_widget_types
 		}
 
 		blockoverride "icon_texture" {
-			texture = "gfx/interface/icons/event_icons/msv_sovereignty_crest.png"
+			texture = "gfx/interface/icons/event_icons/mnms_sovereignty_crest.png"
 		}
 
 		blockoverride "name" {
@@ -21,7 +21,7 @@ types msv_admiralty_widget_types
 		}
 
 		blockoverride "type" {
-			text = "msv_tt_type_admiralty_directive"
+			text = "mnms_tt_type_admiralty_directive"
 		}
 
 		blockoverride "tooltip_content_after" {
@@ -59,7 +59,7 @@ types msv_admiralty_widget_types
 					autoresize = yes
 					align = nobaseline
 					using = tooltip_font
-					text = "msv_decree_status_ready"
+					text = "mnms_decree_status_ready"
 				}
 
 				textbox = {
@@ -67,7 +67,7 @@ types msv_admiralty_widget_types
 					autoresize = yes
 					align = nobaseline
 					using = tooltip_font
-					text = "msv_decree_status_blocked"
+					text = "mnms_decree_status_blocked"
 				}
 			}
 
@@ -83,7 +83,7 @@ types msv_admiralty_widget_types
 				using = tooltip_segment_margin
 
 				custom_tooltip_textbox_fixed_width = {
-					text = "msv_tt_sec_requirements"
+					text = "mnms_tt_sec_requirements"
 				}
 
 				custom_tooltip_textbox_fixed_width = {
@@ -99,7 +99,7 @@ types msv_admiralty_widget_types
 				using = tooltip_segment_margin
 
 				custom_tooltip_textbox_fixed_width = {
-					text = "msv_tt_sec_effects"
+					text = "mnms_tt_sec_effects"
 				}
 
 				custom_tooltip_textbox_fixed_width = {
@@ -109,11 +109,11 @@ types msv_admiralty_widget_types
 		}
 	}
 
-	type msv_decree_card = widget {
+	type mnms_decree_card = widget {
 		size = { 250 118 }
 		alpha = "[TransparentIfFalse(IsValid( ScriptedButton.ExecuteEffect ))]"
 		tooltipwidget = {
-			msv_fancy_tooltip_decree = {}
+			mnms_fancy_tooltip_decree = {}
 		}
 
 		background = {
@@ -216,7 +216,7 @@ types msv_admiralty_widget_types
 						autoresize = yes
 						align = nobaseline
 						fontsize = 13
-						text = "msv_decree_status_ready"
+						text = "mnms_decree_status_ready"
 					}
 
 					textbox = {
@@ -225,7 +225,7 @@ types msv_admiralty_widget_types
 						autoresize = yes
 						align = nobaseline
 						fontsize = 13
-						text = "msv_decree_status_blocked"
+						text = "mnms_decree_status_blocked"
 					}
 				}
 
@@ -242,7 +242,7 @@ types msv_admiralty_widget_types
 				enabled = "[IsValid( ScriptedButton.ExecuteEffect )]"
 				onclick = "[Execute( ScriptedButton.ExecuteEffect )]"
 				tooltipwidget = {
-					msv_fancy_tooltip_decree = {}
+					mnms_fancy_tooltip_decree = {}
 				}
 
 				textbox = {
@@ -250,7 +250,7 @@ types msv_admiralty_widget_types
 					autoresize = yes
 					align = center|nobaseline
 					fontsize = 14
-					text = "msv_decree_btn_enact"
+					text = "mnms_decree_btn_enact"
 				}
 			}
 		}
@@ -258,13 +258,13 @@ types msv_admiralty_widget_types
 }
 
 widget = {
-	name = "widget_msv_hide_default_buttons"
+	name = "widget_mnms_hide_default_buttons"
 	size = { 0 0 }
 }
 
 # Illustrated Admiralty Chartroom Panoramic Banner
 widget = {
-	name = "widget_msv_admiralty_banner"
+	name = "widget_mnms_admiralty_banner"
 	size = { 510 174 }
 	visible = "[JournalEntry.GetCountry.IsValid]"
 
@@ -285,7 +285,7 @@ widget = {
 		margin = { 4 2 }
 		alpha = 0.90
 		using = top_illu_properties
-		texture = "gfx/interface/illustrations/journal/msv_admiralty_chart_banner.png"
+		texture = "gfx/interface/illustrations/journal/mnms_admiralty_chart_banner.png"
 	}
 
 	# Top Ribbon: Admiralty Compass Crest + Flag + Live Status Pill
@@ -314,7 +314,7 @@ widget = {
 
 			icon = {
 				size = { 28 28 }
-				texture = "gfx/interface/icons/event_icons/msv_sovereignty_crest.png"
+				texture = "gfx/interface/icons/event_icons/mnms_sovereignty_crest.png"
 			}
 
 			tiny_flag = {
@@ -327,12 +327,12 @@ widget = {
 				align = left|nobaseline
 				elide = right
 				fontsize = 14
-				text = "msv_banner_ribbon_title"
+				text = "mnms_banner_ribbon_title"
 			}
 
 			# Status Pill: Overextended (Red)
 			flowcontainer = {
-				visible = "[GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_overextension').GetValue, '(CFixedPoint)1')]"
+				visible = "[GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)1')]"
 				spacing = 4
 				margin = { 8 3 }
 
@@ -351,13 +351,13 @@ widget = {
 					autoresize = yes
 					align = nobaseline
 					fontsize = 13
-					text = "msv_pill_overextended"
+					text = "mnms_pill_overextended"
 				}
 			}
 
 			# Status Pill: Contested Waters (Amber)
 			flowcontainer = {
-				visible = "[And(LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_overextension').GetValue, '(CFixedPoint)1'), JournalEntry.GetCountry.MakeScope.Var('msv_fonop_alert_flag').IsSet)]"
+				visible = "[And(LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)1'), JournalEntry.GetCountry.MakeScope.Var('mnms_fonop_alert_flag').IsSet)]"
 				spacing = 4
 				margin = { 8 3 }
 
@@ -376,13 +376,13 @@ widget = {
 					autoresize = yes
 					align = nobaseline
 					fontsize = 13
-					text = "msv_pill_contested"
+					text = "mnms_pill_contested"
 				}
 			}
 
 			# Status Pill: Lanes Secured (Teal/Green)
 			flowcontainer = {
-				visible = "[And(LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_overextension').GetValue, '(CFixedPoint)1'), And(Not(JournalEntry.GetCountry.MakeScope.Var('msv_fonop_alert_flag').IsSet), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_owned_zone_count').GetValue, '(CFixedPoint)1')))]"
+				visible = "[And(LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_overextension').GetValue, '(CFixedPoint)1'), And(Not(JournalEntry.GetCountry.MakeScope.Var('mnms_fonop_alert_flag').IsSet), GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_owned_zone_count').GetValue, '(CFixedPoint)1')))]"
 				spacing = 4
 				margin = { 8 3 }
 
@@ -401,13 +401,13 @@ widget = {
 					autoresize = yes
 					align = nobaseline
 					fontsize = 13
-					text = "msv_pill_secured"
+					text = "mnms_pill_secured"
 				}
 			}
 
 			# Status Pill: Ready to Deploy (Neutral Slate)
 			flowcontainer = {
-				visible = "[LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_owned_zone_count').GetValue, '(CFixedPoint)1')]"
+				visible = "[LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_owned_zone_count').GetValue, '(CFixedPoint)1')]"
 				spacing = 4
 				margin = { 8 3 }
 
@@ -426,7 +426,7 @@ widget = {
 					autoresize = yes
 					align = nobaseline
 					fontsize = 13
-					text = "msv_pill_ready"
+					text = "mnms_pill_ready"
 				}
 			}
 		}
@@ -468,14 +468,14 @@ widget = {
 					align = left|nobaseline
 					elide = right
 					fontsize = 15
-					raw_text = "[Localize('msv_banner_zones_prefix')] #v [JournalEntry.GetCountry.MakeScope.Var('msv_owned_zone_count').GetValue|0]#! / #v [JournalEntry.GetCountry.MakeScope.Var('msv_capacity').GetValue|0]#!"
+					raw_text = "[Localize('mnms_banner_zones_prefix')] #v [JournalEntry.GetCountry.MakeScope.Var('mnms_owned_zone_count').GetValue|0]#! / #v [JournalEntry.GetCountry.MakeScope.Var('mnms_capacity').GetValue|0]#!"
 				}
 
 				textbox = {
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 15
-					raw_text = "[Localize('msv_banner_dues_prefix')] #g @money!+[JournalEntry.GetCountry.MakeScope.Var('msv_monthly_dues').GetValue|0]#!"
+					raw_text = "[Localize('mnms_banner_dues_prefix')] #g @money!+[JournalEntry.GetCountry.MakeScope.Var('mnms_monthly_dues').GetValue|0]#!"
 				}
 			}
 
@@ -483,22 +483,22 @@ widget = {
 				size = { 474 10 }
 
 				gold_progressbar_horizontal = {
-					visible = "[Not(JournalEntry.GetCountry.MakeScope.Var('msv_fonop_alert_flag').IsSet)]"
+					visible = "[Not(JournalEntry.GetCountry.MakeScope.Var('mnms_fonop_alert_flag').IsSet)]"
 					size = { 100% 100% }
 					blockoverride "values" {
 						min = 0
 						max = 150
-						value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.Var('msv_effective_score').GetValue )]"
+						value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue )]"
 					}
 				}
 
 				bad_progressbar_horizontal = {
-					visible = "[JournalEntry.GetCountry.MakeScope.Var('msv_fonop_alert_flag').IsSet]"
+					visible = "[JournalEntry.GetCountry.MakeScope.Var('mnms_fonop_alert_flag').IsSet]"
 					size = { 100% 100% }
 					blockoverride "values" {
 						min = 0
 						max = 150
-						value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.Var('msv_effective_score').GetValue )]"
+						value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue )]"
 					}
 				}
 			}
@@ -508,7 +508,7 @@ widget = {
 
 # Victorian Admiralty Sovereignty & Tri-Mod Synergy Ledger
 flowcontainer = {
-	name = "widget_msv_admiralty_ledger"
+	name = "widget_mnms_admiralty_ledger"
 	direction = vertical
 	parentanchor = hcenter
 	visible = "[JournalEntry.GetCountry.IsValid]"
@@ -546,7 +546,7 @@ flowcontainer = {
 				fontsize = 15
 			}
 			blockoverride "text" {
-				text = "msv_ledger_header"
+				text = "mnms_ledger_header"
 			}
 		}
 
@@ -563,14 +563,14 @@ flowcontainer = {
 					size = { 0 20 }
 					align = left|nobaseline
 					fontsize = 14
-					text = "msv_ledger_score_label"
+					text = "mnms_ledger_score_label"
 				}
 				textbox = {
 					autoresize = yes
 					minimumsize = { 100 0 }
 					align = right|nobaseline
 					fontsize = 14
-					raw_text = "#v [JournalEntry.GetCountry.MakeScope.Var('msv_effective_score').GetValue|0]#!"
+					raw_text = "#v [JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue|0]#!"
 				}
 			}
 		}
@@ -588,28 +588,28 @@ flowcontainer = {
 					size = { 0 20 }
 					align = left|nobaseline
 					fontsize = 14
-					text = "msv_ledger_posture_label"
+					text = "mnms_ledger_posture_label"
 				}
 				textbox = {
-					visible = "[EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_posture').GetValue, '(CFixedPoint)1')]"
+					visible = "[EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)1')]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_posture_open"
+					text = "mnms_ledger_posture_open"
 				}
 				textbox = {
-					visible = "[EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_posture').GetValue, '(CFixedPoint)3')]"
+					visible = "[EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)3')]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_posture_armed"
+					text = "mnms_ledger_posture_armed"
 				}
 				textbox = {
-					visible = "[And(Not(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_posture').GetValue, '(CFixedPoint)1')), Not(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('msv_posture').GetValue, '(CFixedPoint)3')))]"
+					visible = "[And(Not(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)1')), Not(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('mnms_posture').GetValue, '(CFixedPoint)3')))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_posture_dues"
+					text = "mnms_ledger_posture_dues"
 				}
 			}
 		}
@@ -628,56 +628,56 @@ flowcontainer = {
 					size = { 0 20 }
 					align = left|nobaseline
 					fontsize = 14
-					text = "msv_ledger_nte_label"
+					text = "mnms_ledger_nte_label"
 				}
 				textbox = {
 					visible = "[JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_nte_mothballed"
+					text = "mnms_ledger_nte_mothballed"
 				}
 				textbox = {
 					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_restricted_flag').IsSet)]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_nte_bilateral"
+					text = "mnms_ledger_nte_bilateral"
 				}
 				textbox = {
 					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_restricted_flag').IsSet), JournalEntry.GetCountry.MakeScope.Var('nte_global_over_limit_flag').IsSet))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_nte_breach"
+					text = "mnms_ledger_nte_breach"
 				}
 				textbox = {
 					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_restricted_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_global_over_limit_flag').IsSet), And(GetGlobalVariable('gnl_naval_holiday_active').IsSet, JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet))))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_nte_holiday"
+					text = "mnms_ledger_nte_holiday"
 				}
 				textbox = {
 					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_restricted_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_global_over_limit_flag').IsSet), And(Not(And(GetGlobalVariable('gnl_naval_holiday_active').IsSet, JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet)), JournalEntry.GetCountry.MakeScope.Var('nte_submarine_protocol_active').IsSet))))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_nte_sub_protocol"
+					text = "mnms_ledger_nte_sub_protocol"
 				}
 				textbox = {
 					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_restricted_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_global_over_limit_flag').IsSet), And(Not(GetGlobalVariable('gnl_naval_holiday_active').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_submarine_protocol_active').IsSet), JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet)))))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_nte_compliant"
+					text = "mnms_ledger_nte_compliant"
 				}
 				textbox = {
 					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_restricted_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_global_over_limit_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_submarine_protocol_active').IsSet), Not(JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet)))))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_nte_unbound"
+					text = "mnms_ledger_nte_unbound"
 				}
 			}
 		}
@@ -696,42 +696,313 @@ flowcontainer = {
 					size = { 0 20 }
 					align = left|nobaseline
 					fontsize = 14
-					text = "msv_ledger_isno_label"
+					text = "mnms_ledger_isno_label"
 				}
 				textbox = {
 					visible = "[JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_isno_arms_race"
+					text = "mnms_ledger_isno_arms_race"
 				}
 				textbox = {
 					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid), JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet)]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_isno_victor"
+					text = "mnms_ledger_isno_victor"
 				}
 				textbox = {
 					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid), And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet), JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_defeated_flag').IsSet))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_isno_defeated"
+					text = "mnms_ledger_isno_defeated"
 				}
 				textbox = {
-					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid), And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_defeated_flag').IsSet), JournalEntry.GetCountry.MakeScope.Var('msv_wartime_artery_secured').IsSet)))]"
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid), And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_defeated_flag').IsSet), JournalEntry.GetCountry.MakeScope.Var('mnms_wartime_artery_secured').IsSet)))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_isno_wartime_artery"
+					text = "mnms_ledger_isno_wartime_artery"
 				}
 				textbox = {
-					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid), And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_defeated_flag').IsSet), Not(JournalEntry.GetCountry.MakeScope.Var('msv_wartime_artery_secured').IsSet))))]"
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid), And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_defeated_flag').IsSet), Not(JournalEntry.GetCountry.MakeScope.Var('mnms_wartime_artery_secured').IsSet))))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
-					text = "msv_ledger_isno_peacetime"
+					text = "mnms_ledger_isno_peacetime"
+				}
+			}
+		}
+	}
+
+	# Sovereign & Claimed Sea Corridors Roster (interactive map highlight, zoom & quick relinquish)
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+		margin = { 6 6 }
+		visible = "[Or(Not(IsDataModelEmpty(JournalEntry.GetCountry.MakeScope.GetList('mnms_owned_seas_list'))), Not(IsDataModelEmpty(JournalEntry.GetCountry.MakeScope.GetList('mnms_claiming_seas_list'))))]"
+
+		background = {
+			using = entry_bg_fancy_dark
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = add
+				alpha = 0.20
+				texture = "gfx/interface/backgrounds/paper_texture.dds"
+			}
+		}
+
+		default_header_clean = {
+			blockoverride "size" {
+				size = { 496 30 }
+			}
+			blockoverride "text_mod" {
+				max_width = 480
+			}
+			blockoverride "margin" {
+				margin = { 8 0 }
+			}
+			blockoverride "text_size" {
+				fontsize = 14
+			}
+			blockoverride "text" {
+				text = "mnms_ledger_seas_header"
+			}
+		}
+
+		# Owned Sovereign Sea Corridors
+		dynamicgridbox = {
+			visible = "[Not(IsDataModelEmpty(JournalEntry.GetCountry.MakeScope.GetList('mnms_owned_seas_list')))]"
+			datamodel = "[JournalEntry.GetCountry.MakeScope.GetList('mnms_owned_seas_list')]"
+
+			item = {
+				widget = {
+					size = { 496 32 }
+					datacontext = "[Scope.GetStateRegion]"
+					visible = "[Scope.IsSet]"
+
+					background = {
+						using = dark_area
+						alpha = 0.24
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						margin = { 4 0 }
+						spacing = 4
+
+						button = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 28 }
+							using = clean_button
+							onclick = "[StateRegion.GetStrategicRegion.ZoomToFar]"
+							onmousehierarchyenter = "[AccessHighlightManager.HighlightStateRegion(StateRegion.Self)]"
+							onmousehierarchyleave = "[AccessHighlightManager.RemoveHighlight]"
+							tooltip = "mnms_ledger_sea_row_tt"
+
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								margin = { 6 0 }
+								spacing = 6
+
+								textbox = {
+									visible = "[GreaterThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_tier').GetValue, '(CFixedPoint)3')]"
+									autoresize = yes
+									align = left|nobaseline
+									fontsize = 13
+									raw_text = "#p ★#!"
+								}
+
+								textbox = {
+									visible = "[EqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_tier').GetValue, '(CFixedPoint)2')]"
+									autoresize = yes
+									align = left|nobaseline
+									fontsize = 13
+									raw_text = "#v ◆#!"
+								}
+
+								textbox = {
+									visible = "[LessThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_tier').GetValue, '(CFixedPoint)1')]"
+									autoresize = yes
+									align = left|nobaseline
+									fontsize = 13
+									raw_text = "◇"
+								}
+
+								textbox = {
+									layoutpolicy_horizontal = expanding
+									size = { 0 20 }
+									align = left|nobaseline
+									elide = right
+									fontsize = 14
+									raw_text = "[StateRegion.GetName]"
+								}
+
+								hbox = {
+									visible = "[StateRegion.MakeScope.Var('mnms_top_challenger').GetCountry.IsValid]"
+									spacing = 4
+
+									tiny_flag = {
+										datacontext = "[StateRegion.MakeScope.Var('mnms_top_challenger').GetCountry]"
+									}
+
+									textbox = {
+										autoresize = yes
+										align = right|nobaseline
+										fontsize = 13
+										text = "mnms_ledger_row_contested"
+									}
+								}
+
+								textbox = {
+									visible = "[GreaterThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_control').GetValue, '(CFixedPoint)60')]"
+									autoresize = yes
+									minimumsize = { 46 0 }
+									align = right|nobaseline
+									fontsize = 14
+									raw_text = "#g [StateRegion.MakeScope.Var('mnms_control').GetValue|0]%#!"
+								}
+
+								textbox = {
+									visible = "[And(LessThan_CFixedPoint(StateRegion.MakeScope.Var('mnms_control').GetValue, '(CFixedPoint)60'), GreaterThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_control').GetValue, '(CFixedPoint)30'))]"
+									autoresize = yes
+									minimumsize = { 46 0 }
+									align = right|nobaseline
+									fontsize = 14
+									raw_text = "#v [StateRegion.MakeScope.Var('mnms_control').GetValue|0]%#!"
+								}
+
+								textbox = {
+									visible = "[LessThan_CFixedPoint(StateRegion.MakeScope.Var('mnms_control').GetValue, '(CFixedPoint)30')]"
+									autoresize = yes
+									minimumsize = { 46 0 }
+									align = right|nobaseline
+									fontsize = 14
+									raw_text = "#n [StateRegion.MakeScope.Var('mnms_control').GetValue|0]%#!"
+								}
+							}
+						}
+
+						button = {
+							using = default_button
+							size = { 54 24 }
+							visible = "[And(And(GetPlayer.IsValid, Not(GetMetaPlayer.IsObserver)), And(JournalEntry.GetCountry.IsLocalPlayer, GetScriptedGui('mnms_relinquish_sea_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', StateRegion.MakeScope).End)))]"
+							enabled = "[GetScriptedGui('mnms_relinquish_sea_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', StateRegion.MakeScope).End)]"
+							onclick = "[GetScriptedGui('mnms_relinquish_sea_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', StateRegion.MakeScope).End)]"
+							tooltip = "mnms_btn_relinquish_tt"
+							fontsize = 12
+							text = "mnms_ledger_btn_drop"
+						}
+					}
+				}
+			}
+		}
+
+		# Active Unowned Sea Claims in Progress
+		dynamicgridbox = {
+			visible = "[Not(IsDataModelEmpty(JournalEntry.GetCountry.MakeScope.GetList('mnms_claiming_seas_list')))]"
+			datamodel = "[JournalEntry.GetCountry.MakeScope.GetList('mnms_claiming_seas_list')]"
+
+			item = {
+				widget = {
+					size = { 496 30 }
+					datacontext = "[Scope.GetStateRegion]"
+					visible = "[Scope.IsSet]"
+
+					background = {
+						using = dark_area
+						alpha = 0.16
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						margin = { 4 0 }
+						spacing = 4
+
+						button = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 26 }
+							using = clean_button
+							onclick = "[StateRegion.GetStrategicRegion.ZoomToFar]"
+							onmousehierarchyenter = "[AccessHighlightManager.HighlightStateRegion(StateRegion.Self)]"
+							onmousehierarchyleave = "[AccessHighlightManager.RemoveHighlight]"
+							tooltip = "mnms_ledger_sea_row_tt"
+
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								margin = { 6 0 }
+								spacing = 6
+
+								textbox = {
+									visible = "[GreaterThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_tier').GetValue, '(CFixedPoint)3')]"
+									autoresize = yes
+									align = left|nobaseline
+									fontsize = 13
+									raw_text = "#p ★#!"
+								}
+
+								textbox = {
+									visible = "[EqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_tier').GetValue, '(CFixedPoint)2')]"
+									autoresize = yes
+									align = left|nobaseline
+									fontsize = 13
+									raw_text = "#v ◆#!"
+								}
+
+								textbox = {
+									visible = "[LessThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_tier').GetValue, '(CFixedPoint)1')]"
+									autoresize = yes
+									align = left|nobaseline
+									fontsize = 13
+									raw_text = "◇"
+								}
+
+								textbox = {
+									layoutpolicy_horizontal = expanding
+									size = { 0 20 }
+									align = left|nobaseline
+									elide = right
+									fontsize = 14
+									raw_text = "[StateRegion.GetName]"
+								}
+
+								textbox = {
+									autoresize = yes
+									align = right|nobaseline
+									fontsize = 13
+									text = "mnms_ledger_row_claiming"
+								}
+
+								textbox = {
+									autoresize = yes
+									minimumsize = { 46 0 }
+									align = right|nobaseline
+									fontsize = 14
+									raw_text = "#v [StateRegion.MakeScope.Var('mnms_control').GetValue|0]%#!"
+								}
+							}
+						}
+
+						button = {
+							using = default_button
+							size = { 54 24 }
+							visible = "[And(And(GetPlayer.IsValid, Not(GetMetaPlayer.IsObserver)), And(JournalEntry.GetCountry.IsLocalPlayer, GetScriptedGui('mnms_relinquish_sea_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', StateRegion.MakeScope).End)))]"
+							enabled = "[GetScriptedGui('mnms_relinquish_sea_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', StateRegion.MakeScope).End)]"
+							onclick = "[GetScriptedGui('mnms_relinquish_sea_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', StateRegion.MakeScope).End)]"
+							tooltip = "mnms_btn_relinquish_tt"
+							fontsize = 12
+							text = "mnms_ledger_btn_drop"
+						}
+					}
 				}
 			}
 		}
@@ -740,7 +1011,7 @@ flowcontainer = {
 
 # Two-Column Victorian Admiralty Directive Cards Grid
 flowcontainer = {
-	name = "widget_msv_decree_grid"
+	name = "widget_mnms_decree_grid"
 	direction = vertical
 	parentanchor = hcenter
 	spacing = 4
@@ -759,7 +1030,7 @@ flowcontainer = {
 				size = { 254 122 }
 				visible = "[ScriptedButton.IsVisible]"
 
-				msv_decree_card = {
+				mnms_decree_card = {
 					parentanchor = center
 				}
 			}

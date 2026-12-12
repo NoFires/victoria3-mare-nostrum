@@ -1,0 +1,317 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (mnms_) - Journal Entry Scripted Buttons
+# ==============================================================================
+
+mnms_btn_posture_open_seas = {
+	name = "mnms_btn_posture_open_seas_name"
+	desc = "mnms_btn_posture_open_seas_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_foreign_affairs.dds"
+
+	visible = {
+		has_port_country = yes
+	}
+
+	possible = {
+		has_variable = mnms_owned_zone_count
+		var:mnms_owned_zone_count >= 1
+		custom_tooltip = {
+			text = mnms_posture_cd_tt
+			NOT = { has_variable = mnms_posture_change_cd }
+		}
+		NOT = {
+			AND = {
+				has_variable = mnms_posture
+				var:mnms_posture = 1
+			}
+		}
+	}
+
+	effect = {
+		set_variable = { name = mnms_posture value = 1 }
+		set_variable = { name = mnms_posture_change_cd days = 180 }
+		mnms_clear_country_posture_modifiers = yes
+		add_modifier = { name = mnms_posture_open_seas }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+mnms_btn_posture_charter_dues = {
+	name = "mnms_btn_posture_charter_dues_name"
+	desc = "mnms_btn_posture_charter_dues_desc"
+	icon = "gfx/interface/illustrations/journal/mnms_admiralty_chart_banner.png"
+
+	visible = {
+		has_port_country = yes
+	}
+
+	possible = {
+		has_variable = mnms_owned_zone_count
+		var:mnms_owned_zone_count >= 1
+		custom_tooltip = {
+			text = mnms_posture_cd_tt
+			NOT = { has_variable = mnms_posture_change_cd }
+		}
+		NOT = {
+			AND = {
+				has_variable = mnms_posture
+				var:mnms_posture = 2
+			}
+		}
+	}
+
+	effect = {
+		set_variable = { name = mnms_posture value = 2 }
+		set_variable = { name = mnms_posture_change_cd days = 180 }
+		mnms_clear_country_posture_modifiers = yes
+		add_modifier = { name = mnms_posture_charter_dues }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+mnms_btn_posture_armed_inspection = {
+	name = "mnms_btn_posture_armed_inspection_name"
+	desc = "mnms_btn_posture_armed_inspection_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_crises.dds"
+
+	visible = {
+		has_dlc_feature = ep2_content
+		has_port_country = yes
+	}
+
+	possible = {
+		has_dlc_feature = ep2_content
+		has_variable = mnms_owned_zone_count
+		var:mnms_owned_zone_count >= 1
+		custom_tooltip = {
+			text = mnms_posture_cd_tt
+			NOT = { has_variable = mnms_posture_change_cd }
+		}
+		NOT = {
+			AND = {
+				has_variable = mnms_posture
+				var:mnms_posture = 3
+			}
+		}
+	}
+
+	effect = {
+		set_variable = { name = mnms_posture value = 3 }
+		set_variable = { name = mnms_posture_change_cd days = 180 }
+		mnms_clear_country_posture_modifiers = yes
+		add_modifier = { name = mnms_posture_armed_inspection }
+		change_infamy = 2
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = mnms_btn_armed_nte_shock_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = -3 }
+				if = {
+					limit = { global_var:gnl_treaty_stability < 0 }
+					set_global_variable = { name = gnl_treaty_stability value = 0 }
+				}
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+mnms_btn_retrench_weakest_zone = {
+	name = "mnms_btn_retrench_weakest_zone_name"
+	desc = "mnms_btn_retrench_weakest_zone_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_internal_affairs.dds"
+
+	visible = {
+		has_variable = mnms_owned_zone_count
+		var:mnms_owned_zone_count >= 1
+	}
+
+	possible = {
+		has_variable = mnms_owned_zone_count
+		var:mnms_owned_zone_count >= 1
+		custom_tooltip = {
+			text = mnms_retrench_cd_tt
+			NOT = { has_variable = mnms_retrench_cd }
+		}
+	}
+
+	effect = {
+		set_variable = { name = mnms_retrench_cd days = 730 }
+		if = {
+			limit = {
+				has_variable = mnms_overextension
+				var:mnms_overextension >= 1
+			}
+			add_modifier = {
+				name = mnms_mod_overextension_retrenchment
+				days = 365
+			}
+			if = {
+				limit = {
+					has_global_variable = nte_mod_loaded
+					has_global_variable = gnl_treaty_stability
+					has_variable = gnl_participating_country
+				}
+				custom_tooltip = mnms_btn_retrench_nte_tt
+				hidden_effect = {
+					change_global_variable = { name = gnl_treaty_stability add = 2 }
+					if = {
+						limit = { global_var:gnl_treaty_stability > 100 }
+						set_global_variable = { name = gnl_treaty_stability value = 100 }
+					}
+				}
+			}
+		}
+		mnms_relinquish_weakest_zone_effect = yes
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+mnms_btn_freedom_of_seas_declaration = {
+	name = "mnms_btn_freedom_of_seas_declaration_name"
+	desc = "mnms_btn_freedom_of_seas_declaration_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_international_situations.dds"
+
+	visible = {
+		has_variable = mnms_owned_zone_count
+		var:mnms_owned_zone_count >= 1
+	}
+
+	possible = {
+		NOT = { has_variable = mnms_fots_declaration_cd }
+		has_variable = mnms_owned_zone_count
+		var:mnms_owned_zone_count >= 1
+	}
+
+	effect = {
+		set_variable = { name = mnms_fots_declaration_cd days = 1825 }
+		set_variable = { name = mnms_posture value = 1 }
+		set_variable = { name = mnms_posture_change_cd days = 180 }
+		mnms_clear_country_posture_modifiers = yes
+		add_modifier = { name = mnms_posture_open_seas }
+		add_modifier = {
+			name = mnms_mod_freedom_of_seas_declaration
+			days = 1095
+		}
+		every_state_region = {
+			limit = {
+				is_state_region_land = no
+				has_variable = mnms_owner
+				var:mnms_owner ?= root
+			}
+			set_variable = { name = mnms_tension value = 0 }
+		}
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = mnms_btn_fots_nte_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = 4 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+mnms_btn_admiralty_show_of_force = {
+	name = "mnms_btn_admiralty_show_of_force_name"
+	desc = "mnms_btn_admiralty_show_of_force_desc"
+	icon = "gfx/interface/illustrations/journal/je_group_illu_expeditions.dds"
+
+	visible = {
+		has_port_country = yes
+		navy_size >= 10
+	}
+
+	possible = {
+		influence >= 50
+		custom_tooltip = {
+			text = mnms_show_of_force_cd_tt
+			NOT = { has_variable = mnms_show_of_force_cd }
+		}
+		custom_tooltip = {
+			text = mnms_show_of_force_need_target_tt
+			OR = {
+				has_variable = mnms_fonop_alert_flag
+				any_state_region = {
+					is_state_region_land = no
+					has_variable = mnms_claimant
+					var:mnms_claimant ?= root
+				}
+			}
+		}
+	}
+
+	effect = {
+		set_variable = { name = mnms_show_of_force_cd days = 1095 }
+		change_infamy = 1.5
+		add_modifier = {
+			name = mnms_mod_fonop_standoff_resolve
+			days = 365
+		}
+		custom_tooltip = mnms_btn_show_of_force_effect_tt
+		if = {
+			limit = {
+				has_global_variable = naval_overhaul_active
+				has_variable = naval_arms_race_rival
+			}
+			custom_tooltip = mnms_btn_show_of_force_isno_tt
+			hidden_effect = {
+				set_variable = { name = mnms_show_of_force_surge_flag days = 45 }
+			}
+		}
+		hidden_effect = {
+			every_state_region = {
+				limit = {
+					is_state_region_land = no
+					OR = {
+						AND = {
+							has_variable = mnms_owner
+							var:mnms_owner ?= root
+							has_variable = mnms_fonop_streak
+							var:mnms_fonop_streak >= 1
+						}
+						AND = {
+							has_variable = mnms_claimant
+							var:mnms_claimant ?= root
+						}
+					}
+				}
+				change_variable = { name = mnms_control add = 15 }
+				if = {
+					limit = { var:mnms_control > 100 }
+					set_variable = { name = mnms_control value = 100 }
+				}
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}

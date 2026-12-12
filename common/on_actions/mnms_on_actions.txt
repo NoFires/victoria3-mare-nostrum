@@ -1,0 +1,193 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (mnms_) - On Actions & Lifecycle Self-Healing
+# Appends ONLY to Vanilla on_actions lists (zero effect-block overwrite).
+# Dispatches naval-mission checks to hidden events/mnms_engine_events.txt.
+# ==============================================================================
+
+on_game_started_after_lobby = {
+	on_actions = {
+		mnms_startup_action
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		mnms_monthly_global_action
+	}
+}
+
+on_yearly_pulse = {
+	on_actions = {
+		mnms_yearly_global_action
+	}
+}
+
+on_monthly_pulse_country = {
+	random_events = {
+		chance_to_happen = 8
+		100 = 0
+		6 = mnms_flavor.1
+		6 = mnms_flavor.2
+		5 = mnms_flavor.3
+		5 = mnms_flavor.4
+		6 = mnms_flavor.5
+		5 = mnms_flavor.6
+	}
+}
+
+# Lifecycle Self-Healing Hooks (Loss of Ports, Subject Status, War End)
+on_state_owner_change = {
+	on_actions = {
+		mnms_check_landlocked_cleanup
+	}
+}
+
+on_become_subject = {
+	on_actions = {
+		mnms_check_subject_cleanup
+	}
+}
+
+on_war_end = {
+	on_actions = {
+		mnms_post_war_tension_relief
+	}
+}
+
+on_naval_battle_won = {
+	on_actions = {
+		mnms_on_naval_battle_control_swing
+	}
+}
+
+mnms_startup_action = {
+	effect = {
+		mnms_init_global_system = yes
+	}
+}
+
+mnms_monthly_global_action = {
+	effect = {
+		random_country = {
+			limit = { is_country_alive = yes }
+			trigger_event = { id = mnms_engine.1 }
+		}
+	}
+}
+
+mnms_yearly_global_action = {
+	effect = {
+		mnms_yearly_maintenance_and_telemetry = yes
+	}
+}
+
+mnms_check_landlocked_cleanup = {
+	effect = {
+		if = {
+			limit = {
+				exists = owner
+				owner = {
+					has_variable = mnms_owned_zone_count
+					var:mnms_owned_zone_count >= 1
+					has_port_country = no
+				}
+			}
+			owner = {
+				mnms_release_all_country_zones_effect = yes
+			}
+		}
+	}
+}
+
+mnms_check_subject_cleanup = {
+	effect = {
+		if = {
+			limit = {
+				has_variable = mnms_owned_zone_count
+				var:mnms_owned_zone_count >= 1
+				has_port_country = no
+			}
+			mnms_release_all_country_zones_effect = yes
+		}
+	}
+}
+
+mnms_post_war_tension_relief = {
+	effect = {
+		every_state_region = {
+			limit = {
+				is_state_region_land = no
+				has_variable = mnms_tension
+				var:mnms_tension > 30
+			}
+			set_variable = { name = mnms_tension value = 20 }
+		}
+	}
+}
+
+# Decisive naval victories swing contested, claimed, and rival sea-zone control toward the victor (30-day throttle prevents skirmish spam)
+mnms_on_naval_battle_control_swing = {
+	effect = {
+		if = {
+			limit = {
+				is_country_alive = yes
+				has_port_country = yes
+				NOT = { has_variable = mnms_battle_swing_cd }
+			}
+			set_variable = { name = mnms_battle_swing_cd days = 30 }
+			save_temporary_scope_as = mnms_victor
+			every_state_region = {
+				limit = {
+					is_state_region_land = no
+					OR = {
+						AND = {
+							has_variable = mnms_owner
+							var:mnms_owner ?= scope:mnms_victor
+							has_variable = mnms_fonop_streak
+							var:mnms_fonop_streak >= 1
+						}
+						AND = {
+							has_variable = mnms_claimant
+							var:mnms_claimant ?= scope:mnms_victor
+						}
+						AND = {
+							has_variable = mnms_owner
+							has_variable = mnms_top_challenger
+							var:mnms_top_challenger ?= scope:mnms_victor
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								has_variable = mnms_owner
+								var:mnms_owner ?= scope:mnms_victor
+							}
+							AND = {
+								has_variable = mnms_claimant
+								var:mnms_claimant ?= scope:mnms_victor
+							}
+						}
+					}
+					change_variable = { name = mnms_control add = 12 }
+					if = {
+						limit = { var:mnms_control > 100 }
+						set_variable = { name = mnms_control value = 100 }
+					}
+				}
+				else_if = {
+					limit = {
+						has_variable = mnms_top_challenger
+						var:mnms_top_challenger ?= scope:mnms_victor
+					}
+					change_variable = { name = mnms_control add = -12 }
+					if = {
+						limit = { var:mnms_control < 0 }
+						set_variable = { name = mnms_control value = 0 }
+					}
+				}
+			}
+		}
+	}
+}

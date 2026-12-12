@@ -1,10 +1,10 @@
 ﻿# ==============================================================================
-# Mare Nostrum: Maritime Sovereignty (msv_) - Script Values
+# Mare Nostrum: Maritime Sovereignty (mnms_) - Script Values
 # Blue-Water Ship-Design Weighted Projection, Soft Capacity & Charter Dues
 # ==============================================================================
 
 # Unscaled hull max HP helper (ship scope)
-msv_ship_max_hp = {
+mnms_ship_max_hp = {
 	value = hit_points
 	if = {
 		limit = {
@@ -19,7 +19,7 @@ msv_ship_max_hp = {
 # Ship-class & design-quality weighted Blue-Water Sea Control score (ship scope)
 # Rewards Capital Ships & Combat Cruisers upgraded in the 10-slot Ship Designer;
 # excludes transports/supply/coastal/submarines and heavily discounts DD/TB to prevent 0-ton spam.
-msv_ship_bluewater_power = {
+mnms_ship_bluewater_power = {
 	value = 0
 	if = {
 		limit = {
@@ -42,7 +42,7 @@ msv_ship_bluewater_power = {
 				max = 220
 			}
 			add = {
-				value = msv_ship_max_hp
+				value = mnms_ship_max_hp
 				divide = 45
 				max = 180
 			}
@@ -104,7 +104,7 @@ msv_ship_bluewater_power = {
 
 # Fleet-level Blue-Water Sea Control score (military_formation scope)
 # Integrates Ship Designer Recon (detection), Escort Balance (screening), and Endurance (port range).
-msv_fleet_bluewater_power = {
+mnms_fleet_bluewater_power = {
 	value = 0
 	if = {
 		limit = {
@@ -112,7 +112,7 @@ msv_fleet_bluewater_power = {
 			num_ships >= 1
 		}
 		every_scope_ship = {
-			add = msv_ship_bluewater_power
+			add = mnms_ship_bluewater_power
 		}
 		# Reconnaissance & escort screening design bonus (up to +25%)
 		if = {
@@ -206,7 +206,7 @@ msv_fleet_bluewater_power = {
 }
 
 # Country soft sea-zone maintenance capacity before super-linear overextension strain (country scope)
-msv_country_sea_capacity = {
+mnms_country_sea_capacity = {
 	value = 1
 	# Country rank baseline
 	if = {
@@ -281,44 +281,44 @@ msv_country_sea_capacity = {
 }
 
 # Country overextension count above soft capacity (country scope)
-msv_country_overextension = {
+mnms_country_overextension = {
 	value = 0
 	if = {
-		limit = { has_variable = msv_owned_zone_count }
-		add = var:msv_owned_zone_count
-		subtract = msv_country_sea_capacity
+		limit = { has_variable = mnms_owned_zone_count }
+		add = var:mnms_owned_zone_count
+		subtract = mnms_country_sea_capacity
 	}
 	min = 0
 	round = yes
 }
 
 # Monthly Maritime Charter & Escort Dues (country scope, modest per node, stacks via network)
-msv_country_monthly_charter_dues = {
+mnms_country_monthly_charter_dues = {
 	value = 0
 	if = {
 		limit = {
-			has_variable = msv_effective_score
-			var:msv_effective_score > 0
+			has_variable = mnms_effective_score
+			var:mnms_effective_score > 0
 			OR = {
-				NOT = { has_variable = msv_posture }
-				var:msv_posture != 1 # Posture 1 = Open Seas (no charter dues)
+				NOT = { has_variable = mnms_posture }
+				var:mnms_posture != 1 # Posture 1 = Open Seas (no charter dues)
 			}
 		}
 		# Base modest payout per weighted sovereignty score point (Tier 3 full control ~ 30 pts)
-		add = var:msv_effective_score
+		add = var:mnms_effective_score
 		multiply = 110
 		# Network chaining synergy bonus when controlling 3+ zones
 		if = {
 			limit = {
-				has_variable = msv_owned_zone_count
-				var:msv_owned_zone_count >= 5
+				has_variable = mnms_owned_zone_count
+				var:mnms_owned_zone_count >= 5
 			}
 			multiply = 1.30
 		}
 		else_if = {
 			limit = {
-				has_variable = msv_owned_zone_count
-				var:msv_owned_zone_count >= 3
+				has_variable = mnms_owned_zone_count
+				var:mnms_owned_zone_count >= 3
 			}
 			multiply = 1.15
 		}
@@ -334,8 +334,8 @@ msv_country_monthly_charter_dues = {
 		# Posture modifier
 		if = {
 			limit = {
-				has_variable = msv_posture
-				var:msv_posture = 3 # Armed Inspection adds extra escort surcharge
+				has_variable = mnms_posture
+				var:mnms_posture = 3 # Armed Inspection adds extra escort surcharge
 			}
 			multiply = 1.20
 		}
@@ -358,11 +358,11 @@ msv_country_monthly_charter_dues = {
 }
 
 # Sovereignty Progress Bar reading (0-100) for Journal Entry
-msv_je_hegemony_bar_value = {
+mnms_je_hegemony_bar_value = {
 	value = 0
 	if = {
-		limit = { has_variable = msv_effective_score }
-		add = var:msv_effective_score
+		limit = { has_variable = mnms_effective_score }
+		add = var:mnms_effective_score
 		divide = 1.5
 		max = 100
 		min = 0

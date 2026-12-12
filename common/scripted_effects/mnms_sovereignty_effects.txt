@@ -1,0 +1,522 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (mnms_) - Pure Scripted Effects
+# Note: All has_naval_mission_in_region checks live in events/mnms_engine_events.txt
+# because Victoria 3 1.15.3 initializes CNavalMissionTypeDatabase after
+# common/scripted_effects and common/scripted_guis.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Idempotent Lazy Initialization & Dynamic 3-Tier Sea-Lane Valuation
+# ------------------------------------------------------------------------------
+mnms_init_global_system = {
+	set_global_variable = { name = mnms_active value = 1 }
+	set_global_variable = { name = mnms_schema_version value = 1 }
+	if = {
+		limit = { NOT = { has_global_variable = mnms_total_claims_resolved } }
+		set_global_variable = { name = mnms_total_claims_resolved value = 0 }
+	}
+	mnms_reclassify_all_sea_tiers = yes
+}
+
+mnms_reclassify_all_sea_tiers = {
+	every_state_region = {
+		limit = { is_state_region_land = no }
+		set_variable = { name = mnms_raw_trade_score value = 0 }
+		every_neighbouring_state = {
+			prev = { change_variable = { name = mnms_raw_trade_score add = 2 } }
+			if = {
+				limit = { is_world_market_hub = yes }
+				prev = { change_variable = { name = mnms_raw_trade_score add = 12 } }
+			}
+			if = {
+				limit = { has_building = building_trade_center }
+				prev = { change_variable = { name = mnms_raw_trade_score add = 6 } }
+			}
+			if = {
+				limit = { has_building = building_port }
+				prev = { change_variable = { name = mnms_raw_trade_score add = 3 } }
+			}
+			if = {
+				limit = {
+					OR = {
+						has_building = building_naval_logistics_center
+						has_building = building_naval_fortification
+					}
+				}
+				prev = { change_variable = { name = mnms_raw_trade_score add = 2 } }
+			}
+		}
+		if = {
+			limit = { var:mnms_raw_trade_score >= 220 }
+			set_variable = { name = mnms_tier value = 3 }
+		}
+		else_if = {
+			limit = {
+				has_variable = mnms_tier
+				var:mnms_tier = 3
+				var:mnms_raw_trade_score >= 195
+			}
+			set_variable = { name = mnms_tier value = 3 }
+		}
+		else_if = {
+			limit = { var:mnms_raw_trade_score >= 85 }
+			set_variable = { name = mnms_tier value = 2 }
+		}
+		else_if = {
+			limit = {
+				has_variable = mnms_tier
+				var:mnms_tier >= 2
+				var:mnms_raw_trade_score >= 70
+			}
+			set_variable = { name = mnms_tier value = 2 }
+		}
+		else = {
+			set_variable = { name = mnms_tier value = 1 }
+		}
+	}
+	# Safe optional (?=) trunk-artery baseline floor for iconic global oceanic corridors (~11 primary arteries)
+	s:STATE_ENGLISH_CHANNEL ?= { set_variable = { name = mnms_tier value = 3 } }
+	s:STATE_NORTH_SEA ?= { set_variable = { name = mnms_tier value = 3 } }
+	s:STATE_WESTERN_MEDITERRANEAN_SEA ?= { set_variable = { name = mnms_tier value = 3 } }
+	s:STATE_CENTRAL_MEDITERRANEAN_SEA ?= { set_variable = { name = mnms_tier value = 3 } }
+	s:STATE_EASTERN_MEDITERRANEAN_SEA ?= { set_variable = { name = mnms_tier value = 3 } }
+	s:STATE_RED_SEA ?= { set_variable = { name = mnms_tier value = 3 } }
+	s:STATE_MALACCA_STRAIT ?= { set_variable = { name = mnms_tier value = 3 } }
+	s:STATE_SOUTH_CHINA_SEA ?= { set_variable = { name = mnms_tier value = 3 } }
+	s:STATE_EAST_CHINA_SEA ?= { set_variable = { name = mnms_tier value = 3 } }
+	s:STATE_CAPE_OF_GOOD_HOPE ?= { set_variable = { name = mnms_tier value = 3 } }
+	s:STATE_ARABIAN_SEA ?= { set_variable = { name = mnms_tier value = 3 } }
+	s:STATE_BAY_OF_BISCAY ?= {
+		if = { limit = { var:mnms_tier < 2 } set_variable = { name = mnms_tier value = 2 } }
+	}
+	s:STATE_NORTH_ATLANTIC_CURRENT ?= {
+		if = { limit = { var:mnms_tier < 2 } set_variable = { name = mnms_tier value = 2 } }
+	}
+	s:STATE_NORTH_ATLANTIC_OCEAN ?= {
+		if = { limit = { var:mnms_tier < 2 } set_variable = { name = mnms_tier value = 2 } }
+	}
+	s:STATE_EASTERN_CARIBBEAN_SEA ?= {
+		if = { limit = { var:mnms_tier < 2 } set_variable = { name = mnms_tier value = 2 } }
+	}
+	s:STATE_WESTERN_CARIBBEAN_SEA ?= {
+		if = { limit = { var:mnms_tier < 2 } set_variable = { name = mnms_tier value = 2 } }
+	}
+	s:STATE_GULF_OF_MEXICO ?= {
+		if = { limit = { var:mnms_tier < 2 } set_variable = { name = mnms_tier value = 2 } }
+	}
+	s:STATE_BAY_OF_BENGAL ?= {
+		if = { limit = { var:mnms_tier < 2 } set_variable = { name = mnms_tier value = 2 } }
+	}
+	s:STATE_PERSIAN_GULF ?= {
+		if = { limit = { var:mnms_tier < 2 } set_variable = { name = mnms_tier value = 2 } }
+	}
+	s:STATE_BALTIC_ENTRANCES ?= {
+		if = { limit = { var:mnms_tier < 2 } set_variable = { name = mnms_tier value = 2 } }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 2. Clear Single Sea Region Sovereignty State (Self-Healing Helper)
+# ------------------------------------------------------------------------------
+mnms_clear_sea_region_state = {
+	remove_variable = mnms_owner
+	remove_variable = mnms_claimant
+	remove_variable = mnms_top_challenger
+	set_variable = { name = mnms_control value = 0 }
+	set_variable = { name = mnms_owner_power value = 0 }
+	set_variable = { name = mnms_fonop_power value = 0 }
+	set_variable = { name = mnms_grace_months value = 0 }
+	set_variable = { name = mnms_fonop_streak value = 0 }
+	set_variable = { name = mnms_tension value = 0 }
+}
+
+# ------------------------------------------------------------------------------
+# 3. Clear All Modifiers Helper (Country Scope)
+# ------------------------------------------------------------------------------
+mnms_clear_country_hegemony_modifiers = {
+	if = { limit = { has_modifier = mnms_hegemony_tier_1 } remove_modifier = mnms_hegemony_tier_1 }
+	if = { limit = { has_modifier = mnms_hegemony_tier_2 } remove_modifier = mnms_hegemony_tier_2 }
+	if = { limit = { has_modifier = mnms_hegemony_tier_3 } remove_modifier = mnms_hegemony_tier_3 }
+	if = { limit = { has_modifier = mnms_hegemony_tier_4 } remove_modifier = mnms_hegemony_tier_4 }
+	if = { limit = { has_modifier = mnms_hegemony_tier_5 } remove_modifier = mnms_hegemony_tier_5 }
+}
+
+mnms_clear_country_overextension_modifiers = {
+	if = { limit = { has_modifier = mnms_overextension_tier_1 } remove_modifier = mnms_overextension_tier_1 }
+	if = { limit = { has_modifier = mnms_overextension_tier_2 } remove_modifier = mnms_overextension_tier_2 }
+	if = { limit = { has_modifier = mnms_overextension_tier_3 } remove_modifier = mnms_overextension_tier_3 }
+}
+
+mnms_clear_country_posture_modifiers = {
+	if = { limit = { has_modifier = mnms_posture_open_seas } remove_modifier = mnms_posture_open_seas }
+	if = { limit = { has_modifier = mnms_posture_charter_dues } remove_modifier = mnms_posture_charter_dues }
+	if = { limit = { has_modifier = mnms_posture_armed_inspection } remove_modifier = mnms_posture_armed_inspection }
+}
+
+# ------------------------------------------------------------------------------
+# 4. Pure Claim Commit & Relinquish Effects (scope:sea_sr = water state_region)
+#    Caller in events/mnms_engine_events.txt verifies fleet mission presence first.
+# ------------------------------------------------------------------------------
+mnms_commit_claim_core_effect = {
+	save_temporary_scope_as = mnms_claimer
+	set_variable = { name = mnms_claim_action_cd days = 120 }
+	if = {
+		limit = { NOT = { has_variable = mnms_posture } }
+		set_variable = { name = mnms_posture value = 2 } # Default: Imperial Escort Dues
+	}
+	# 3-Mod Synergy (NTE Naval Holiday Deterrence): grabbing sea lanes during a Naval Holiday doubles infamy and shakes treaty stability
+	if = {
+		limit = {
+			has_global_variable = nte_mod_loaded
+			has_global_variable = gnl_naval_holiday_active
+			has_variable = gnl_participating_country
+		}
+		set_variable = { name = mnms_holiday_claim_breach days = 365 }
+		if = {
+			limit = { scope:sea_sr = { NOT = { has_variable = mnms_owner } } }
+			change_infamy = 1.5
+		}
+		else = {
+			change_infamy = 2.0
+		}
+	}
+	if = {
+		limit = {
+			scope:sea_sr = { NOT = { has_variable = mnms_owner } }
+		}
+		change_infamy = 1.5
+		add_to_variable_list = {
+			name = mnms_claiming_seas_list
+			target = scope:sea_sr
+		}
+		scope:sea_sr = {
+			set_variable = { name = mnms_claimant value = scope:mnms_claimer }
+			set_variable = { name = mnms_control value = 25 }
+			set_variable = { name = mnms_grace_months value = 0 }
+			set_variable = { name = mnms_fonop_streak value = 0 }
+			set_variable = { name = mnms_tension value = 0 }
+		}
+	}
+	else = {
+		change_infamy = 2.5
+		scope:sea_sr = {
+			set_variable = { name = mnms_top_challenger value = scope:mnms_claimer }
+			if = {
+				limit = { has_variable = mnms_fonop_streak }
+				change_variable = { name = mnms_fonop_streak add = 2 }
+			}
+			else = {
+				set_variable = { name = mnms_fonop_streak value = 2 }
+			}
+			if = {
+				limit = { has_variable = mnms_tension }
+				change_variable = { name = mnms_tension add = 20 }
+			}
+			else = {
+				set_variable = { name = mnms_tension value = 20 }
+			}
+			if = {
+				limit = {
+					has_variable = mnms_owner
+					var:mnms_owner ?= { is_country_alive = yes }
+				}
+				var:mnms_owner = {
+					change_relations = { country = scope:mnms_claimer value = -15 }
+				}
+			}
+		}
+	}
+}
+
+mnms_relinquish_sea_region_effect = {
+	if = {
+		limit = { mnms_can_relinquish_sea_region = yes }
+		save_temporary_scope_as = mnms_relinquisher
+		if = {
+			limit = {
+				scope:sea_sr = {
+					has_variable = mnms_owner
+					var:mnms_owner ?= scope:mnms_relinquisher
+				}
+				has_variable = mnms_owned_zone_count
+				var:mnms_owned_zone_count > 0
+			}
+			change_variable = { name = mnms_owned_zone_count add = -1 }
+		}
+		remove_list_variable = {
+			name = mnms_owned_seas_list
+			target = scope:sea_sr
+		}
+		remove_list_variable = {
+			name = mnms_claiming_seas_list
+			target = scope:sea_sr
+		}
+		scope:sea_sr = {
+			mnms_clear_sea_region_state = yes
+		}
+	}
+}
+
+mnms_relinquish_weakest_zone_effect = {
+	save_temporary_scope_as = mnms_retrencher
+	ordered_state_region = {
+		limit = {
+			is_state_region_land = no
+			has_variable = mnms_owner
+			var:mnms_owner ?= scope:mnms_retrencher
+		}
+		order_by = {
+			value = 0
+			if = {
+				limit = { has_variable = mnms_tier }
+				subtract = {
+					value = var:mnms_tier
+					multiply = 200
+				}
+			}
+			if = {
+				limit = { has_variable = mnms_control }
+				subtract = var:mnms_control
+			}
+		}
+		max = 1
+		save_temporary_scope_as = mnms_dropped_sea
+		scope:mnms_retrencher = {
+			if = {
+				limit = {
+					has_variable = mnms_owned_zone_count
+					var:mnms_owned_zone_count > 0
+				}
+				change_variable = { name = mnms_owned_zone_count add = -1 }
+			}
+			remove_list_variable = {
+				name = mnms_owned_seas_list
+				target = scope:mnms_dropped_sea
+			}
+			remove_list_variable = {
+				name = mnms_claiming_seas_list
+				target = scope:mnms_dropped_sea
+			}
+		}
+		mnms_clear_sea_region_state = yes
+	}
+}
+
+mnms_release_all_country_zones_effect = {
+	save_temporary_scope_as = mnms_releasing_country
+	every_state_region = {
+		limit = {
+			is_state_region_land = no
+			OR = {
+				AND = {
+					has_variable = mnms_owner
+					var:mnms_owner ?= scope:mnms_releasing_country
+				}
+				AND = {
+					has_variable = mnms_claimant
+					var:mnms_claimant ?= scope:mnms_releasing_country
+				}
+			}
+		}
+		mnms_clear_sea_region_state = yes
+	}
+	clear_variable_list = mnms_owned_seas_list
+	clear_variable_list = mnms_claiming_seas_list
+	set_variable = { name = mnms_owned_zone_count value = 0 }
+	set_variable = { name = mnms_effective_score value = 0 }
+	set_variable = { name = mnms_monthly_dues value = 0 }
+	mnms_clear_country_hegemony_modifiers = yes
+	mnms_clear_country_overextension_modifiers = yes
+	mnms_clear_country_posture_modifiers = yes
+}
+
+# ------------------------------------------------------------------------------
+# 5. Recompute All Country Hegemony, Overextension, Posture & Charter Dues
+# ------------------------------------------------------------------------------
+mnms_recompute_all_country_modifiers_effect = {
+	every_country = {
+		limit = {
+			is_country_alive = yes
+			OR = {
+				has_variable = mnms_owned_zone_count
+				has_modifier = mnms_hegemony_tier_1
+				has_modifier = mnms_hegemony_tier_2
+				has_modifier = mnms_hegemony_tier_3
+				has_modifier = mnms_hegemony_tier_4
+				has_modifier = mnms_hegemony_tier_5
+				has_modifier = mnms_overextension_tier_1
+				has_modifier = mnms_overextension_tier_2
+				has_modifier = mnms_overextension_tier_3
+				has_modifier = mnms_posture_open_seas
+				has_modifier = mnms_posture_charter_dues
+				has_modifier = mnms_posture_armed_inspection
+			}
+		}
+		set_variable = { name = mnms_capacity value = mnms_country_sea_capacity }
+		set_variable = { name = mnms_overextension value = mnms_country_overextension }
+		set_variable = { name = mnms_monthly_dues value = mnms_country_monthly_charter_dues }
+
+		mnms_clear_country_hegemony_modifiers = yes
+		if = {
+			limit = {
+				has_variable = mnms_effective_score
+				var:mnms_effective_score >= 120
+			}
+			add_modifier = { name = mnms_hegemony_tier_5 }
+		}
+		else_if = {
+			limit = {
+				has_variable = mnms_effective_score
+				var:mnms_effective_score >= 80
+			}
+			add_modifier = { name = mnms_hegemony_tier_4 }
+		}
+		else_if = {
+			limit = {
+				has_variable = mnms_effective_score
+				var:mnms_effective_score >= 45
+			}
+			add_modifier = { name = mnms_hegemony_tier_3 }
+		}
+		else_if = {
+			limit = {
+				has_variable = mnms_effective_score
+				var:mnms_effective_score >= 20
+			}
+			add_modifier = { name = mnms_hegemony_tier_2 }
+		}
+		else_if = {
+			limit = {
+				has_variable = mnms_effective_score
+				var:mnms_effective_score >= 5
+			}
+			add_modifier = { name = mnms_hegemony_tier_1 }
+		}
+
+		mnms_clear_country_overextension_modifiers = yes
+		if = {
+			limit = { var:mnms_overextension >= 3 }
+			add_modifier = { name = mnms_overextension_tier_3 }
+		}
+		else_if = {
+			limit = { var:mnms_overextension = 2 }
+			add_modifier = { name = mnms_overextension_tier_2 }
+		}
+		else_if = {
+			limit = { var:mnms_overextension = 1 }
+			add_modifier = { name = mnms_overextension_tier_1 }
+		}
+
+		mnms_clear_country_posture_modifiers = yes
+		if = {
+			limit = {
+				has_variable = mnms_owned_zone_count
+				var:mnms_owned_zone_count >= 1
+			}
+			if = {
+				limit = { NOT = { has_variable = mnms_posture } }
+				set_variable = { name = mnms_posture value = 2 }
+			}
+			if = {
+				limit = { var:mnms_posture = 1 }
+				add_modifier = { name = mnms_posture_open_seas }
+			}
+			else_if = {
+				limit = { var:mnms_posture = 3 }
+				add_modifier = { name = mnms_posture_armed_inspection }
+			}
+			else = {
+				add_modifier = { name = mnms_posture_charter_dues }
+			}
+			if = {
+				limit = {
+					has_variable = mnms_monthly_dues
+					var:mnms_monthly_dues > 0
+				}
+				add_treasury = var:mnms_monthly_dues
+			}
+		}
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 6. Annual Telemetry & Ban Expiry Cleanup
+# ------------------------------------------------------------------------------
+mnms_yearly_maintenance_and_telemetry = {
+	mnms_reclassify_all_sea_tiers = yes
+	set_local_variable = { name = mnms_stat_owned value = 0 }
+	set_local_variable = { name = mnms_stat_contested value = 0 }
+	set_local_variable = { name = mnms_stat_active value = 0 }
+	set_local_variable = { name = mnms_stat_t3 value = 0 }
+	every_state_region = {
+		limit = { is_state_region_land = no }
+		if = {
+			limit = { has_variable = mnms_owner }
+			change_local_variable = { name = mnms_stat_owned add = 1 }
+			change_local_variable = { name = mnms_stat_active add = 1 }
+			if = {
+				limit = {
+					has_variable = mnms_fonop_streak
+					var:mnms_fonop_streak >= 2
+				}
+				change_local_variable = { name = mnms_stat_contested add = 1 }
+			}
+		}
+		else_if = {
+			limit = { has_variable = mnms_claimant }
+			change_local_variable = { name = mnms_stat_active add = 1 }
+		}
+		if = {
+			limit = {
+				has_variable = mnms_tier
+				var:mnms_tier >= 3
+			}
+			change_local_variable = { name = mnms_stat_t3 add = 1 }
+		}
+		if = {
+			limit = { has_variable = mnms_ban_country }
+			if = {
+				limit = { has_variable = mnms_ban_years }
+				change_variable = { name = mnms_ban_years add = 1 }
+				if = {
+					limit = { var:mnms_ban_years >= 5 }
+					remove_variable = mnms_ban_country
+					remove_variable = mnms_ban_years
+				}
+			}
+			else = {
+				set_variable = { name = mnms_ban_years value = 1 }
+			}
+		}
+	}
+	set_global_variable = { name = mnms_tel_t3 value = local_var:mnms_stat_t3 }
+	set_global_variable = { name = mnms_tel_owned value = local_var:mnms_stat_owned }
+	set_global_variable = { name = mnms_tel_contested value = local_var:mnms_stat_contested }
+	set_global_variable = { name = mnms_tel_active value = local_var:mnms_stat_active }
+	debug_log = "MNMS_TELEMETRY|date=[TimeKeeper.GetCurrentDate.GetString]|t3=[GetGlobalVariable('mnms_tel_t3').GetValue|0]|owned=[GetGlobalVariable('mnms_tel_owned').GetValue|0]|contested=[GetGlobalVariable('mnms_tel_contested').GetValue|0]|active=[GetGlobalVariable('mnms_tel_active').GetValue|0]|resolved=[GetGlobalVariable('mnms_total_claims_resolved').GetValue|0]"
+	remove_global_variable = mnms_tel_t3
+	remove_global_variable = mnms_tel_owned
+	remove_global_variable = mnms_tel_contested
+	remove_global_variable = mnms_tel_active
+	# Per-country sovereignty telemetry snapshot for balance & AI auditing
+	every_country = {
+		limit = {
+			is_country_alive = yes
+			has_variable = mnms_owned_zone_count
+			var:mnms_owned_zone_count >= 1
+		}
+		set_variable = { name = mnms_tel_cap value = mnms_country_sea_capacity }
+		set_variable = { name = mnms_tel_dues value = mnms_country_monthly_charter_dues }
+		if = {
+			limit = { NOT = { has_variable = mnms_posture } }
+			set_variable = { name = mnms_posture value = 2 }
+		}
+		if = {
+			limit = { NOT = { has_variable = mnms_contested_count } }
+			set_variable = { name = mnms_contested_count value = 0 }
+		}
+		debug_log = "MNMS_COUNTRY|date=[TimeKeeper.GetCurrentDate.GetString]|country=[THIS.GetCountry.GetNameNoFormatting]|zones=[THIS.GetCountry.MakeScope.Var('mnms_owned_zone_count').GetValue|0]|cap=[THIS.GetCountry.MakeScope.Var('mnms_tel_cap').GetValue|0]|score=[THIS.GetCountry.MakeScope.Var('mnms_effective_score').GetValue|0]|dues=[THIS.GetCountry.MakeScope.Var('mnms_tel_dues').GetValue|0]|posture=[THIS.GetCountry.MakeScope.Var('mnms_posture').GetValue|0]|con=[THIS.GetCountry.MakeScope.Var('mnms_contested_count').GetValue|0]"
+		remove_variable = mnms_tel_cap
+		remove_variable = mnms_tel_dues
+	}
+}

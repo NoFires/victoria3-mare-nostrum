@@ -1,11 +1,11 @@
 ﻿# ==============================================================================
-# Mare Nostrum: Maritime Sovereignty (msv_) - Optional High-Risk Aggressive Mission
+# Mare Nostrum: Maritime Sovereignty (mnms_) - Optional High-Risk Aggressive Mission
 # Standalone mission: NEVER overwrites vanilla naval_mission_type_piracy or privateer.
 # Requires ep2_content DLC, active Armed Inspection posture, and an assigned commander
 # (prevents commanderless 6.7x bypass; avoids negative capacity mults broken by pirate traits).
 # ==============================================================================
 
-msv_naval_mission_armed_inspection = {
+mnms_naval_mission_armed_inspection = {
 	icon = "gfx/interface/icons/commander_order_icons/escort_convoys.dds"
 	map_texture = "gfx/map/map_painting/naval_missions_map_patterns/naval_mission_piracy.dds"
 	clicksound = "event:/SFX/UI/NavalBattle/Missions/naval_mission_piracy"
@@ -24,8 +24,8 @@ msv_naval_mission_armed_inspection = {
 		has_dlc_feature = ep2_content
 		owner ?= {
 			has_port_country = yes
-			has_variable = msv_owned_zone_count
-			var:msv_owned_zone_count >= 1
+			has_variable = mnms_owned_zone_count
+			var:mnms_owned_zone_count >= 1
 			NOT = {
 				any_scope_treaty = {
 					any_scope_article = {
@@ -39,15 +39,15 @@ msv_naval_mission_armed_inspection = {
 
 	possible = {
 		custom_tooltip = {
-			text = msv_mission_need_commander_tt
+			text = mnms_mission_need_commander_tt
 			exists = commander
 		}
 		custom_tooltip = {
-			text = msv_mission_need_posture_tt
-			owner ?= { msv_can_run_armed_inspection = yes }
+			text = mnms_mission_need_posture_tt
+			owner ?= { mnms_can_run_armed_inspection = yes }
 		}
 		custom_tooltip = {
-			text = msv_mission_need_range_tt
+			text = mnms_mission_need_range_tt
 			has_ship_outside_max_port_distance = no
 		}
 	}
@@ -56,13 +56,13 @@ msv_naval_mission_armed_inspection = {
 		exists = commander
 		NOT = { has_global_variable = gnl_naval_holiday_active }
 		owner ?= {
-			msv_can_run_armed_inspection = yes
+			mnms_can_run_armed_inspection = yes
 			is_at_war = no
 			infamy < 25
 			NOT = {
 				AND = {
-					has_variable = msv_overextension
-					var:msv_overextension >= 2
+					has_variable = mnms_overextension
+					var:mnms_overextension >= 2
 				}
 			}
 		}
@@ -74,13 +74,13 @@ msv_naval_mission_armed_inspection = {
 			limit = {
 				NOT = { has_global_variable = gnl_naval_holiday_active }
 				owner ?= {
-					msv_can_run_armed_inspection = yes
+					mnms_can_run_armed_inspection = yes
 					is_at_war = no
 					infamy < 20
 					NOT = {
 						AND = {
-							has_variable = msv_overextension
-							var:msv_overextension >= 2
+							has_variable = mnms_overextension
+							var:mnms_overextension >= 2
 						}
 					}
 				}

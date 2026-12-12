@@ -1,5 +1,5 @@
 ﻿# ==============================================================================
-# Mare Nostrum: Maritime Sovereignty (msv_) - 3-Mod Unidirectional Pub/Sub Compat Bus
+# Mare Nostrum: Maritime Sovereignty (mnms_) - 3-Mod Unidirectional Pub/Sub Compat Bus
 # Reads ONLY public variables from Iron & Steam Naval Overhaul (naval_overhaul_active)
 # and Naval Treaty Expanded (nte_mod_loaded, gnl_formed, gnl_participating_country).
 # Zero cross-mod hard modifier references; Absent = No-Op in any load order.
@@ -7,11 +7,11 @@
 
 on_monthly_pulse_country = {
 	on_actions = {
-		msv_compat_monthly_country_pulse
+		mnms_compat_monthly_country_pulse
 	}
 }
 
-msv_compat_monthly_country_pulse = {
+mnms_compat_monthly_country_pulse = {
 	effect = {
 		# NTE Soft-Compat Synergy: Treaty Censure of Maritime Monopoly
 		# If a Global Naval Limitation Treaty signatory hoards excessive sea zones (overextended >= 2),
@@ -21,23 +21,23 @@ msv_compat_monthly_country_pulse = {
 				has_global_variable = nte_mod_loaded
 				has_global_variable = gnl_formed
 				has_variable = gnl_participating_country
-				has_variable = msv_overextension
-				var:msv_overextension >= 2
-				NOT = { has_variable = msv_nte_censure_cd }
+				has_variable = mnms_overextension
+				var:mnms_overextension >= 2
+				NOT = { has_variable = mnms_nte_censure_cd }
 			}
-			set_variable = { name = msv_nte_censure_cd days = 1825 }
-			trigger_event = { id = msv_diplomacy.4 days = 3 }
+			set_variable = { name = mnms_nte_censure_cd days = 1825 }
+			trigger_event = { id = mnms_diplomacy.4 days = 3 }
 		}
 		# 3-Mod Late-Era Crisis: Submarine Commerce Menace Along Sovereign Trade Arteries
 		# Fires when foreign powers field submarines threatening a maritime hegemon's primary arteries
 		# (peacetime ratification of NTE's Submarine Protocol shields signatories from peacetime alarms).
 		if = {
 			limit = {
-				has_variable = msv_owned_zone_count
-				var:msv_owned_zone_count >= 2
-				has_variable = msv_has_primary_artery
-				var:msv_has_primary_artery >= 1
-				NOT = { has_variable = msv_sub_raiding_crisis_cd }
+				has_variable = mnms_owned_zone_count
+				var:mnms_owned_zone_count >= 2
+				has_variable = mnms_has_primary_artery
+				var:mnms_has_primary_artery >= 1
+				NOT = { has_variable = mnms_sub_raiding_crisis_cd }
 				OR = {
 					is_at_war = yes
 					NOT = { has_variable = nte_submarine_protocol_active }
@@ -56,8 +56,8 @@ msv_compat_monthly_country_pulse = {
 					}
 				}
 			}
-			set_variable = { name = msv_sub_raiding_crisis_cd days = 2920 }
-			trigger_event = { id = msv_diplomacy.6 days = 4 }
+			set_variable = { name = mnms_sub_raiding_crisis_cd days = 2920 }
+			trigger_event = { id = mnms_diplomacy.6 days = 4 }
 		}
 	}
 }

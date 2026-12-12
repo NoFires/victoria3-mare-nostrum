@@ -1,5 +1,5 @@
 ﻿# ==============================================================================
-# Mare Nostrum: Maritime Sovereignty (msv_) - AI Fleet Compositions Tuning
+# Mare Nostrum: Maritime Sovereignty (mnms_) - AI Fleet Compositions Tuning
 # Single-Owner Sub-block Rule: ONLY touches `fleet_compositions` (NEVER touches
 # max_ship_design_complexity, wanted_navy_size, ai_ship_category_weights, or
 # wanted_num_supply_ships owned by Overhaul/NTE).

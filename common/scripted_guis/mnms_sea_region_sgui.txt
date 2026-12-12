@@ -1,0 +1,80 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (mnms_) - Dynamic Sea Region Scripted GUIs
+# Single dynamic parameterized SGUI using saved_scopes = { sea_sr } (state_region).
+# Completely eliminates 96x duplicated SGUIs and guarantees atomic MP validation.
+# ==============================================================================
+
+mnms_claim_sea_sgui = {
+	scope = country
+	saved_scopes = { sea_sr }
+
+	is_shown = {
+		scope:sea_sr = {
+			is_state_region_land = no
+			NOT = { has_variable = mnms_owner }
+			NOT = {
+				AND = {
+					has_variable = mnms_claimant
+					var:mnms_claimant ?= root
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		mnms_can_claim_sea_region_ui = yes
+	}
+
+	effect = {
+		custom_tooltip = mnms_sgui_assert_claim_effect_tt
+		hidden_effect = {
+			scope:sea_sr = { save_scope_as = mnms_claim_target_sea }
+			trigger_event = { id = mnms_engine.2 }
+		}
+	}
+}
+
+mnms_contest_sea_sgui = {
+	scope = country
+	saved_scopes = { sea_sr }
+
+	is_shown = {
+		scope:sea_sr = {
+			is_state_region_land = no
+			has_variable = mnms_owner
+			NOT = { var:mnms_owner ?= root }
+		}
+	}
+
+	is_valid = {
+		mnms_can_claim_sea_region_ui = yes
+	}
+
+	effect = {
+		custom_tooltip = mnms_sgui_contest_claim_effect_tt
+		hidden_effect = {
+			scope:sea_sr = { save_scope_as = mnms_claim_target_sea }
+			trigger_event = { id = mnms_engine.2 }
+		}
+	}
+}
+
+mnms_relinquish_sea_sgui = {
+	scope = country
+	saved_scopes = { sea_sr }
+
+	is_shown = {
+		mnms_can_relinquish_sea_region = yes
+	}
+
+	is_valid = {
+		mnms_can_relinquish_sea_region = yes
+	}
+
+	effect = {
+		custom_tooltip = mnms_btn_relinquish_tt
+		hidden_effect = {
+			mnms_relinquish_sea_region_effect = yes
+		}
+	}
+}

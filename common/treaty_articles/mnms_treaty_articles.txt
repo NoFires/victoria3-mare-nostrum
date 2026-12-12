@@ -1,12 +1,12 @@
 ﻿# ==============================================================================
-# Mare Nostrum: Maritime Sovereignty (msv_) - Bilateral Maritime Diplomacy Treaties
+# Mare Nostrum: Maritime Sovereignty (mnms_) - Bilateral Maritime Diplomacy Treaties
 # Zero overwrite of vanilla non_piracy_agreement / abandon_piracy.
 # ==============================================================================
 
 # 1. Mutual Freedom of Navigation Pact:
 #    Exempts both powers from FONOP friction in each other's sovereign sea zones,
 #    grants mutual trade synergy, and integrates with maritime peace diplomacy.
-msv_freedom_of_navigation = {
+mnms_freedom_of_navigation = {
 	kind = mutual
 	cost = 25
 
@@ -44,12 +44,12 @@ msv_freedom_of_navigation = {
 		}
 		OR = {
 			AND = {
-				has_variable = msv_owned_zone_count
-				var:msv_owned_zone_count >= 1
+				has_variable = mnms_owned_zone_count
+				var:mnms_owned_zone_count >= 1
 			}
 			scope:other_country ?= {
-				has_variable = msv_owned_zone_count
-				var:msv_owned_zone_count >= 1
+				has_variable = mnms_owned_zone_count
+				var:mnms_owned_zone_count >= 1
 			}
 		}
 	}
@@ -68,7 +68,7 @@ msv_freedom_of_navigation = {
 							}
 						}
 						any_scope_article = {
-							has_type = msv_freedom_of_navigation
+							has_type = mnms_freedom_of_navigation
 						}
 					}
 				}
@@ -82,34 +82,34 @@ msv_freedom_of_navigation = {
 				exists = scope:article_options.first_country
 				exists = scope:article_options.second_country
 			}
-			scope:article_options.first_country = { save_temporary_scope_as = msv_treaty_a }
-			scope:article_options.second_country = { save_temporary_scope_as = msv_treaty_b }
+			scope:article_options.first_country = { save_temporary_scope_as = mnms_treaty_a }
+			scope:article_options.second_country = { save_temporary_scope_as = mnms_treaty_b }
 			every_state_region = {
 				limit = {
 					is_state_region_land = no
 					OR = {
 						AND = {
-							has_variable = msv_owner
-							var:msv_owner ?= scope:msv_treaty_a
-							has_variable = msv_top_challenger
-							var:msv_top_challenger ?= scope:msv_treaty_b
+							has_variable = mnms_owner
+							var:mnms_owner ?= scope:mnms_treaty_a
+							has_variable = mnms_top_challenger
+							var:mnms_top_challenger ?= scope:mnms_treaty_b
 						}
 						AND = {
-							has_variable = msv_owner
-							var:msv_owner ?= scope:msv_treaty_b
-							has_variable = msv_top_challenger
-							var:msv_top_challenger ?= scope:msv_treaty_a
+							has_variable = mnms_owner
+							var:mnms_owner ?= scope:mnms_treaty_b
+							has_variable = mnms_top_challenger
+							var:mnms_top_challenger ?= scope:mnms_treaty_a
 						}
 					}
 				}
-				set_variable = { name = msv_tension value = 0 }
+				set_variable = { name = mnms_tension value = 0 }
 			}
 			if = {
 				limit = {
 					has_global_variable = nte_mod_loaded
 					has_global_variable = gnl_treaty_stability
-					scope:msv_treaty_a = { has_variable = gnl_participating_country }
-					scope:msv_treaty_b = { has_variable = gnl_participating_country }
+					scope:mnms_treaty_a = { has_variable = gnl_participating_country }
+					scope:mnms_treaty_b = { has_variable = gnl_participating_country }
 				}
 				change_global_variable = { name = gnl_treaty_stability add = 2 }
 				if = {
@@ -136,8 +136,8 @@ msv_freedom_of_navigation = {
 			value = 0.03
 			if = {
 				limit = {
-					has_variable = msv_owned_zone_count
-					var:msv_owned_zone_count >= 1
+					has_variable = mnms_owned_zone_count
+					var:mnms_owned_zone_count >= 1
 				}
 				add = 0.05
 			}
@@ -160,8 +160,8 @@ msv_freedom_of_navigation = {
 			}
 			if = {
 				limit = {
-					has_variable = msv_overextension
-					var:msv_overextension >= 1
+					has_variable = mnms_overextension
+					var:mnms_overextension >= 1
 				}
 				add = 2
 			}
@@ -194,19 +194,19 @@ msv_freedom_of_navigation = {
 			}
 			if = {
 				limit = {
-					has_variable = msv_overextension
-					var:msv_overextension >= 1
+					has_variable = mnms_overextension
+					var:mnms_overextension >= 1
 				}
 				add = 10
 			}
 			if = {
-				limit = { has_variable = msv_fonop_alert_flag }
+				limit = { has_variable = mnms_fonop_alert_flag }
 				add = 12
 			}
 			if = {
 				limit = {
-					has_variable = msv_posture
-					var:msv_posture = 3
+					has_variable = mnms_posture
+					var:mnms_posture = 3
 				}
 				add = -20
 			}
@@ -217,7 +217,7 @@ msv_freedom_of_navigation = {
 # 2. Directed Maritime Escort Charter:
 #    A maritime hegemon (source) extends commercial sea-lane protection & FONOP exemption
 #    to a trading partner (target), granting trade efficiency to target & diplomatic clout to source.
-msv_maritime_charter = {
+mnms_maritime_charter = {
 	kind = directed
 	cost = 25
 
@@ -253,14 +253,14 @@ msv_maritime_charter = {
 
 	visible = {
 		has_port_country = yes
-		has_variable = msv_owned_zone_count
-		var:msv_owned_zone_count >= 1
+		has_variable = mnms_owned_zone_count
+		var:mnms_owned_zone_count >= 1
 	}
 
 	possible = {
 		has_port_country = yes
-		has_variable = msv_owned_zone_count
-		var:msv_owned_zone_count >= 1
+		has_variable = mnms_owned_zone_count
+		var:mnms_owned_zone_count >= 1
 		scope:other_country ?= {
 			has_port_country = yes
 		}
@@ -280,7 +280,7 @@ msv_maritime_charter = {
 							}
 						}
 						any_scope_article = {
-							has_type = msv_maritime_charter
+							has_type = mnms_maritime_charter
 							source_country = scope:source_country
 						}
 					}
@@ -295,34 +295,34 @@ msv_maritime_charter = {
 				exists = scope:article_options.source_country
 				exists = scope:article_options.target_country
 			}
-			scope:article_options.source_country = { save_temporary_scope_as = msv_treaty_a }
-			scope:article_options.target_country = { save_temporary_scope_as = msv_treaty_b }
+			scope:article_options.source_country = { save_temporary_scope_as = mnms_treaty_a }
+			scope:article_options.target_country = { save_temporary_scope_as = mnms_treaty_b }
 			every_state_region = {
 				limit = {
 					is_state_region_land = no
 					OR = {
 						AND = {
-							has_variable = msv_owner
-							var:msv_owner ?= scope:msv_treaty_a
-							has_variable = msv_top_challenger
-							var:msv_top_challenger ?= scope:msv_treaty_b
+							has_variable = mnms_owner
+							var:mnms_owner ?= scope:mnms_treaty_a
+							has_variable = mnms_top_challenger
+							var:mnms_top_challenger ?= scope:mnms_treaty_b
 						}
 						AND = {
-							has_variable = msv_owner
-							var:msv_owner ?= scope:msv_treaty_b
-							has_variable = msv_top_challenger
-							var:msv_top_challenger ?= scope:msv_treaty_a
+							has_variable = mnms_owner
+							var:mnms_owner ?= scope:mnms_treaty_b
+							has_variable = mnms_top_challenger
+							var:mnms_top_challenger ?= scope:mnms_treaty_a
 						}
 					}
 				}
-				set_variable = { name = msv_tension value = 0 }
+				set_variable = { name = mnms_tension value = 0 }
 			}
 			if = {
 				limit = {
 					has_global_variable = nte_mod_loaded
 					has_global_variable = gnl_treaty_stability
-					scope:msv_treaty_a = { has_variable = gnl_participating_country }
-					scope:msv_treaty_b = { has_variable = gnl_participating_country }
+					scope:mnms_treaty_a = { has_variable = gnl_participating_country }
+					scope:mnms_treaty_b = { has_variable = gnl_participating_country }
 				}
 				change_global_variable = { name = gnl_treaty_stability add = 2 }
 				if = {
@@ -364,8 +364,8 @@ msv_maritime_charter = {
 				limit = {
 					OR = {
 						AND = {
-							has_variable = msv_owned_zone_count
-							var:msv_owned_zone_count >= 3
+							has_variable = mnms_owned_zone_count
+							var:mnms_owned_zone_count >= 3
 						}
 						AND = {
 							has_global_variable = naval_overhaul_active

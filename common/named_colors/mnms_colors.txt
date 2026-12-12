@@ -1,0 +1,8 @@
+﻿colors = {
+	mnms_sovereign_blue = rgb{ 28 96 168 }
+	mnms_contested_amber = rgb{ 214 148 34 }
+	mnms_rival_crimson = rgb{ 176 46 52 }
+	mnms_exempt_teal = rgb{ 42 152 138 }
+	mnms_fonop_violet = rgb{ 138 66 178 }
+	mnms_high_seas_slate = rgb{ 84 102 120 }
+}

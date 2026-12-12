@@ -1,0 +1,972 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (mnms_) - Diplomatic & FONOP Crisis Events
+# ==============================================================================
+
+namespace = mnms_diplomacy
+
+# 1. Freedom of Navigation Standoff (FONOP Crisis)
+# Triggered when a defiant foreign blue-water fleet sustains presence in our claimed sea zone
+mnms_diplomacy.1 = {
+	type = country_event
+	placement = root
+	title = mnms_diplomacy.1.t
+	desc = mnms_diplomacy.1.d
+	flavor = mnms_diplomacy.1.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/mnms_strait_standoff_event.png"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/mnms_sovereignty_crest.png"
+
+	option = {
+		name = mnms_diplomacy.1.a # Stand firm & reinforce naval squadron
+		default_option = yes
+		add_modifier = {
+			name = mnms_mod_fonop_standoff_resolve
+			days = 730
+		}
+		if = {
+			limit = {
+				has_variable = mnms_last_fonop_rival
+				var:mnms_last_fonop_rival ?= { is_country_alive = yes }
+			}
+			var:mnms_last_fonop_rival = {
+				change_relations = { country = root value = -20 }
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = mnms_ig_admiralty_elated
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = mnms_diplomacy.1.b # Offer diplomatic compromise & ease sea-lane friction
+		add_modifier = {
+			name = mnms_mod_freedom_of_seas_declaration
+			days = 730
+		}
+		if = {
+			limit = {
+				has_variable = mnms_last_fonop_rival
+				var:mnms_last_fonop_rival ?= { is_country_alive = yes }
+			}
+			var:mnms_last_fonop_rival = {
+				change_relations = { country = root value = 15 }
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = mnms_ig_admiralty_aggrieved
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						has_law_or_variant = law_type:law_free_trade
+					}
+				}
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = mnms_diplomacy.1.c # Withdraw claim to avoid wider entanglement
+		custom_tooltip = mnms_diplomacy.1.c.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = scope:mnms_crisis_sea
+					scope:mnms_crisis_sea = {
+						has_variable = mnms_owner
+						var:mnms_owner ?= root
+					}
+				}
+				remove_list_variable = {
+					name = mnms_owned_seas_list
+					target = scope:mnms_crisis_sea
+				}
+				if = {
+					limit = {
+						has_variable = mnms_owned_zone_count
+						var:mnms_owned_zone_count > 0
+					}
+					change_variable = { name = mnms_owned_zone_count add = -1 }
+				}
+				scope:mnms_crisis_sea = {
+					mnms_clear_sea_region_state = yes
+				}
+			}
+		}
+		add_modifier = {
+			name = mnms_mod_fonop_humiliation
+			days = 730
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						scaled_debt >= 0.30
+					}
+				}
+				add = 40
+			}
+		}
+	}
+}
+
+# 2. Loss of Strategic Sea Zone Shock
+mnms_diplomacy.2 = {
+	type = country_event
+	placement = root
+	title = mnms_diplomacy.2.t
+	desc = mnms_diplomacy.2.d
+	flavor = mnms_diplomacy.2.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/mnms_strait_standoff_event.png"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/mnms_sovereignty_crest.png"
+
+	option = {
+		name = mnms_diplomacy.2.a # Vow naval rebuilding & Admiralty reform
+		default_option = yes
+		add_modifier = {
+			name = mnms_mod_fonop_standoff_resolve
+			days = 730
+		}
+		add_modifier = {
+			name = mnms_mod_insurance_panic
+			days = 365
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = mnms_ig_admiralty_aggrieved
+				days = 730
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = mnms_diplomacy.2.b # Reassure maritime underwriters & retrench fleet spending
+		add_modifier = {
+			name = mnms_mod_overextension_retrenchment
+			days = 730
+		}
+		add_modifier = {
+			name = mnms_mod_fonop_humiliation
+			days = 730
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 3. Unlawful High-Seas Seizure Protest (Armed Inspection OOB Violation)
+mnms_diplomacy.3 = {
+	type = country_event
+	placement = root
+	title = mnms_diplomacy.3.t
+	desc = mnms_diplomacy.3.d
+	flavor = mnms_diplomacy.3.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/mnms_strait_standoff_event.png"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/mnms_sovereignty_crest.png"
+
+	option = {
+		name = mnms_diplomacy.3.a # Disavow overzealous captains & step down to Escort Dues
+		default_option = yes
+		set_variable = { name = mnms_posture value = 2 }
+		mnms_clear_country_posture_modifiers = yes
+		add_modifier = { name = mnms_posture_charter_dues }
+		change_infamy = 3
+		if = {
+			limit = {
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = mnms_diplomacy.3.a.nte_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = 2 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
+		}
+		ai_chance = { base = 80 }
+	}
+
+	option = {
+		name = mnms_diplomacy.3.b # Defend our captains' right of search on the high seas
+		change_infamy = 8
+		add_modifier = {
+			name = mnms_mod_unlawful_seizure_censure
+			days = 1095
+		}
+		if = {
+			limit = {
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = mnms_diplomacy.3.b.nte_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = -3 }
+				if = {
+					limit = { global_var:gnl_treaty_stability < 0 }
+					set_global_variable = { name = gnl_treaty_stability value = 0 }
+				}
+			}
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# 4. NTE Soft-Compat Event: International Conference Censure of Maritime Monopoly
+mnms_diplomacy.4 = {
+	type = country_event
+	placement = root
+	title = mnms_diplomacy.4.t
+	desc = mnms_diplomacy.4.d
+	flavor = mnms_diplomacy.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/mnms_sovereignty_crest.png"
+
+	option = {
+		name = mnms_diplomacy.4.a # Relinquish peripheral sea zone to uphold treaty concord
+		default_option = yes
+		mnms_relinquish_weakest_zone_effect = yes
+		add_modifier = {
+			name = mnms_mod_freedom_of_seas_declaration
+			days = 730
+		}
+		if = {
+			limit = {
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = mnms_diplomacy.4.a.nte_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = 3 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 65
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_diplomatic_navy }
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = mnms_diplomacy.4.b # Retain global sea corridors & absorb diplomatic censure
+		change_infamy = 4
+		add_modifier = {
+			name = mnms_mod_treaty_monopoly_censure
+			days = 1095
+		}
+		if = {
+			limit = {
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = mnms_diplomacy.4.b.nte_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = -4 }
+				if = {
+					limit = { global_var:gnl_treaty_stability < 0 }
+					set_global_variable = { name = gnl_treaty_stability value = 0 }
+				}
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = mnms_ig_admiralty_elated
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 30
+			}
+		}
+	}
+}
+
+# 5. Chokepoint Gunboat Incident (Primary Trade Artery Standoff — 3-Mod Illustrated Crisis)
+mnms_diplomacy.5 = {
+	type = country_event
+	placement = root
+	title = mnms_diplomacy.5.t
+	desc = mnms_diplomacy.5.d
+	flavor = mnms_diplomacy.5.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/mnms_strait_standoff_event.png"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/mnms_sovereignty_crest.png"
+
+	option = {
+		name = mnms_diplomacy.5.a # Dispatch armored cruisers to hold the chokepoint
+		default_option = yes
+		change_infamy = 2
+		add_modifier = {
+			name = mnms_mod_fonop_standoff_resolve
+			days = 730
+		}
+		custom_tooltip = mnms_diplomacy.5.a.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = scope:mnms_crisis_sea
+					scope:mnms_crisis_sea = {
+						has_variable = mnms_owner
+						var:mnms_owner ?= root
+					}
+				}
+				scope:mnms_crisis_sea = {
+					change_variable = { name = mnms_control add = 15 }
+					if = {
+						limit = { var:mnms_control > 100 }
+						set_variable = { name = mnms_control value = 100 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:mnms_fonop_rival
+				scope:mnms_fonop_rival = { is_country_alive = yes }
+			}
+			scope:mnms_fonop_rival = {
+				change_relations = { country = root value = -20 }
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = mnms_ig_admiralty_elated
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 30
+			}
+			modifier = {
+				trigger = { infamy >= 25 }
+				add = -25
+			}
+		}
+	}
+
+	option = {
+		name = mnms_diplomacy.5.b # Convene neutral maritime arbitration to defuse the strait
+		add_modifier = {
+			name = mnms_mod_freedom_of_seas_declaration
+			days = 730
+		}
+		if = {
+			limit = {
+				exists = scope:mnms_fonop_rival
+				scope:mnms_fonop_rival = { is_country_alive = yes }
+			}
+			scope:mnms_fonop_rival = {
+				change_relations = { country = root value = 10 }
+			}
+		}
+		custom_tooltip = mnms_diplomacy.5.b.tt
+		hidden_effect = {
+			if = {
+				limit = { exists = scope:mnms_crisis_sea }
+				scope:mnms_crisis_sea = {
+					set_variable = { name = mnms_tension value = 0 }
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = gnl_treaty_stability
+					has_variable = gnl_participating_country
+				}
+				change_global_variable = { name = gnl_treaty_stability add = 3 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						has_variable = gnl_participating_country
+					}
+				}
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = mnms_diplomacy.5.c # Grant bilateral merchant navigation concessions
+		add_modifier = {
+			name = mnms_mod_merchant_charter_boom
+			days = 730
+		}
+		custom_tooltip = mnms_diplomacy.5.c.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = scope:mnms_crisis_sea
+					scope:mnms_crisis_sea = {
+						has_variable = mnms_owner
+						var:mnms_owner ?= root
+					}
+				}
+				scope:mnms_crisis_sea = {
+					change_variable = { name = mnms_control add = -12 }
+					if = {
+						limit = { var:mnms_control < 15 }
+						set_variable = { name = mnms_control value = 15 }
+					}
+					set_variable = { name = mnms_tension value = 0 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:mnms_fonop_rival
+				scope:mnms_fonop_rival = { is_country_alive = yes }
+			}
+			scope:mnms_fonop_rival = {
+				change_relations = { country = root value = 20 }
+			}
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = mnms_ig_merchants_prospering
+				days = 730
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = mnms_ig_admiralty_aggrieved
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_merchant_navy }
+				add = 30
+			}
+		}
+	}
+}
+
+# 6. Late-Era 3-Mod Crisis: Submarine Menace Along Sovereign Trade Arteries
+mnms_diplomacy.6 = {
+	type = country_event
+	placement = root
+	title = mnms_diplomacy.6.t
+	desc = mnms_diplomacy.6.d
+	flavor = mnms_diplomacy.6.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/mnms_strait_standoff_event.png"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/mnms_sovereignty_crest.png"
+
+	option = {
+		name = mnms_diplomacy.6.a # Institute armed convoy escorts & hydrophone sweeps
+		default_option = yes
+		add_modifier = {
+			name = mnms_mod_cruiser_endurance_trials
+			days = 1095
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = mnms_ig_admiralty_elated
+				days = 730
+			}
+		}
+		custom_tooltip = mnms_diplomacy.6.a.tt
+		hidden_effect = {
+			set_variable = { name = mnms_show_of_force_surge_flag days = 45 }
+			save_temporary_scope_as = mnms_sub_owner
+			every_state_region = {
+				limit = {
+					is_state_region_land = no
+					has_variable = mnms_owner
+					var:mnms_owner ?= scope:mnms_sub_owner
+					has_variable = mnms_tier
+					var:mnms_tier >= 3
+				}
+				change_variable = { name = mnms_control add = 8 }
+				if = {
+					limit = { var:mnms_control > 100 }
+					set_variable = { name = mnms_control value = 100 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = {
+					OR = {
+						is_at_war = yes
+						has_law_or_variant = law_type:law_professional_navy
+					}
+				}
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = mnms_diplomacy.6.b # Champion international cruiser-rule restraints on submarine warfare
+		add_modifier = {
+			name = mnms_mod_freedom_of_seas_declaration
+			days = 730
+		}
+		custom_tooltip = mnms_diplomacy.6.b.tt
+		if = {
+			limit = {
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = mnms_diplomacy.6.b.nte_tt
+		}
+		hidden_effect = {
+			save_temporary_scope_as = mnms_sub_owner
+			every_state_region = {
+				limit = {
+					is_state_region_land = no
+					has_variable = mnms_owner
+					var:mnms_owner ?= scope:mnms_sub_owner
+					has_variable = mnms_tier
+					var:mnms_tier >= 3
+					has_variable = mnms_tension
+					var:mnms_tension > 0
+				}
+				change_variable = { name = mnms_tension add = -15 }
+				if = {
+					limit = { var:mnms_tension < 0 }
+					set_variable = { name = mnms_tension value = 0 }
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = gnl_treaty_stability
+					has_variable = gnl_participating_country
+				}
+				change_global_variable = { name = gnl_treaty_stability add = 4 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						has_law_or_variant = law_type:law_merchant_navy
+						has_variable = gnl_participating_country
+					}
+				}
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = mnms_diplomacy.6.c # Deploy armed decoy Q-ships & unannounced high-seas inspection
+		change_infamy = 3
+		add_modifier = {
+			name = mnms_mod_fonop_standoff_resolve
+			days = 1095
+		}
+		custom_tooltip = mnms_diplomacy.6.c.tt
+		if = {
+			limit = {
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = mnms_diplomacy.6.c.nte_tt
+		}
+		hidden_effect = {
+			save_temporary_scope_as = mnms_sub_owner
+			every_state_region = {
+				limit = {
+					is_state_region_land = no
+					has_variable = mnms_owner
+					var:mnms_owner ?= scope:mnms_sub_owner
+					has_variable = mnms_tier
+					var:mnms_tier >= 3
+				}
+				change_variable = { name = mnms_control add = 12 }
+				if = {
+					limit = { var:mnms_control > 100 }
+					set_variable = { name = mnms_control value = 100 }
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = gnl_treaty_stability
+					has_variable = gnl_participating_country
+				}
+				change_global_variable = { name = gnl_treaty_stability add = -3 }
+				if = {
+					limit = { global_var:gnl_treaty_stability < 0 }
+					set_global_variable = { name = gnl_treaty_stability value = 0 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = {
+					is_at_war = yes
+					infamy < 25
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = { infamy >= 35 }
+				add = -20
+			}
+		}
+	}
+}
+
+# 7. Sovereignty Proclaimed Over a Strategic Sea Corridor (Celebratory Milestone)
+mnms_diplomacy.7 = {
+	type = country_event
+	placement = root
+	title = mnms_diplomacy.7.t
+	desc = mnms_diplomacy.7.d
+	flavor = mnms_diplomacy.7.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/mnms_fleet_review_event.png"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/mnms_sovereignty_crest.png"
+
+	option = {
+		name = mnms_diplomacy.7.a # Stage a naval flag-hoisting salute on station
+		default_option = yes
+		custom_tooltip = mnms_diplomacy.7.a.tt
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = scope:mnms_secured_sea
+					scope:mnms_secured_sea = {
+						has_variable = mnms_owner
+						var:mnms_owner ?= root
+					}
+				}
+				scope:mnms_secured_sea = {
+					change_variable = { name = mnms_control add = 10 }
+					if = {
+						limit = { var:mnms_control > 100 }
+						set_variable = { name = mnms_control value = 100 }
+					}
+				}
+			}
+		}
+		add_modifier = {
+			name = mnms_mod_grand_admiralty_review
+			days = 365
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = mnms_ig_admiralty_elated
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = mnms_diplomacy.7.b # Issue Admiralty hydrographic charts & merchant escort schedules
+		add_modifier = {
+			name = mnms_mod_merchant_charter_boom
+			days = 730
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = mnms_ig_merchants_prospering
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_merchant_navy
+						has_law_or_variant = law_type:law_free_trade
+					}
+				}
+				add = 25
+			}
+		}
+	}
+}
+
+# 8. High-Seas Warship Interception & Shot Across the Bow (Primary Artery Challenge)
+mnms_diplomacy.8 = {
+	type = country_event
+	placement = root
+	title = mnms_diplomacy.8.t
+	desc = mnms_diplomacy.8.d
+	flavor = mnms_diplomacy.8.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/interface/illustrations/event_images/mnms_strait_standoff_event.png"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/mnms_sovereignty_crest.png"
+
+	option = {
+		name = mnms_diplomacy.8.a # Fire a warning shot across the bow & halt foreign warships
+		default_option = yes
+		change_infamy = 1.5
+		add_modifier = {
+			name = mnms_mod_fonop_standoff_resolve
+			days = 730
+		}
+		custom_tooltip = mnms_diplomacy.8.a.tt
+		if = {
+			limit = {
+				has_global_variable = naval_overhaul_active
+				has_variable = naval_arms_race_rival
+			}
+			custom_tooltip = mnms_diplomacy.8.a.isno_tt
+		}
+		hidden_effect = {
+			set_variable = { name = mnms_show_of_force_surge_flag days = 45 }
+			if = {
+				limit = {
+					exists = scope:mnms_crisis_sea
+					scope:mnms_crisis_sea = {
+						has_variable = mnms_owner
+						var:mnms_owner ?= root
+					}
+				}
+				scope:mnms_crisis_sea = {
+					change_variable = { name = mnms_control add = 12 }
+					if = {
+						limit = { var:mnms_control > 100 }
+						set_variable = { name = mnms_control value = 100 }
+					}
+					change_variable = { name = mnms_tension add = 10 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:mnms_fonop_rival
+				scope:mnms_fonop_rival = { is_country_alive = yes }
+			}
+			scope:mnms_fonop_rival = {
+				change_relations = { country = root value = -15 }
+			}
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = {
+				name = mnms_ig_admiralty_elated
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_professional_navy }
+				add = 25
+			}
+			modifier = {
+				trigger = { infamy >= 25 }
+				add = -25
+			}
+		}
+	}
+
+	option = {
+		name = mnms_diplomacy.8.b # Demand Admiralty flag salute & escort passage indemnity
+		add_treasury = {
+			value = gdp
+			divide = 500
+			min = 2500
+			max = 35000
+		}
+		add_modifier = {
+			name = mnms_mod_grand_admiralty_review
+			days = 365
+		}
+		custom_tooltip = mnms_diplomacy.8.b.tt
+		hidden_effect = {
+			if = {
+				limit = { exists = scope:mnms_crisis_sea }
+				scope:mnms_crisis_sea = {
+					change_variable = { name = mnms_tension add = 5 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:mnms_fonop_rival
+				scope:mnms_fonop_rival = { is_country_alive = yes }
+			}
+			scope:mnms_fonop_rival = {
+				change_relations = { country = root value = -10 }
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = {
+					OR = {
+						scaled_debt >= 0.15
+						has_law_or_variant = law_type:law_merchant_navy
+					}
+				}
+				add = 25
+			}
+		}
+	}
+
+	option = {
+		name = mnms_diplomacy.8.c # Shadow politely & escort their squadron safely through the strait
+		custom_tooltip = mnms_diplomacy.8.c.tt
+		if = {
+			limit = {
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = mnms_diplomacy.8.c.nte_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = { exists = scope:mnms_crisis_sea }
+				scope:mnms_crisis_sea = {
+					change_variable = { name = mnms_tension add = -15 }
+					if = {
+						limit = { var:mnms_tension < 0 }
+						set_variable = { name = mnms_tension value = 0 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = gnl_treaty_stability
+					has_variable = gnl_participating_country
+				}
+				change_global_variable = { name = gnl_treaty_stability add = 2 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:mnms_fonop_rival
+				scope:mnms_fonop_rival = { is_country_alive = yes }
+			}
+			scope:mnms_fonop_rival = {
+				change_relations = { country = root value = 12 }
+			}
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = {
+				name = mnms_ig_merchants_prospering
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						has_law_or_variant = law_type:law_free_trade
+						has_variable = gnl_participating_country
+					}
+				}
+				add = 30
+			}
+		}
+	}
+}

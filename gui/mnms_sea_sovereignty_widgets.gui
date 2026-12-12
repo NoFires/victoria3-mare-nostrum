@@ -1,0 +1,332 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (mnms_) - Sea Region Sovereignty Panel Card
+# Single clean Victorian card embedded inside gui/sea_region_panel.gui.
+# 100% dynamic via Province.GetStateRegion.MakeScope; strictly observer-safe.
+# Wrapped inside outer `widget` so parent flowcontainers never trigger gui.log errors.
+# ==============================================================================
+
+types mnms_sea_sovereignty_types
+{
+	type mnms_sea_sovereignty_card = widget {
+		size = { 540 230 }
+
+		background = {
+			using = entry_bg_fancy_dark
+
+			modify_texture = {
+				spriteType = Corneredstretched
+				spriteborder = { 0 0 }
+				blend_mode = add
+				alpha = 0.22
+				texture = "gfx/interface/backgrounds/paper_texture.dds"
+			}
+		}
+
+		vbox = {
+			size = { 100% 100% }
+			margin = { 12 10 }
+			spacing = 6
+
+			# Header Row: Crest + Title + Sea-Lane Tier Badge
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+
+				icon = {
+					size = { 24 24 }
+					texture = "gfx/interface/icons/event_icons/mnms_sovereignty_crest.png"
+				}
+
+				textbox = {
+					text = "mnms_panel_header"
+					autoresize = yes
+					align = left|nobaseline
+					using = fontsize_large
+					default_format = "#bold"
+				}
+
+				expand = {}
+
+				textbox = {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint(Province.GetStateRegion.MakeScope.Var('mnms_tier').GetValue, '(CFixedPoint)3')]"
+					text = "mnms_tier_primary_badge"
+					autoresize = yes
+					align = right|nobaseline
+					using = fontsize_medium
+					tooltip = "mnms_tier_primary_tt"
+				}
+
+				textbox = {
+					visible = "[EqualTo_CFixedPoint(Province.GetStateRegion.MakeScope.Var('mnms_tier').GetValue, '(CFixedPoint)2')]"
+					text = "mnms_tier_secondary_badge"
+					autoresize = yes
+					align = right|nobaseline
+					using = fontsize_medium
+					tooltip = "mnms_tier_secondary_tt"
+				}
+
+				textbox = {
+					visible = "[LessThanOrEqualTo_CFixedPoint(Province.GetStateRegion.MakeScope.Var('mnms_tier').GetValue, '(CFixedPoint)1')]"
+					text = "mnms_tier_frontier_badge"
+					autoresize = yes
+					align = right|nobaseline
+					using = fontsize_medium
+					tooltip = "mnms_tier_frontier_tt"
+				}
+			}
+
+			divider_clean = {
+				layoutpolicy_horizontal = expanding
+			}
+
+			# Sovereign Held Section: Flag + Name + Control Bar + Power Breakdown + Challenger Standoff Row
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 5
+				visible = "[Province.GetStateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid]"
+
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 8
+
+					tiny_flag = {
+						datacontext = "[Province.GetStateRegion.MakeScope.Var('mnms_owner').GetCountry]"
+					}
+
+					textbox = {
+						datacontext = "[Province.GetStateRegion.MakeScope.Var('mnms_owner').GetCountry]"
+						raw_text = "[Localize('mnms_panel_sovereign_label')] #bold [Country.GetNameNoFlag]#!"
+						layoutpolicy_horizontal = expanding
+						size = { 0 22 }
+						elide = right
+						align = left|nobaseline
+						using = fontsize_medium
+					}
+
+					textbox = {
+						raw_text = "[Localize('mnms_panel_control_label')] #v [Province.GetStateRegion.MakeScope.Var('mnms_control').GetValue|0]%#!"
+						autoresize = yes
+						align = right|nobaseline
+						tooltip = "mnms_panel_control_tt"
+					}
+				}
+
+				# Live Sea-Zone Control Progress Bar (green when holding; red when rival fleet dominates)
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 10 }
+					tooltip = "mnms_panel_control_tt"
+
+					green_progressbar_horizontal = {
+						visible = "[LessThanOrEqualTo_CFixedPoint(Province.GetStateRegion.MakeScope.Var('mnms_fonop_power').GetValue, Province.GetStateRegion.MakeScope.Var('mnms_owner_power').GetValue)]"
+						size = { 100% 100% }
+						blockoverride "values" {
+							min = 0
+							max = 100
+							value = "[FixedPointToFloat( Province.GetStateRegion.MakeScope.Var('mnms_control').GetValue )]"
+						}
+					}
+
+					bad_progressbar_horizontal = {
+						visible = "[GreaterThan_CFixedPoint(Province.GetStateRegion.MakeScope.Var('mnms_fonop_power').GetValue, Province.GetStateRegion.MakeScope.Var('mnms_owner_power').GetValue)]"
+						size = { 100% 100% }
+						blockoverride "values" {
+							min = 0
+							max = 100
+							value = "[FixedPointToFloat( Province.GetStateRegion.MakeScope.Var('mnms_control').GetValue )]"
+						}
+					}
+				}
+
+				# Power & Contestation / Top Challenger Row
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 10
+
+					textbox = {
+						raw_text = "[Localize('mnms_panel_owner_power_label')] #v [Province.GetStateRegion.MakeScope.Var('mnms_owner_power').GetValue|0]#!"
+						autoresize = yes
+						align = left|nobaseline
+						tooltip = "mnms_panel_power_tt"
+					}
+
+					expand = {}
+
+					hbox = {
+						spacing = 5
+						visible = "[Province.GetStateRegion.MakeScope.Var('mnms_top_challenger').GetCountry.IsValid]"
+
+						tiny_flag = {
+							datacontext = "[Province.GetStateRegion.MakeScope.Var('mnms_top_challenger').GetCountry]"
+						}
+
+						textbox = {
+							datacontext = "[Province.GetStateRegion.MakeScope.Var('mnms_top_challenger').GetCountry]"
+							raw_text = "#n [Country.GetNameNoFlag] ([Province.GetStateRegion.MakeScope.Var('mnms_fonop_power').GetValue|0])#!"
+							autoresize = yes
+							max_width = 195
+							elide = right
+							align = right|nobaseline
+							tooltip = "mnms_panel_fonop_tt"
+						}
+					}
+
+					textbox = {
+						visible = "[And(Not(Province.GetStateRegion.MakeScope.Var('mnms_top_challenger').GetCountry.IsValid), GreaterThan_CFixedPoint(Province.GetStateRegion.MakeScope.Var('mnms_fonop_power').GetValue, '(CFixedPoint)0'))]"
+						raw_text = "[Localize('mnms_panel_fonop_power_label')] #n [Province.GetStateRegion.MakeScope.Var('mnms_fonop_power').GetValue|0]#!"
+						autoresize = yes
+						align = right|nobaseline
+						tooltip = "mnms_panel_fonop_tt"
+					}
+
+					textbox = {
+						visible = "[GreaterThan_CFixedPoint(Province.GetStateRegion.MakeScope.Var('mnms_tension').GetValue, '(CFixedPoint)0')]"
+						raw_text = "[Localize('mnms_panel_tension_label')] #n [Province.GetStateRegion.MakeScope.Var('mnms_tension').GetValue|0]/60#!"
+						autoresize = yes
+						align = right|nobaseline
+						tooltip = "mnms_panel_tension_tt"
+					}
+				}
+			}
+
+			# Claim-in-Progress Section (when unowned but actively being claimed)
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 5
+				visible = "[And(Not(Province.GetStateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid), Province.GetStateRegion.MakeScope.Var('mnms_claimant').GetCountry.IsValid)]"
+
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 8
+
+					tiny_flag = {
+						datacontext = "[Province.GetStateRegion.MakeScope.Var('mnms_claimant').GetCountry]"
+					}
+
+					textbox = {
+						datacontext = "[Province.GetStateRegion.MakeScope.Var('mnms_claimant').GetCountry]"
+						raw_text = "[Localize('mnms_panel_claiming_label')] #bold [Country.GetNameNoFlag]#!"
+						layoutpolicy_horizontal = expanding
+						size = { 0 22 }
+						elide = right
+						align = left|nobaseline
+						using = fontsize_medium
+					}
+
+					textbox = {
+						raw_text = "#v [Province.GetStateRegion.MakeScope.Var('mnms_control').GetValue|0]%#!"
+						autoresize = yes
+						align = right|nobaseline
+					}
+				}
+
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { 0 10 }
+
+					gold_progressbar_horizontal = {
+						size = { 100% 100% }
+						blockoverride "values" {
+							min = 0
+							max = 100
+							value = "[FixedPointToFloat( Province.GetStateRegion.MakeScope.Var('mnms_control').GetValue )]"
+						}
+					}
+				}
+
+				textbox = {
+					raw_text = "[Localize('mnms_panel_owner_power_label')] #v [Province.GetStateRegion.MakeScope.Var('mnms_owner_power').GetValue|0]#!"
+					autoresize = yes
+					align = left|nobaseline
+					tooltip = "mnms_panel_power_tt"
+				}
+			}
+
+			# Unclaimed High Seas Section
+			textbox = {
+				visible = "[And(Not(Province.GetStateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid), Not(Province.GetStateRegion.MakeScope.Var('mnms_claimant').GetCountry.IsValid))]"
+				text = "mnms_panel_unclaimed_desc"
+				layoutpolicy_horizontal = expanding
+				max_width = 510
+				autoresize = yes
+				multiline = yes
+				align = left|nobaseline
+			}
+
+			# Tri-Mod Soft-Compat Advisory Strip (Naval Holiday claim warning / Shadowing treaty-verification notice)
+			textbox = {
+				visible = "[And(GetGlobalVariable('gnl_naval_holiday_active').IsSet, Not(Province.GetStateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid))]"
+				text = "mnms_panel_holiday_warn"
+				layoutpolicy_horizontal = expanding
+				max_width = 510
+				autoresize = yes
+				multiline = yes
+				align = left|nobaseline
+			}
+
+			textbox = {
+				visible = "[And(GetGlobalVariable('nte_mod_loaded').IsSet, And(Province.GetStateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid, GreaterThanOrEqualTo_CFixedPoint(Province.GetStateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)2')))]"
+				text = "mnms_panel_shadowing_intel_note"
+				layoutpolicy_horizontal = expanding
+				max_width = 510
+				autoresize = yes
+				multiline = yes
+				align = left|nobaseline
+			}
+
+			textbox = {
+				datacontext = "[Province.GetStateRegion.MakeScope.Var('mnms_owner').GetCountry]"
+				visible = "[And(And(GetGlobalVariable('nte_mod_loaded').IsSet, Country.IsValid), And(LessThan_CFixedPoint(Province.GetStateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)2'), Country.MakeScope.Var('nte_submarine_protocol_active').IsSet))]"
+				text = "mnms_panel_sub_protocol_note"
+				layoutpolicy_horizontal = expanding
+				max_width = 510
+				autoresize = yes
+				multiline = yes
+				align = left|nobaseline
+			}
+
+			widget = {
+				layoutpolicy_vertical = expanding
+			}
+
+			# Observer-Safe Action Buttons Row (Contextual Claim vs Challenge + Relinquish)
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+				visible = "[And(GetPlayer.IsValid, Not(GetMetaPlayer.IsObserver))]"
+
+				button = {
+					using = default_button_action
+					size = { 248 34 }
+					visible = "[GetScriptedGui('mnms_claim_sea_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					enabled = "[GetScriptedGui('mnms_claim_sea_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					onclick = "[GetScriptedGui('mnms_claim_sea_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					tooltip = "[GetScriptedGui('mnms_claim_sea_sgui').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					text = "mnms_btn_assert_claim"
+				}
+
+				button = {
+					using = default_button_action
+					size = { 248 34 }
+					visible = "[GetScriptedGui('mnms_contest_sea_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					enabled = "[GetScriptedGui('mnms_contest_sea_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					onclick = "[GetScriptedGui('mnms_contest_sea_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					tooltip = "[GetScriptedGui('mnms_contest_sea_sgui').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					text = "mnms_btn_contest_claim"
+				}
+
+				button = {
+					using = default_button
+					size = { 248 34 }
+					visible = "[GetScriptedGui('mnms_relinquish_sea_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					enabled = "[GetScriptedGui('mnms_relinquish_sea_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					onclick = "[GetScriptedGui('mnms_relinquish_sea_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
+					tooltip = "mnms_btn_relinquish_tt"
+					text = "mnms_btn_relinquish_claim"
+				}
+
+				expand = {}
+			}
+		}
+	}
+}

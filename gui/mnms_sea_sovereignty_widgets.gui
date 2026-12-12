@@ -276,7 +276,18 @@ types mnms_sea_sovereignty_types
 
 			textbox = {
 				datacontext = "[Province.GetStateRegion.MakeScope.Var('mnms_owner').GetCountry]"
-				visible = "[And(And(GetGlobalVariable('nte_mod_loaded').IsSet, Country.IsValid), And(LessThan_CFixedPoint(Province.GetStateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)2'), Country.MakeScope.Var('nte_submarine_protocol_active').IsSet))]"
+				visible = "[And(And(GetGlobalVariable('nte_mod_loaded').IsSet, Country.IsValid), And(LessThan_CFixedPoint(Province.GetStateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)2'), Country.MakeScope.Var('nte_isolated_sanction_flag').IsSet))]"
+				text = "mnms_panel_owner_isolated_note"
+				layoutpolicy_horizontal = expanding
+				max_width = 510
+				autoresize = yes
+				multiline = yes
+				align = left|nobaseline
+			}
+
+			textbox = {
+				datacontext = "[Province.GetStateRegion.MakeScope.Var('mnms_owner').GetCountry]"
+				visible = "[And(And(GetGlobalVariable('nte_mod_loaded').IsSet, Country.IsValid), And(LessThan_CFixedPoint(Province.GetStateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)2'), And(Not(Country.MakeScope.Var('nte_isolated_sanction_flag').IsSet), Country.MakeScope.Var('nte_submarine_protocol_active').IsSet)))]"
 				text = "mnms_panel_sub_protocol_note"
 				layoutpolicy_horizontal = expanding
 				max_width = 510

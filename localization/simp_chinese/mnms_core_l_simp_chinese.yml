@@ -99,6 +99,7 @@
  mnms_panel_unclaimed_desc: "国际公海。派驻处于航程内且组织度充足的蓝水舰队（主力舰或巡洋舰）在此执行任务，即可宣示海洋主权。"
  mnms_panel_holiday_warn: "#t 海军假日生效中：#! 在全球海军假日期间宣示新海域主权将招致#n 双倍恶名#!，并引来海军条约理事会谴责。"
  mnms_panel_shadowing_intel_note: "#low 舰队尾随侦察中：#! 长期海上对峙将使双方情报官有机会查获瞒报的条约吨位。"
+ mnms_panel_owner_isolated_note: "#n 海约孤立弃儿：#! 本海域主权国正遭理事院联合制裁（蓝水制海投射 #n -30%#!），正是派遣舰队挑战其主权之良机。"
  mnms_panel_sub_protocol_note: "#p 潜艇议定书巡防生效：#! 恪守商船搜查规范使本海域舰队制海权提升 #p +6%#!、通航规费收入提升 #p +10%#!。"
  mnms_btn_assert_claim: "宣示公海主权"
  mnms_btn_contest_claim: "武装挑战主权"

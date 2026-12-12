@@ -82,6 +82,7 @@
  msv_ledger_nte_mothballed: "#n Fleet Mothballed (-25% Sea Control)#!"
  msv_ledger_nte_bilateral: "#n Bilaterally Disarmed (-15% Control · -1 Cap)#!"
  msv_ledger_nte_breach: "#n Treaty Breach (-1 Zone Capacity)#!"
+ msv_ledger_nte_holiday: "#v Naval Holiday Active (Double New Claim Infamy)#!"
  msv_ledger_nte_sub_protocol: "#p Submarine Protocol (+6% Control · +10% Dues)#!"
  msv_ledger_nte_compliant: "#g Compliant Signatory (+1 Cap & Council Clout)#!"
  msv_ledger_nte_unbound: "Unbound by Global Treaty"

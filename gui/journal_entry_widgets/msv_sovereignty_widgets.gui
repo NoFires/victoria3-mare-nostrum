@@ -652,21 +652,28 @@ flowcontainer = {
 					text = "msv_ledger_nte_breach"
 				}
 				textbox = {
-					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_restricted_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_global_over_limit_flag').IsSet), JournalEntry.GetCountry.MakeScope.Var('nte_submarine_protocol_active').IsSet)))]"
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_restricted_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_global_over_limit_flag').IsSet), And(GetGlobalVariable('gnl_naval_holiday_active').IsSet, JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet))))]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "msv_ledger_nte_holiday"
+				}
+				textbox = {
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_restricted_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_global_over_limit_flag').IsSet), And(Not(And(GetGlobalVariable('gnl_naval_holiday_active').IsSet, JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet)), JournalEntry.GetCountry.MakeScope.Var('nte_submarine_protocol_active').IsSet))))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
 					text = "msv_ledger_nte_sub_protocol"
 				}
 				textbox = {
-					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_restricted_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_global_over_limit_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_submarine_protocol_active').IsSet), JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet))))]"
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_restricted_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_global_over_limit_flag').IsSet), And(Not(GetGlobalVariable('gnl_naval_holiday_active').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_submarine_protocol_active').IsSet), JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet)))))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
 					text = "msv_ledger_nte_compliant"
 				}
 				textbox = {
-					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_restricted_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_submarine_protocol_active').IsSet), Not(JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet))))]"
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_mothballed_fleet_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_bilateral_restricted_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_global_over_limit_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('nte_submarine_protocol_active').IsSet), Not(JournalEntry.GetCountry.MakeScope.Var('gnl_participating_country').IsSet)))))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14

@@ -82,6 +82,7 @@
  msv_ledger_nte_mothballed: "#n 舰队封存（制海投射 -25%）#!"
  msv_ledger_nte_bilateral: "#n 双边强制限武（制海 -15% · 上限 -1）#!"
  msv_ledger_nte_breach: "#n 违约受惩（承载上限 -1）#!"
+ msv_ledger_nte_holiday: "#v 海军假日生效（新宣示海区恶名翻倍）#!"
  msv_ledger_nte_sub_protocol: "#p 潜艇议定书（制海 +6% · 规费 +10%）#!"
  msv_ledger_nte_compliant: "#g 恪守条约（承载上限 +1 · 议席加权）#!"
  msv_ledger_nte_unbound: "未受多边条约约束"

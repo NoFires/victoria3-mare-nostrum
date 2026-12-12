@@ -224,7 +224,7 @@ mnms_maritime_charter = {
 	relations_progress_per_day = 0.4
 	relations_improvement_max = 25
 
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/transit_rights_treaties.dds"
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/mnms_treaty_maritime_charter.png"
 
 	flags = {
 		show_in_lens

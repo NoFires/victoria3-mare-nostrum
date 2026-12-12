@@ -1,0 +1,2 @@
+﻿l_simp_chinese:
+ BUDGET_TAXATION_LEVEL: "预计$TAX_INCOME_TOLLS$\n[Concept('concept_taxes','$concept_tax_level|q$')]"

@@ -319,6 +319,23 @@ mnms_refresh_home_reserve = {
 				order_by = {
 					value = mnms_ai_sea_priority
 					if = {
+						limit = {
+							OR = {
+								AND = {
+									scope:mnms_ai_country = { has_variable = mnms_home_raid_region }
+									region ?= scope:mnms_ai_country.var:mnms_home_raid_region
+								}
+								AND = {
+									var:mnms_owner ?= scope:mnms_ai_country
+									has_variable = mnms_fonop_streak
+									var:mnms_fonop_streak >= 2
+									var:mnms_owner_power <= scope:mnms_ai_country.var:mnms_home_reserve_power
+								}
+							}
+						}
+						add = 2000
+					}
+					else_if = {
 						limit = { var:mnms_claimant ?= scope:mnms_ai_country }
 						add = 1000
 					}
@@ -421,14 +438,13 @@ mnms_release_all_country_zones_effect = {
 	clear_variable_list = mnms_claiming_seas_list
 	set_variable = { name = mnms_owned_zone_count value = 0 }
 	set_variable = { name = mnms_effective_score value = 0 }
-	set_variable = { name = mnms_monthly_dues value = 0 }
 	mnms_clear_country_hegemony_modifiers = yes
 	mnms_clear_country_overextension_modifiers = yes
 	mnms_clear_country_posture_modifiers = yes
 }
 
 # ------------------------------------------------------------------------------
-# 5. Recompute All Country Hegemony, Overextension, Posture & Charter Dues
+# 5. Recompute All Country Hegemony, Overextension & Posture
 # ------------------------------------------------------------------------------
 mnms_recompute_all_country_modifiers_effect = {
 	every_country = {
@@ -451,7 +467,6 @@ mnms_recompute_all_country_modifiers_effect = {
 		}
 		set_variable = { name = mnms_capacity value = mnms_country_sea_capacity }
 		set_variable = { name = mnms_overextension value = mnms_country_overextension }
-		set_variable = { name = mnms_monthly_dues value = mnms_country_monthly_charter_dues }
 
 		mnms_clear_country_hegemony_modifiers = yes
 		if = {
@@ -525,13 +540,6 @@ mnms_recompute_all_country_modifiers_effect = {
 			else = {
 				add_modifier = { name = mnms_posture_charter_dues }
 			}
-			if = {
-				limit = {
-					has_variable = mnms_monthly_dues
-					var:mnms_monthly_dues > 0
-				}
-				add_treasury = var:mnms_monthly_dues
-			}
 		}
 	}
 }
@@ -603,7 +611,6 @@ mnms_yearly_maintenance_and_telemetry = {
 			var:mnms_owned_zone_count >= 1
 		}
 		set_variable = { name = mnms_tel_cap value = mnms_country_sea_capacity }
-		set_variable = { name = mnms_tel_dues value = mnms_country_monthly_charter_dues }
 		if = {
 			limit = { NOT = { has_variable = mnms_posture } }
 			set_variable = { name = mnms_posture value = 2 }
@@ -612,8 +619,7 @@ mnms_yearly_maintenance_and_telemetry = {
 			limit = { NOT = { has_variable = mnms_contested_count } }
 			set_variable = { name = mnms_contested_count value = 0 }
 		}
-		debug_log = "MNMS_COUNTRY|date=[TimeKeeper.GetCurrentDate.GetString]|country=[THIS.GetCountry.GetNameNoFormatting]|zones=[THIS.GetCountry.MakeScope.Var('mnms_owned_zone_count').GetValue|0]|cap=[THIS.GetCountry.MakeScope.Var('mnms_tel_cap').GetValue|0]|score=[THIS.GetCountry.MakeScope.Var('mnms_effective_score').GetValue|0]|dues=[THIS.GetCountry.MakeScope.Var('mnms_tel_dues').GetValue|0]|posture=[THIS.GetCountry.MakeScope.Var('mnms_posture').GetValue|0]|con=[THIS.GetCountry.MakeScope.Var('mnms_contested_count').GetValue|0]"
+		debug_log = "MNMS_COUNTRY|date=[TimeKeeper.GetCurrentDate.GetString]|country=[THIS.GetCountry.GetNameNoFormatting]|zones=[THIS.GetCountry.MakeScope.Var('mnms_owned_zone_count').GetValue|0]|cap=[THIS.GetCountry.MakeScope.Var('mnms_tel_cap').GetValue|0]|score=[THIS.GetCountry.MakeScope.Var('mnms_effective_score').GetValue|0]|weekly_tolls=[THIS.GetCountry.PredictTolls|0]|posture=[THIS.GetCountry.MakeScope.Var('mnms_posture').GetValue|0]|con=[THIS.GetCountry.MakeScope.Var('mnms_contested_count').GetValue|0]"
 		remove_variable = mnms_tel_cap
-		remove_variable = mnms_tel_dues
 	}
 }

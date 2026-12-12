@@ -150,6 +150,14 @@ mnms_engine.1 = {
 						}
 						if = {
 							limit = { local_var:mnms_c_power >= 120 }
+							# A larger neutral patrol must not hide a smaller wartime incursion.
+							if = {
+								limit = {
+									has_war_with = scope:cur_owner
+									scope:cur_sea = { mnms_is_home_water = { COUNTRY = scope:cur_owner } }
+								}
+								scope:cur_owner = { set_variable = mnms_home_waters_threatened }
+							}
 							scope:cur_sea = {
 								change_variable = { name = mnms_fonop_power add = local_var:mnms_c_power }
 								if = {
@@ -187,14 +195,11 @@ mnms_engine.1 = {
 						}
 					}
 
-					# Alert on a wartime intruder immediately. Neutral passage keeps its grace month.
+					# Neutral passage keeps its grace month. A covered lane needs no reinforcements.
 					if = {
 						limit = {
-							has_variable = mnms_top_challenger
-							OR = {
-								var:mnms_fonop_streak >= 2
-								var:mnms_top_challenger ?= { has_war_with = scope:cur_owner }
-							}
+							var:mnms_fonop_streak >= 2
+							var:mnms_fonop_power >= var:mnms_owner_power
 							mnms_is_home_water = { COUNTRY = scope:cur_owner }
 						}
 						scope:cur_owner = { set_variable = mnms_home_waters_threatened }
@@ -509,6 +514,14 @@ mnms_engine.1 = {
 								change_variable = { name = mnms_fonop_power add = local_var:mnms_f_pwr }
 							}
 						}
+					}
+					if = {
+						limit = {
+							var:mnms_fonop_power >= 120
+							var:mnms_fonop_power >= var:mnms_owner_power
+							mnms_is_home_water = { COUNTRY = scope:cur_owner }
+						}
+						scope:cur_owner = { set_variable = mnms_home_waters_threatened }
 					}
 					if = {
 						limit = {
@@ -948,7 +961,7 @@ mnms_engine.1 = {
 			}
 		}
 
-		# Step F: Recompute Country Modifiers & Charter Dues Payouts
+		# Step F: Recompute Country Modifiers (the engine settles strait tolls)
 		mnms_recompute_all_country_modifiers_effect = yes
 
 		# Step G: Monthly Global Fleet Presence Cache for O(1) Sea Region UI

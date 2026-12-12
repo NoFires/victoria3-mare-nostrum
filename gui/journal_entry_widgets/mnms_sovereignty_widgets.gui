@@ -475,7 +475,8 @@ widget = {
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 15
-					raw_text = "[Localize('mnms_banner_dues_prefix')] #g @money!+[JournalEntry.GetCountry.MakeScope.Var('mnms_monthly_dues').GetValue|0]#!"
+					raw_text = "[Localize('mnms_banner_dues_prefix')] @money![JournalEntry.GetCountry.PredictTolls|D+=]"
+					tooltip = "mnms_tolls_tooltip"
 				}
 			}
 

@@ -60,6 +60,29 @@ on_naval_battle_won = {
 	}
 }
 
+on_our_supply_ships_raided = {
+	on_actions = { mnms_respond_to_home_raid }
+}
+
+# Respond to actual losses even if the sea has no sovereignty holder yet.
+mnms_respond_to_home_raid = {
+	effect = {
+		if = {
+			limit = {
+				is_player = no
+				exists = scope:region
+				scope:num_sunk_ships > 0
+				any_state_region = {
+					is_state_region_land = no
+					region ?= scope:region
+					mnms_is_home_water = { COUNTRY = root }
+				}
+			}
+			set_variable = { name = mnms_home_raid_region value = scope:region days = 31 }
+		}
+	}
+}
+
 mnms_startup_action = {
 	effect = {
 		mnms_init_global_system = yes

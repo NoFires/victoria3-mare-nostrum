@@ -6,26 +6,27 @@
 # Keep vanilla submarine and coastal roles. The three other roles replace vanilla below.
 # ==============================================================================
 
+# In 1.15.3 a numeric weight after a named value can inherit that value. Keep literals first.
 INJECT:ai_strategy_default = {
 	fleet_compositions = {
 		mnms_main_battle_fleet = {
 			ai_ship_category_weights = {
 				ai_ship_category_battle_line = 100.0
-				ai_ship_category_screens = mnms_ai_main_screens
 				ai_ship_category_torpedo_craft = 100.0
 				ai_ship_category_carriers = 100.0
-				ai_ship_category_transports = 25.0
+				ai_ship_category_transports = mnms_ai_main_transports
+				ai_ship_category_screens = mnms_ai_main_screens
 			}
 			mission_type_weights = {
-				intercept = mnms_ai_main_intercept
-				project_power = mnms_ai_main_patrol
 				blockade = 1.0
 				raid_supply = 0.0
-				protect_supply = mnms_ai_main_patrol
 				port_bombardment = 1.0
 				piracy = 0.0
 				privateer = 0.0
 				hunt_pirates = 0.0
+				intercept = mnms_ai_main_intercept
+				project_power = mnms_ai_main_patrol
+				protect_supply = mnms_ai_main_patrol
 			}
 
 			min_ships_wanted = 30
@@ -41,15 +42,13 @@ INJECT:ai_strategy_default = {
 		}
 		mnms_secondary_fleet = {
 			ai_ship_category_weights = {
-				ai_ship_category_battle_line = mnms_ai_secondary_heavy_weight
 				ai_ship_category_screens = 60.0
 				ai_ship_category_torpedo_craft = 45.0
+				ai_ship_category_battle_line = mnms_ai_secondary_heavy_weight
 				ai_ship_category_carriers = mnms_ai_secondary_heavy_weight
 				ai_ship_category_transports = mnms_ai_secondary_transports
 			}
 			mission_type_weights = {
-				intercept = mnms_ai_secondary_intercept
-				project_power = mnms_ai_secondary_projection
 				blockade = 0.35
 				raid_supply = 0.45
 				protect_supply = 1.0
@@ -57,6 +56,8 @@ INJECT:ai_strategy_default = {
 				piracy = 0.0
 				privateer = 0.0
 				hunt_pirates = 1.0
+				intercept = mnms_ai_secondary_intercept
+				project_power = mnms_ai_secondary_projection
 			}
 
 			min_ships_wanted = 10
@@ -88,23 +89,27 @@ INJECT:ai_strategy_default = {
 				ai_ship_category_torpedo_craft = 20.0
 			}
 			mission_type_weights = {
-				intercept = mnms_ai_light_intercept
-				project_power = mnms_ai_light_projection
 				blockade = 0.0
 				raid_supply = 1.0
-				protect_supply = mnms_ai_light_escort
 				port_bombardment = 0.0
 				piracy = 1.0
 				privateer = 1.0
 				hunt_pirates = 1.0
+				intercept = mnms_ai_light_intercept
+				project_power = mnms_ai_light_projection
+				protect_supply = mnms_ai_light_escort
 			}
 
 			min_ships_wanted = 5
 			num_fleets_wanted = {
 				value = navy_size_adjusted_by_tech
 				divide = 28
+				# A surplus patrol can be reassigned as a duplicate main fleet on mobilization.
 				if = {
-					limit = { is_at_war = yes }
+					limit = {
+						is_at_war = yes
+						NOT = { has_law_or_variant = law_type:law_professional_navy }
+					}
 					max = 4
 				}
 				else_if = {
@@ -121,6 +126,7 @@ INJECT:ai_strategy_default = {
 # active strategy. Each country has one administrative strategy. Disable the
 # original roles here so there is only one set of dynamic weights to maintain.
 INJECT:ai_strategy_agricultural_expansion = {
+	strait_scores = { toll_rate_scores = { no_tolls = mnms_ai_waive_tolls } }
 	fleet_compositions = {
 		mnms_replace_main_battle_fleet = { replace = main_battle_fleet num_fleets_wanted = 0 }
 		mnms_replace_secondary_fleet = { replace = secondary_fleet num_fleets_wanted = 0 }
@@ -129,6 +135,7 @@ INJECT:ai_strategy_agricultural_expansion = {
 }
 
 INJECT:ai_strategy_plantation_economy = {
+	strait_scores = { toll_rate_scores = { no_tolls = mnms_ai_waive_tolls } }
 	fleet_compositions = {
 		mnms_replace_main_battle_fleet = { replace = main_battle_fleet num_fleets_wanted = 0 }
 		mnms_replace_secondary_fleet = { replace = secondary_fleet num_fleets_wanted = 0 }
@@ -137,6 +144,7 @@ INJECT:ai_strategy_plantation_economy = {
 }
 
 INJECT:ai_strategy_resource_expansion = {
+	strait_scores = { toll_rate_scores = { no_tolls = mnms_ai_waive_tolls } }
 	fleet_compositions = {
 		mnms_replace_main_battle_fleet = { replace = main_battle_fleet num_fleets_wanted = 0 }
 		mnms_replace_secondary_fleet = { replace = secondary_fleet num_fleets_wanted = 0 }
@@ -145,6 +153,7 @@ INJECT:ai_strategy_resource_expansion = {
 }
 
 INJECT:ai_strategy_industrial_expansion = {
+	strait_scores = { toll_rate_scores = { no_tolls = mnms_ai_waive_tolls } }
 	fleet_compositions = {
 		mnms_replace_main_battle_fleet = { replace = main_battle_fleet num_fleets_wanted = 0 }
 		mnms_replace_secondary_fleet = { replace = secondary_fleet num_fleets_wanted = 0 }
@@ -153,6 +162,7 @@ INJECT:ai_strategy_industrial_expansion = {
 }
 
 INJECT:ai_strategy_placate_population = {
+	strait_scores = { toll_rate_scores = { no_tolls = mnms_ai_waive_tolls } }
 	fleet_compositions = {
 		mnms_replace_main_battle_fleet = { replace = main_battle_fleet num_fleets_wanted = 0 }
 		mnms_replace_secondary_fleet = { replace = secondary_fleet num_fleets_wanted = 0 }
@@ -161,6 +171,7 @@ INJECT:ai_strategy_placate_population = {
 }
 
 INJECT:ai_strategy_colonial_extraction = {
+	strait_scores = { toll_rate_scores = { no_tolls = mnms_ai_waive_tolls } }
 	fleet_compositions = {
 		mnms_replace_main_battle_fleet = { replace = main_battle_fleet num_fleets_wanted = 0 }
 		mnms_replace_secondary_fleet = { replace = secondary_fleet num_fleets_wanted = 0 }
@@ -169,6 +180,7 @@ INJECT:ai_strategy_colonial_extraction = {
 }
 
 INJECT:ai_strategy_montenegro_admin = {
+	strait_scores = { toll_rate_scores = { no_tolls = mnms_ai_waive_tolls } }
 	fleet_compositions = {
 		mnms_replace_main_battle_fleet = { replace = main_battle_fleet num_fleets_wanted = 0 }
 		mnms_replace_secondary_fleet = { replace = secondary_fleet num_fleets_wanted = 0 }

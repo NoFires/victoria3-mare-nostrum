@@ -2,6 +2,15 @@
 
 # Changelog — Mare Nostrum: Maritime Sovereignty
 
+## [v0.1.3] - 2026-12-13
+
+### Changed
+- Importing trade centers now pay tolls on goods passing through a tolled strait. Holding open sea zones no longer grants a separate monthly payment.
+- Added the Strait of Dover for new campaigns. Existing saves retain their original straits. Rates are set by controllers of fortified shores.
+- The budget and Admiralty ledger show estimated weekly toll income. A Maritime Escort Charter exempts its partner from the grantor’s tolls.
+- Large AI navies using the Capital Fleet doctrine favor one main battle fleet with stronger wartime screening and assign transports to a support squadron.
+- Losses to raiders in home waters raise interception and escort priorities for 31 days. Neutral patrols are less likely to draw reinforcements away from other missions.
+
 ## [v0.1.2] - 2026-12-13
 
 ### Changed

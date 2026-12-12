@@ -17,7 +17,7 @@
  mnms_diplomacy.3.t: "International Outcry Over High-Seas Seizures"
  mnms_diplomacy.3.d: "Envoys from leading maritime nations have delivered a joint diplomatic protest: our Armed Maritime Inspection squadrons have continued seizing neutral cargoes outside our recognized sovereign waters past the Admiralty's warning period."
  mnms_diplomacy.3.f: "\"Stop-and-search on the open ocean without sovereignty is indistinguishable from privateering,\" the joint memorandum bluntly declared."
- mnms_diplomacy.3.a: "Disavow overzealous captains and revert to Imperial Escort Dues."
+ mnms_diplomacy.3.a: "Disavow overzealous captains and resume merchant escort duty."
  mnms_diplomacy.3.a.nte_tt: "Global Naval Treaty stability increases by #p +2#!."
  mnms_diplomacy.3.b: "Stand behind our captains regardless of foreign outrage."
  mnms_diplomacy.3.b.nte_tt: "Global Naval Treaty stability falls by #n -3#!."

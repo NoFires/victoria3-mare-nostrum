@@ -1,0 +1,2 @@
+﻿l_english:
+ BUDGET_TAXATION_LEVEL: "Est. $TAX_INCOME_TOLLS$\n[Concept('concept_taxes','$concept_tax_level|q$')]"

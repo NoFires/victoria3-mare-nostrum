@@ -189,10 +189,6 @@ je_mnms_maritime_sovereignty = {
 			set_variable = { name = mnms_effective_score value = 0 }
 		}
 		if = {
-			limit = { NOT = { has_variable = mnms_monthly_dues } }
-			set_variable = { name = mnms_monthly_dues value = 0 }
-		}
-		if = {
 			limit = { NOT = { has_variable = mnms_capacity } }
 			set_variable = { name = mnms_capacity value = mnms_country_sea_capacity }
 		}

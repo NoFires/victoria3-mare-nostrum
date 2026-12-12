@@ -1,6 +1,6 @@
 ﻿# ==============================================================================
 # Mare Nostrum: Maritime Sovereignty (mnms_) - Script Values
-# Blue-Water Ship-Design Weighted Projection, Soft Capacity & Charter Dues
+# Blue-Water Ship-Design Weighted Projection, Soft Capacity & Strait Tolls
 # ==============================================================================
 
 # Unscaled hull max HP helper (ship scope)
@@ -221,8 +221,12 @@ mnms_ai_main_screens = {
 			has_law_or_variant = law_type:law_professional_navy
 			navy_size_adjusted_by_tech >= 100
 		}
-		# Retain a cruiser screen while leaving light ships available for patrols.
-		value = 80
+		# Mobilization brings the reserve battle line into the main fleet. Bring screens with it.
+		if = {
+			limit = { is_at_war = yes }
+			value = 125
+		}
+		else = { value = 110 }
 	}
 }
 
@@ -242,7 +246,12 @@ mnms_ai_main_patrol = {
 mnms_ai_main_intercept = {
 	value = 1
 	if = {
-		limit = { has_variable = mnms_home_waters_threatened }
+		limit = {
+			OR = {
+				has_variable = mnms_home_waters_threatened
+				has_variable = mnms_home_raid_region
+			}
+		}
 		add = 1
 	}
 	else_if = {
@@ -304,9 +313,24 @@ mnms_ai_light_escort = {
 		limit = { has_law_or_variant = law_type:law_merchant_navy }
 		add = 0.50
 	}
+	if = {
+		limit = { has_variable = mnms_home_raid_region }
+		add = 0.75
+	}
 }
 
-# Let the support squadron take transports, not a second battle line.
+# Only offload all transports when the country is large enough to have a support squadron.
+mnms_ai_main_transports = {
+	value = 25
+	if = {
+		limit = {
+			has_law_or_variant = law_type:law_professional_navy
+			navy_size_adjusted_by_tech >= 100
+		}
+		value = 0
+	}
+}
+
 mnms_ai_secondary_transports = {
 	value = 35
 	if = {
@@ -324,8 +348,9 @@ mnms_ai_secondary_heavy_weight = {
 	if = {
 		limit = { has_law_or_variant = law_type:law_professional_navy }
 		value = 20
+		# A large transport squadron keeps a small heavy escort after mobilization.
 		if = {
-			limit = { is_at_war = yes }
+			limit = { is_at_war = yes navy_size_adjusted_by_tech < 160 }
 			value = 0
 		}
 	}
@@ -464,76 +489,28 @@ mnms_country_overextension = {
 	round = yes
 }
 
-# Monthly Maritime Charter & Escort Dues (country scope, modest per node, stacks via network)
-mnms_country_monthly_charter_dues = {
+# Tolls are paid by trade centers through the engine. Only influence the AI's rate choice.
+mnms_ai_waive_tolls = {
 	value = 0
 	if = {
 		limit = {
-			has_variable = mnms_effective_score
-			var:mnms_effective_score > 0
 			OR = {
-				NOT = { has_variable = mnms_posture }
-				var:mnms_posture != 1 # Posture 1 = Open Seas (no charter dues)
+				var:mnms_posture ?= 1
+				AND = {
+					scope:strait = { type = strait_type:mnms_strait_dover }
+					s:STATE_ENGLISH_CHANNEL ?= {
+						has_variable = mnms_owner
+						NOT = { var:mnms_owner ?= root }
+					}
+				}
 			}
 		}
-		# Base modest payout per weighted sovereignty score point (Tier 3 full control ~ 30 pts)
-		add = var:mnms_effective_score
-		multiply = 110
-		# Network chaining synergy bonus when controlling 3+ zones
-		if = {
-			limit = {
-				has_variable = mnms_owned_zone_count
-				var:mnms_owned_zone_count >= 5
-			}
-			multiply = 1.30
-		}
-		else_if = {
-			limit = {
-				has_variable = mnms_owned_zone_count
-				var:mnms_owned_zone_count >= 3
-			}
-			multiply = 1.15
-		}
-		# Era scaling with global trade expansion
-		if = {
-			limit = { has_technology_researched = dreadnought_tech }
-			multiply = 1.45
-		}
-		else_if = {
-			limit = { has_technology_researched = ironclad_tech }
-			multiply = 1.20
-		}
-		# Posture modifier
-		if = {
-			limit = {
-				has_variable = mnms_posture
-				var:mnms_posture = 3 # Armed Inspection adds extra escort surcharge
-			}
-			multiply = 1.20
-		}
-		# 3-Mod Synergy (NTE Council Isolation Sanctions): global boycott slashes charter & escort revenues
-		if = {
-			limit = {
-				has_global_variable = nte_mod_loaded
-				has_variable = nte_isolated_sanction_flag
-			}
-			multiply = 0.50
-		}
-		# 3-Mod Synergy (NTE Submarine Protocol): lawful cruiser-rule shipping draws marine underwriting & trade volume
-		if = {
-			limit = {
-				has_global_variable = nte_mod_loaded
-				has_variable = nte_submarine_protocol_active
-			}
-			multiply = 1.10
-		}
-		# Hard economic guardrail: never exceed 4% of monthly GDP proxy so it supports navy upkeep without printing infinite cash
-		max = {
-			value = gdp
-			divide = 300
-			min = 1500
-		}
-		round = yes
+		# Outscore the vanilla medium rate including both flat bonuses and the canal bonus.
+		value = scope:toll_income_per_percent
+		multiply = define:NEconomy|TOLL_RATE_MEDIUM_TOLLS
+		multiply = 100
+		multiply = ai_strait_toll_income_weight
+		add = 141
 	}
 }
 

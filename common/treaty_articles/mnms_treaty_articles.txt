@@ -235,6 +235,7 @@ mnms_maritime_charter = {
 
 	flags = {
 		show_in_lens
+		is_toll_exemption
 		can_be_renegotiated
 		giftable
 		friendly

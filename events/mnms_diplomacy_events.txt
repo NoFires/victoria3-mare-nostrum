@@ -169,7 +169,27 @@ mnms_diplomacy.2 = {
 				days = 730
 			}
 		}
-		ai_chance = { base = 60 }
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_professional_navy
+						has_variable = naval_arms_race_rival
+					}
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						scaled_debt >= 0.20
+						has_variable = nte_global_over_limit_flag
+					}
+				}
+				add = -25
+			}
+		}
 	}
 
 	option = {
@@ -182,7 +202,26 @@ mnms_diplomacy.2 = {
 			name = mnms_mod_fonop_humiliation
 			days = 730
 		}
-		ai_chance = { base = 40 }
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					OR = {
+						scaled_debt >= 0.15
+						has_law_or_variant = law_type:law_merchant_navy
+						has_law_or_variant = law_type:law_diplomatic_navy
+					}
+				}
+				add = 30
+			}
+			modifier = {
+				trigger = {
+					has_variable = mnms_overextension
+					var:mnms_overextension >= 2
+				}
+				add = 25
+			}
+		}
 	}
 }
 
@@ -224,7 +263,26 @@ mnms_diplomacy.3 = {
 				}
 			}
 		}
-		ai_chance = { base = 80 }
+		ai_chance = {
+			base = 75
+			modifier = {
+				trigger = {
+					OR = {
+						infamy >= 25
+						has_variable = gnl_participating_country
+						has_law_or_variant = law_type:law_diplomatic_navy
+					}
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					has_variable = mnms_overextension
+					var:mnms_overextension >= 2
+				}
+				add = 25
+			}
+		}
 	}
 
 	option = {
@@ -248,7 +306,21 @@ mnms_diplomacy.3 = {
 				}
 			}
 		}
-		ai_chance = { base = 20 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = {
+					is_at_war = yes
+					infamy < 20
+					has_law_or_variant = law_type:law_professional_navy
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = { infamy >= 35 }
+				add = -18
+			}
+		}
 	}
 }
 
@@ -263,7 +335,7 @@ mnms_diplomacy.4 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_signed_contract"
+		texture = "gfx/interface/illustrations/event_images/mnms_strait_standoff_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -526,7 +598,7 @@ mnms_diplomacy.6 = {
 	duration = 3
 
 	event_image = {
-		texture = "gfx/interface/illustrations/event_images/mnms_strait_standoff_event.png"
+		texture = "gfx/interface/illustrations/event_images/mnms_submarine_convoy_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

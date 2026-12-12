@@ -6,7 +6,7 @@
 # ==============================================================================
 
 mnms_naval_mission_armed_inspection = {
-	icon = "gfx/interface/icons/commander_order_icons/escort_convoys.dds"
+	icon = "gfx/interface/icons/commander_order_icons/mnms_mission_armed_inspection.png"
 	map_texture = "gfx/map/map_painting/naval_missions_map_patterns/naval_mission_piracy.dds"
 	clicksound = "event:/SFX/UI/NavalBattle/Missions/naval_mission_piracy"
 

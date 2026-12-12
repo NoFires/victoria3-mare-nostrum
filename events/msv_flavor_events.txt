@@ -46,7 +46,18 @@ msv_flavor.1 = {
 				days = 730
 			}
 		}
-		ai_chance = { base = 60 }
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_merchant_navy
+						scaled_debt >= 0.15
+					}
+				}
+				add = 30
+			}
+		}
 	}
 
 	option = {
@@ -61,7 +72,19 @@ msv_flavor.1 = {
 				days = 730
 			}
 		}
-		ai_chance = { base = 40 }
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_professional_navy
+						has_variable = msv_fonop_alert_flag
+						has_variable = naval_arms_race_rival
+					}
+				}
+				add = 30
+			}
+		}
 	}
 }
 
@@ -106,7 +129,18 @@ msv_flavor.2 = {
 				days = 730
 			}
 		}
-		ai_chance = { base = 65 }
+		ai_chance = {
+			base = 60
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_free_trade
+						has_law_or_variant = law_type:law_merchant_navy
+					}
+				}
+				add = 25
+			}
+		}
 	}
 
 	option = {
@@ -121,7 +155,18 @@ msv_flavor.2 = {
 			name = msv_mod_merchant_charter_boom
 			days = 730
 		}
-		ai_chance = { base = 35 }
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					OR = {
+						scaled_debt >= 0.15
+						is_at_war = yes
+					}
+				}
+				add = 35
+			}
+		}
 	}
 }
 
@@ -168,7 +213,29 @@ msv_flavor.3 = {
 				days = 1095
 			}
 		}
-		ai_chance = { base = 60 }
+		if = {
+			limit = {
+				has_global_variable = naval_overhaul_active
+				has_variable = naval_arms_race_rival
+			}
+			custom_tooltip = msv_flavor.3.a.isno_tt
+			hidden_effect = {
+				set_variable = { name = msv_show_of_force_surge_flag days = 45 }
+			}
+		}
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_professional_navy
+						has_variable = naval_arms_race_rival
+						has_variable = msv_fonop_alert_flag
+					}
+				}
+				add = 30
+			}
+		}
 	}
 
 	option = {
@@ -177,7 +244,37 @@ msv_flavor.3 = {
 			name = msv_mod_freedom_of_seas_declaration
 			days = 730
 		}
-		ai_chance = { base = 40 }
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = msv_flavor.3.b.nte_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = 2 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_diplomatic_navy
+						AND = {
+							has_variable = gnl_participating_country
+							has_global_variable = gnl_treaty_stability
+							global_var:gnl_treaty_stability < 65
+						}
+					}
+				}
+				add = 35
+			}
+		}
 	}
 }
 
@@ -222,7 +319,18 @@ msv_flavor.4 = {
 			name = msv_mod_cruiser_endurance_trials
 			days = 1095
 		}
-		ai_chance = { base = 60 }
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_professional_navy
+						has_variable = msv_fonop_alert_flag
+					}
+				}
+				add = 25
+			}
+		}
 	}
 
 	option = {
@@ -231,7 +339,18 @@ msv_flavor.4 = {
 			name = msv_mod_coaling_network_boom
 			days = 1095
 		}
-		ai_chance = { base = 40 }
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_merchant_navy
+						has_variable = nte_global_near_limit_flag
+					}
+				}
+				add = 25
+			}
+		}
 	}
 }
 
@@ -270,11 +389,35 @@ msv_flavor.5 = {
 			name = msv_mod_overextension_retrenchment
 			days = 730
 		}
+		if = {
+			limit = {
+				has_global_variable = nte_mod_loaded
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = msv_flavor.5.a.nte_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = 2 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
+		}
 		ai_chance = {
 			base = 55
 			modifier = {
 				trigger = { var:msv_overextension >= 2 }
-				add = 30
+				add = 35
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						scaled_debt >= 0.20
+						has_variable = gnl_participating_country
+					}
+				}
+				add = 20
 			}
 		}
 	}
@@ -291,7 +434,17 @@ msv_flavor.5 = {
 				days = 730
 			}
 		}
-		ai_chance = { base = 45 }
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					has_law_or_variant = law_type:law_professional_navy
+					var:msv_overextension = 1
+					scaled_debt < 0.15
+				}
+				add = 25
+			}
+		}
 	}
 }
 
@@ -337,7 +490,18 @@ msv_flavor.6 = {
 				days = 730
 			}
 		}
-		ai_chance = { base = 60 }
+		ai_chance = {
+			base = 55
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_merchant_navy
+						has_law_or_variant = law_type:law_free_trade
+					}
+				}
+				add = 30
+			}
+		}
 	}
 
 	option = {
@@ -346,6 +510,17 @@ msv_flavor.6 = {
 			name = msv_mod_grand_admiralty_review
 			days = 730
 		}
-		ai_chance = { base = 40 }
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_professional_navy
+						has_variable = naval_arms_race_rival
+					}
+				}
+				add = 25
+			}
+		}
 	}
 }

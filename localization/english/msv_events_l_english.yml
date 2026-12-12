@@ -68,7 +68,9 @@
  msv_flavor.3.d: "To celebrate our command of sovereign sea lanes, our flagship leads miles of steel and canvas in a grand naval review before Parliament, foreign attaches, and cheering coastal crowds."
  msv_flavor.3.f: "Line upon line of armored hulls fired a rolling twenty-one-gun salute, reminding every embassy ashore that sea power underpins prosperity."
  msv_flavor.3.a: "Stage an unforgettable display of blue-water supremacy."
+ msv_flavor.3.a.isno_tt: "Inspires domestic shipyards and surges our active Naval Arms Race momentum."
  msv_flavor.3.b: "Host foreign naval attaches to foster maritime goodwill."
+ msv_flavor.3.b.nte_tt: "Global Naval Treaty stability increases by #p +2#!."
 
  msv_flavor.4.t: "Blue-Water Cruiser Endurance Trials"
  msv_flavor.4.d: "Extended patrols across our sovereign sea lanes have put our cruisers' machinery, range, and scouting gear to the ultimate peacetime test—yielding invaluable operational data for our naval architects."
@@ -80,6 +82,7 @@
  msv_flavor.5.d: "Treasury clerks and Admiralty planners are clashing in Cabinet: maintaining sovereign patrols across so many far-flung sea zones is stretching our coal supply, diplomatic bandwidth, and naval appropriations."
  msv_flavor.5.f: "\"An empire that defends every reef risks losing the channel at its own doorstep,\" cautioned the Chancellor of the Exchequer."
  msv_flavor.5.a: "Consolidate our stations and relinquish the weakest sea zone."
+ msv_flavor.5.a.nte_tt: "Global Naval Treaty stability increases by #p +2#!."
  msv_flavor.5.b: "Refuse to yield an inch of ocean—the flag stays hoisted."
 
  msv_flavor.6.t: "Merchant Marine Protection Charter"

@@ -210,6 +210,13 @@ mnms_freedom_of_navigation = {
 				}
 				add = -20
 			}
+			if = {
+				limit = {
+					has_global_variable = nte_mod_loaded
+					scope:other_country ?= { has_variable = nte_isolated_sanction_flag }
+				}
+				add = -30
+			}
 		}
 	}
 }
@@ -403,6 +410,13 @@ mnms_maritime_charter = {
 						has_variable = nte_bilateral_restricted_flag
 					}
 					add = 12
+				}
+				if = {
+					limit = {
+						has_global_variable = nte_mod_loaded
+						scope:source_country ?= { has_variable = nte_isolated_sanction_flag }
+					}
+					add = -35
 				}
 			}
 		}

@@ -663,6 +663,7 @@ mnms_engine.1 = {
 					scaled_debt < 0.25
 					infamy < 35
 					NOT = { has_variable = mnms_claim_action_cd }
+					NOT = { has_variable = nte_isolated_sanction_flag }
 					# Respect global Naval Holiday unless aggressively expansionist
 					NAND = {
 						has_global_variable = gnl_naval_holiday_active
@@ -805,6 +806,9 @@ mnms_engine.1 = {
 											has_variable = mnms_posture
 											var:mnms_posture = 3
 										}
+										scope:cur_owner = {
+											has_variable = nte_isolated_sanction_flag
+										}
 									}
 									any_scope_fleet = {
 										is_fleet = yes
@@ -878,6 +882,7 @@ mnms_engine.1 = {
 					limit = {
 						OR = {
 							infamy >= 25
+							has_variable = nte_isolated_sanction_flag
 							has_law_or_variant = law_type:law_free_trade
 							AND = {
 								has_variable = gnl_participating_country
@@ -897,6 +902,7 @@ mnms_engine.1 = {
 						has_dlc_feature = ep2_content
 						var:mnms_owned_zone_count >= 2
 						infamy < 12
+						NOT = { has_variable = nte_isolated_sanction_flag }
 						OR = {
 							NOT = { has_variable = gnl_participating_country }
 							is_at_war = yes

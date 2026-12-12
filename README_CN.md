@@ -1,12 +1,12 @@
 [English](README.md) | [简体中文](README_CN.md)
 
-# 我们的海：海洋主权 Mare Nostrum: Maritime Sovereignty `[早期测试版 v0.1.0]`
+# 我们的海：海洋主权 Mare Nostrum: Maritime Sovereignty `[早期测试版 v0.1.1]`
 
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3854945281-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281&l=schinese)
 [![Victoria 3](https://img.shields.io/badge/Victoria%203-1.15.*-blue)](https://store.steampowered.com/app/529340)
 [![Multiplayer](https://img.shields.io/badge/Multiplayer-Synchronized-brightgreen)](#版本信息)
 
-> **⚠ 早期测试版说明（v0.1.0）：**首个公开测试版本，核心机制与相关事件均已可用，数值平衡和后续事件仍在调整中，欢迎反馈问题和建议。
+> **⚠ 早期测试版说明（v0.1.1）：**首个公开测试版本，核心机制与相关事件均已可用，数值平衡和后续事件仍在调整中，欢迎反馈问题和建议。
 
 **《我们的海：海洋主权》**是面向 **Victoria 3（`1.15.*`）** 的海洋主权与航道控制 Mod。玩家可以派遣远洋舰队在和平与战时宣示并维护全球海域主权，获得相应的贸易与通航收益，并应对列强间的公海主权争端。
 
@@ -29,7 +29,7 @@
 
 ---
 
-## 当前版本内容（`v0.1.0`）
+## 当前版本内容（`v0.1.1`）
 
 ### 海域主权与主权海域名录
 - 覆盖全图所有可航水域（自动适配改图 Mod），根据邻接港口与海上贸易活跃度将海区动态划分为三档：**一级黄金主航道**、**次级贸易航道**与**边缘远洋海域**。
@@ -56,7 +56,7 @@
 
 ## 版本信息
 
-- **当前版本**：`v0.1.0`（早期测试版）
+- **当前版本**：`v0.1.1`（早期测试版）
 - **支持语言**：简体中文、English
 - **联机支持**：支持多人联机同步
 - **游戏版本**：Victoria 3 **`1.15.*`**（已适配 `1.15.3`）

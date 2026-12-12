@@ -1,12 +1,12 @@
 [English](README.md) | [简体中文](README_CN.md)
 
-# Mare Nostrum: Maritime Sovereignty `[Early Demo v0.1.0]`
+# Mare Nostrum: Maritime Sovereignty `[Early Demo v0.1.1]`
 
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-3854945281-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3854945281)
 [![Victoria 3](https://img.shields.io/badge/Victoria%203-1.15.*-blue)](https://store.steampowered.com/app/529340)
 [![Multiplayer](https://img.shields.io/badge/Multiplayer-Synchronized-brightgreen)](#version-info)
 
-> **⚠️ Early Demo Notice (`v0.1.0`):** Initial public test release. Core sea-zone sovereignty, blue-water control, commerce dividends, and maritime events are playable, while long-campaign balance and additional events remain in progress. Feedback and bug reports are welcome.
+> **⚠️ Early Demo Notice (`v0.1.1`):** Initial public test release. Core sea-zone sovereignty, blue-water control, commerce dividends, and maritime events are playable, while long-campaign balance and additional events remain in progress. Feedback and bug reports are welcome.
 
 **Mare Nostrum: Maritime Sovereignty** is a maritime sovereignty and sea-lane control mod for **Victoria 3 (`1.15.*`)**. It allows nations to deploy blue-water fleets to claim and hold sea zones in both peacetime and war, collect trade and passage dividends, and contest rival claims on the high seas.
 
@@ -29,7 +29,7 @@
 
 ---
 
-## Current Features (`v0.1.0`)
+## Current Features (`v0.1.1`)
 
 ### Sea-Zone Sovereignty & Imperial Sea-Zone Ledger
 - Covers all navigable water regions on the map (compatible with map mods), classifying sea zones dynamically into three tiers (**Primary Trade Artery**, **Secondary Sea Lane**, and **Frontier Waters**) based on neighboring ports and maritime trade volume.
@@ -56,7 +56,7 @@
 
 ## Version Info
 
-- **Current Version**: `v0.1.0` (Early Demo)
+- **Current Version**: `v0.1.1` (Early Demo)
 - **Supported Languages**: English, 简体中文
 - **Multiplayer**: Synchronized
 - **Game Version**: Victoria 3 **`1.15.*`** (updated for `1.15.3`)

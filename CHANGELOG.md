@@ -2,6 +2,16 @@
 
 # Changelog — Mare Nostrum: Maritime Sovereignty
 
+## [v0.1.1] - 2026-12-12
+
+### Added
+- Countries under Naval Treaty Expanded isolation sanctions become vulnerable at sea: rivals gain FONOP opportunities against their sea lanes, and maritime treaty partners may boycott them. The Sea Region Sovereignty card shows a warning when this applies.
+- Added an attaché fleet review option that lowers sea-zone tension.
+
+### Changed
+- The Lloyd's insurance boom event no longer fires for isolated countries.
+- The `+1` Admiralty Capacity bonus for treaty compliance no longer applies to isolated countries.
+
 ## [v0.1.0] - 2026-12-12
 
 ### Added

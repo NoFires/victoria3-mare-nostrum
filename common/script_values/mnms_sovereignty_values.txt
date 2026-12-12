@@ -272,7 +272,8 @@ mnms_country_sea_capacity = {
 			limit = { has_variable = nte_global_over_limit_flag }
 			subtract = 1
 		}
-		else = {
+		else_if = {
+			limit = { NOT = { has_variable = nte_isolated_sanction_flag } }
 			add = 1
 		}
 	}

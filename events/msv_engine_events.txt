@@ -574,6 +574,19 @@ msv_engine.1 = {
 						scaled_debt >= 0.35
 					}
 				}
+				if = {
+					limit = {
+						msv_country_overextension >= 2
+						has_global_variable = nte_mod_loaded
+						has_global_variable = gnl_treaty_stability
+						has_variable = gnl_participating_country
+					}
+					change_global_variable = { name = gnl_treaty_stability add = 2 }
+					if = {
+						limit = { global_var:gnl_treaty_stability > 100 }
+						set_global_variable = { name = gnl_treaty_stability value = 100 }
+					}
+				}
 				msv_relinquish_weakest_zone_effect = yes
 			}
 			# 2. Expand into highest-value home-adjacent or global Tier 2/3 trade lanes where AI has blue-water fleet presence
@@ -807,15 +820,22 @@ msv_engine.1 = {
 							}
 						}
 					}
-					set_variable = { name = msv_posture value = 1 }
-					set_variable = { name = msv_posture_change_cd days = 180 }
+					if = {
+						limit = { NOT = { var:msv_posture ?= 1 } }
+						set_variable = { name = msv_posture value = 1 }
+						set_variable = { name = msv_posture_change_cd days = 180 }
+					}
 				}
 				else_if = {
 					limit = {
 						has_dlc_feature = ep2_content
 						var:msv_owned_zone_count >= 2
 						infamy < 12
-						NOT = { has_variable = gnl_participating_country }
+						OR = {
+							NOT = { has_variable = gnl_participating_country }
+							is_at_war = yes
+							has_variable = nte_escalator_clause_active
+						}
 						NOT = { has_law_or_variant = law_type:law_free_trade }
 						has_law_or_variant = law_type:law_professional_navy
 						OR = {
@@ -831,13 +851,31 @@ msv_engine.1 = {
 							}
 						}
 					}
-					set_variable = { name = msv_posture value = 3 }
-					set_variable = { name = msv_posture_change_cd days = 365 }
-					change_infamy = 2
+					if = {
+						limit = { NOT = { var:msv_posture ?= 3 } }
+						set_variable = { name = msv_posture value = 3 }
+						set_variable = { name = msv_posture_change_cd days = 365 }
+						change_infamy = 2
+						if = {
+							limit = {
+								has_global_variable = nte_mod_loaded
+								has_global_variable = gnl_treaty_stability
+								has_variable = gnl_participating_country
+							}
+							change_global_variable = { name = gnl_treaty_stability add = -3 }
+							if = {
+								limit = { global_var:gnl_treaty_stability < 0 }
+								set_global_variable = { name = gnl_treaty_stability value = 0 }
+							}
+						}
+					}
 				}
 				else = {
-					set_variable = { name = msv_posture value = 2 }
-					set_variable = { name = msv_posture_change_cd days = 180 }
+					if = {
+						limit = { NOT = { var:msv_posture ?= 2 } }
+						set_variable = { name = msv_posture value = 2 }
+						set_variable = { name = msv_posture_change_cd days = 180 }
+					}
 				}
 			}
 		}

@@ -109,6 +109,7 @@ mnms_flavor.2 = {
 		has_variable = mnms_effective_score
 		var:mnms_effective_score >= 40
 		NOT = { has_variable = mnms_fonop_alert_flag }
+		NOT = { has_variable = nte_isolated_sanction_flag }
 		NOT = { has_variable = mnms_flavor_lloyds_cd }
 	}
 
@@ -243,6 +244,24 @@ mnms_flavor.3 = {
 		add_modifier = {
 			name = mnms_mod_freedom_of_seas_declaration
 			days = 730
+		}
+		custom_tooltip = mnms_flavor.3.b.tension_tt
+		hidden_effect = {
+			save_temporary_scope_as = mnms_review_host
+			every_state_region = {
+				limit = {
+					is_state_region_land = no
+					has_variable = mnms_owner
+					var:mnms_owner ?= scope:mnms_review_host
+					has_variable = mnms_tension
+					var:mnms_tension > 0
+				}
+				change_variable = { name = mnms_tension add = -10 }
+				if = {
+					limit = { var:mnms_tension < 0 }
+					set_variable = { name = mnms_tension value = 0 }
+				}
+			}
 		}
 		if = {
 			limit = {

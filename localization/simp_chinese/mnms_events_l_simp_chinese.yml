@@ -90,6 +90,7 @@
  mnms_flavor.3.a: "举办一场震慑列强的蓝水霸权盛典。"
  mnms_flavor.3.a.isno_tt: "大阅兵振奋船坞士气，推动我国正在进行的海军军备竞赛势头。"
  mnms_flavor.3.b: "广邀各国海军武官观礼，展现海事外交胸襟。"
+ mnms_flavor.3.b.tension_tt: "我国所有主权海域的对峙紧张度即时降低 #p -10#!。"
  mnms_flavor.3.b.nte_tt: "全球海军限武条约稳定度提升 #p +2#!。"
 
  mnms_flavor.4.t: "远洋巡洋舰续航实测"

@@ -94,6 +94,7 @@
  msv_panel_unclaimed_desc: "International High Seas. Station an in-range, organized blue-water squadron (Capital Ships or Cruisers) here to assert maritime sovereignty."
  msv_panel_holiday_warn: "#t Naval Holiday in Force:#! Asserting new sea claims during a global Naval Holiday incurs #n double infamy#! and diplomatic censure at the Treaty Council."
  msv_panel_shadowing_intel_note: "#low Shadowing Patrols Active:#! Prolonged blue-water standoffs here allow naval attachés to uncover falsified treaty tonnage."
+ msv_panel_sub_protocol_note: "#p Cruiser-Rule Patrol Active:#! Ratified Submarine Protocol boosts sovereign sea control by #p +6%#! and Maritime Charter Dues by #p +10%#!."
  msv_btn_assert_claim: "Assert / Contest Sovereignty"
  msv_btn_relinquish_claim: "Relinquish Sovereignty"
  msv_btn_relinquish_tt: "Voluntarily withdraw our claim or sovereignty over this sea zone, freeing Admiralty capacity immediately."

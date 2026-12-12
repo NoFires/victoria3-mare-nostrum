@@ -274,6 +274,17 @@ types msv_sea_sovereignty_types
 				align = left|nobaseline
 			}
 
+			textbox = {
+				datacontext = "[Province.GetStateRegion.MakeScope.Var('msv_owner').GetCountry]"
+				visible = "[And(And(GetGlobalVariable('nte_mod_loaded').IsSet, Country.IsValid), And(LessThan_CFixedPoint(Province.GetStateRegion.MakeScope.Var('msv_fonop_streak').GetValue, '(CFixedPoint)2'), Country.MakeScope.Var('nte_submarine_protocol_active').IsSet))]"
+				text = "msv_panel_sub_protocol_note"
+				layoutpolicy_horizontal = expanding
+				max_width = 510
+				autoresize = yes
+				multiline = yes
+				align = left|nobaseline
+			}
+
 			widget = {
 				layoutpolicy_vertical = expanding
 			}

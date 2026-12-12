@@ -94,6 +94,7 @@
  msv_panel_unclaimed_desc: "国际公海。派驻处于航程内且组织度充足的蓝水舰队（主力舰或巡洋舰）在此执行任务，即可宣示海洋主权。"
  msv_panel_holiday_warn: "#t 海军假日生效中：#! 在全球海军假日期间宣示新海域主权将招致#n 双倍恶名#!，并引来海军条约理事会谴责。"
  msv_panel_shadowing_intel_note: "#low 舰队尾随侦察中：#! 长期海上对峙将使双方情报官有机会查获瞒报的条约吨位。"
+ msv_panel_sub_protocol_note: "#p 潜艇议定书巡防生效：#! 恪守商船搜查规范使本海域舰队制海权提升 #p +6%#!、通航规费收入提升 #p +10%#!。"
  msv_btn_assert_claim: "宣示 / 争夺海洋主权"
  msv_btn_relinquish_claim: "放弃海域主权"
  msv_btn_relinquish_tt: "主动撤回本海域的宣称或主权，立即释放海军部承载上限。"

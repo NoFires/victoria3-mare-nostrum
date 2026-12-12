@@ -257,8 +257,98 @@ mnms_relinquish_sea_region_effect = {
 	}
 }
 
+# A ready squadron in the capital HQ can cover one nearby port approach.
+# This neither assigns a mission nor counts as a foreign challenge or a UI fleet.
+mnms_refresh_home_reserve = {
+	remove_variable = mnms_home_station
+	remove_variable = mnms_home_reserve_power
+	if = {
+		limit = {
+			is_player = no
+			is_at_war = no
+			mnms_is_naval_power_eligible = yes
+			NOT = { has_variable = nte_mothballed_fleet_flag }
+		}
+		save_temporary_scope_as = mnms_ai_country
+		ordered_scope_fleet = {
+			limit = {
+				is_fleet = yes
+				num_ships >= 1
+				organization >= 0.60
+				has_ship_outside_max_port_distance = no
+				exists = current_hq
+				current_hq.region ?= owner.capital.region
+				NOT = { any_scope_ship = { is_in_port = no } }
+			}
+			order_by = mnms_fleet_bluewater_power
+			max = 1
+			check_range_bounds = no
+			set_local_variable = {
+				name = mnms_ready_power
+				value = { value = mnms_fleet_bluewater_power multiply = 0.25 max = 420 }
+			}
+			if = {
+				limit = { local_var:mnms_ready_power >= 150 }
+				scope:mnms_ai_country = {
+					set_variable = { name = mnms_home_reserve_power value = local_var:mnms_ready_power }
+				}
+			}
+		}
+		if = {
+			limit = { has_variable = mnms_home_reserve_power }
+			ordered_state_region = {
+				limit = {
+					is_state_region_land = no
+					has_variable = mnms_tier
+					NOT = { var:mnms_ban_country ?= scope:mnms_ai_country }
+					any_neighbouring_state = {
+						owner ?= scope:mnms_ai_country
+						region ?= owner.capital.region
+						is_incorporated = yes
+						has_building = building_port
+					}
+					OR = {
+						NOT = { has_variable = mnms_owner }
+						var:mnms_owner ?= scope:mnms_ai_country
+					}
+					OR = {
+						NOT = { has_variable = mnms_claimant }
+						var:mnms_claimant ?= scope:mnms_ai_country
+					}
+				}
+				order_by = {
+					value = mnms_ai_sea_priority
+					if = {
+						limit = { var:mnms_claimant ?= scope:mnms_ai_country }
+						add = 1000
+					}
+				}
+				max = 1
+				check_range_bounds = no
+				scope:mnms_ai_country = { set_variable = { name = mnms_home_station value = prev } }
+			}
+		}
+	}
+}
+
+# Use the better of on-station and reserve strength, never stack them.
+mnms_apply_home_reserve = {
+	if = {
+		limit = {
+			scope:cur_owner = {
+				has_variable = mnms_home_station
+				var:mnms_home_station ?= scope:cur_sea
+				has_variable = mnms_home_reserve_power
+				var:mnms_home_reserve_power > scope:cur_sea.var:mnms_owner_power
+			}
+		}
+		set_variable = { name = mnms_owner_power value = scope:cur_owner.var:mnms_home_reserve_power }
+	}
+}
+
 mnms_relinquish_weakest_zone_effect = {
 	save_temporary_scope_as = mnms_retrencher
+	save_temporary_scope_as = mnms_ai_country
 	ordered_state_region = {
 		limit = {
 			is_state_region_land = no
@@ -268,6 +358,13 @@ mnms_relinquish_weakest_zone_effect = {
 		order_by = {
 			value = 0
 			if = {
+				limit = {
+					scope:mnms_retrencher = { is_player = no }
+					has_variable = mnms_tier
+				}
+				subtract = mnms_ai_sea_priority
+			}
+			else_if = {
 				limit = { has_variable = mnms_tier }
 				subtract = {
 					value = var:mnms_tier

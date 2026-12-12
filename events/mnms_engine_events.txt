@@ -48,6 +48,8 @@ mnms_engine.1 = {
 			clear_variable_list = mnms_owned_seas_list
 			clear_variable_list = mnms_claiming_seas_list
 			remove_variable = mnms_fonop_alert_flag
+			remove_variable = mnms_home_waters_threatened
+			mnms_refresh_home_reserve = yes
 			remove_variable = mnms_oob_inspection_flag
 			remove_variable = mnms_under_naval_shadowing
 			remove_variable = mnms_wartime_artery_secured
@@ -110,6 +112,8 @@ mnms_engine.1 = {
 							}
 						}
 					}
+
+					mnms_apply_home_reserve = yes
 
 					# 2. Calculate Non-Exempt Foreign Defiant / FONOP Blue-Water Power & Top Challenger
 					set_variable = { name = mnms_fonop_power value = 0 }
@@ -181,6 +185,19 @@ mnms_engine.1 = {
 								set_variable = { name = mnms_tension value = 0 }
 							}
 						}
+					}
+
+					# Alert on a wartime intruder immediately. Neutral passage keeps its grace month.
+					if = {
+						limit = {
+							has_variable = mnms_top_challenger
+							OR = {
+								var:mnms_fonop_streak >= 2
+								var:mnms_top_challenger ?= { has_war_with = scope:cur_owner }
+							}
+							mnms_is_home_water = { COUNTRY = scope:cur_owner }
+						}
+						scope:cur_owner = { set_variable = mnms_home_waters_threatened }
 					}
 
 					# 4. 3-Tier Leave-Region Decay & Contestation State Machine (mnms_control 0..100)
@@ -470,6 +487,7 @@ mnms_engine.1 = {
 							}
 						}
 					}
+					mnms_apply_home_reserve = yes
 					set_variable = { name = mnms_fonop_power value = 0 }
 					every_country = {
 						limit = {
@@ -628,14 +646,20 @@ mnms_engine.1 = {
 				mnms_is_naval_power_eligible = yes
 				NOT = { has_variable = mnms_ai_eval_cd }
 			}
-			set_variable = { name = mnms_ai_eval_cd days = 90 }
+			if = {
+				limit = { has_law_or_variant = law_type:law_diplomatic_navy }
+				set_variable = { name = mnms_ai_eval_cd days = 60 }
+			}
+			else = {
+				set_variable = { name = mnms_ai_eval_cd days = 90 }
+			}
 			# 1. Retrench if overextended or financially strained
 			if = {
 				limit = {
 					has_variable = mnms_owned_zone_count
 					var:mnms_owned_zone_count >= 1
 					OR = {
-						mnms_country_overextension >= 2
+						mnms_country_overextension >= 1
 						in_default = yes
 						scaled_debt >= 0.35
 					}
@@ -655,7 +679,7 @@ mnms_engine.1 = {
 				}
 				mnms_relinquish_weakest_zone_effect = yes
 			}
-			# 2. Expand into highest-value home-adjacent or global Tier 2/3 trade lanes where AI has blue-water fleet presence
+			# 2. Score vacant seas and eligible challenges together. Never redirect a projection mission.
 			else_if = {
 				limit = {
 					is_at_war = no
@@ -663,8 +687,8 @@ mnms_engine.1 = {
 					scaled_debt < 0.25
 					infamy < 35
 					NOT = { has_variable = mnms_claim_action_cd }
+					NOT = { has_variable_list = mnms_claiming_seas_list }
 					NOT = { has_variable = nte_isolated_sanction_flag }
-					# Respect global Naval Holiday unless aggressively expansionist
 					NAND = {
 						has_global_variable = gnl_naval_holiday_active
 						has_variable = gnl_participating_country
@@ -673,166 +697,137 @@ mnms_engine.1 = {
 							has_strategy = ai_strategy_world_revolution
 						}
 					}
-					has_variable = mnms_owned_zone_count
-					var:mnms_owned_zone_count < mnms_country_sea_capacity
 					any_scope_fleet = {
 						is_fleet = yes
 						has_ship_outside_max_port_distance = no
 						organization >= 0.50
-						mnms_fleet_bluewater_power >= 340
+						mnms_fleet_bluewater_power >= 320
 					}
 				}
 				save_temporary_scope_as = mnms_ai_country
 				set_local_variable = { name = mnms_ai_best_score value = 0 }
-				every_state_region = {
-					limit = {
-						is_state_region_land = no
-						has_variable = mnms_tier
-						var:mnms_tier >= 2
-						NOT = { has_variable = mnms_owner }
-						NOT = { has_variable = mnms_claimant }
-						NOT = {
-							AND = {
-								has_variable = mnms_ban_country
-								var:mnms_ban_country ?= scope:mnms_ai_country
-							}
-						}
-					}
-					save_temporary_scope_as = mnms_ai_cand_sea
-					region = { save_temporary_scope_as = mnms_ai_cand_sr }
-					if = {
-						limit = {
-							scope:mnms_ai_country = {
-								any_scope_fleet = {
-									is_fleet = yes
-									has_ship_outside_max_port_distance = no
-									organization >= 0.50
-									OR = {
-										has_naval_mission_in_region = { type = naval_mission_type_project_power region = scope:mnms_ai_cand_sr }
-										has_naval_mission_in_region = { type = naval_mission_type_intercept region = scope:mnms_ai_cand_sr }
-										has_naval_mission_in_region = { type = naval_mission_type_protect_supply region = scope:mnms_ai_cand_sr }
-									}
-									OR = {
-										AND = {
-											scope:mnms_ai_cand_sea = { var:mnms_tier >= 3 }
-											mnms_fleet_bluewater_power >= 420
-										}
-										AND = {
-											scope:mnms_ai_cand_sea = { var:mnms_tier < 3 }
-											mnms_fleet_bluewater_power >= 320
-										}
-									}
-								}
-							}
-						}
-						# Score: Tier weight (200/300) + Home-theater coast adjacency (+180) + Own Naval Base anchor (+80)
-						set_local_variable = { name = mnms_ai_cand_score value = var:mnms_tier }
-						change_local_variable = { name = mnms_ai_cand_score multiply = 100 }
-						if = {
-							limit = { any_neighbouring_state = { owner ?= scope:mnms_ai_country } }
-							change_local_variable = { name = mnms_ai_cand_score add = 180 }
-						}
-						if = {
-							limit = {
-								any_neighbouring_state = {
-									owner ?= scope:mnms_ai_country
-									OR = {
-										has_building = building_naval_logistics_center
-										has_building = building_naval_fortification
-									}
-								}
-							}
-							change_local_variable = { name = mnms_ai_cand_score add = 80 }
-						}
-						if = {
-							limit = { local_var:mnms_ai_cand_score > local_var:mnms_ai_best_score }
-							set_local_variable = { name = mnms_ai_best_score value = local_var:mnms_ai_cand_score }
-							save_scope_as = mnms_ai_chosen_sea
-						}
-					}
-				}
+				set_local_variable = { name = mnms_ai_capacity value = mnms_country_sea_capacity }
+				set_local_variable = { name = mnms_ai_overseas_target value = local_var:mnms_ai_capacity }
+				# Diplomatic fleets cover the full network. Other doctrines keep room for home waters.
 				if = {
 					limit = {
-						local_var:mnms_ai_best_score >= 200
-						exists = scope:mnms_ai_chosen_sea
+						NOT = { has_law_or_variant = law_type:law_diplomatic_navy }
+						local_var:mnms_ai_capacity >= 2
+						NOT = {
+							any_in_list = {
+								variable = mnms_owned_seas_list
+								mnms_is_home_water = { COUNTRY = scope:mnms_ai_country }
+							}
+						}
 					}
-					scope:mnms_ai_chosen_sea = { save_scope_as = sea_sr }
-					mnms_commit_claim_core_effect = yes
+					change_local_variable = { name = mnms_ai_overseas_target add = -1 }
 				}
-				# 2b. Proactive Rival FONOP Contestation: strong blue-water powers challenge rival/abusive sea zones
-				else_if = {
+				set_local_variable = { name = mnms_ai_can_contest value = 0 }
+				if = {
 					limit = {
 						navy_size >= 35
 						infamy < 25
 						scaled_debt < 0.20
 						NOT = { has_law_or_variant = law_type:law_merchant_navy }
 						NOT = { has_global_variable = gnl_naval_holiday_active }
-						any_scope_fleet = {
-							is_fleet = yes
-							has_ship_outside_max_port_distance = no
-							organization >= 0.60
-							mnms_fleet_bluewater_power >= 450
+					}
+					set_local_variable = { name = mnms_ai_can_contest value = 1 }
+				}
+				every_state_region = {
+					limit = {
+						is_state_region_land = no
+						has_variable = mnms_tier
+						NOT = { has_variable = mnms_claimant }
+						NOT = { var:mnms_ban_country ?= scope:mnms_ai_country }
+						mnms_ai_wants_sea = yes
+						OR = {
+							NOT = { has_variable = mnms_owner }
+							AND = {
+								local_var:mnms_ai_can_contest = 1
+								var:mnms_owner ?= {
+									is_country_alive = yes
+									NOT = { this = scope:mnms_ai_country }
+								}
+								NOT = { has_variable = mnms_fonop_streak var:mnms_fonop_streak >= 2 }
+							}
 						}
 					}
-					set_local_variable = { name = mnms_ai_fonop_found value = 0 }
-					every_state_region = {
-						limit = {
-							local_var:mnms_ai_fonop_found = 0
-							is_state_region_land = no
-							has_variable = mnms_tier
-							var:mnms_tier >= 2
-							has_variable = mnms_owner
-							var:mnms_owner ?= {
-								is_country_alive = yes
-								NOT = { this = scope:mnms_ai_country }
-							}
-							NOT = {
-								AND = {
-									has_variable = mnms_ban_country
-									var:mnms_ban_country ?= scope:mnms_ai_country
-								}
-							}
-						}
+					save_temporary_scope_as = mnms_ai_cand_sea
+					region = { save_temporary_scope_as = mnms_ai_cand_sr }
+					set_local_variable = { name = mnms_ai_cand_score value = mnms_ai_sea_priority }
+					if = {
+						limit = { has_variable = mnms_owner }
 						var:mnms_owner = { save_temporary_scope_as = cur_owner }
-						region = { save_temporary_scope_as = mnms_ai_fonop_sr }
-						if = {
-							limit = {
-								scope:mnms_ai_country = {
-									NOT = { mnms_is_exempt_from_owner = yes }
-									OR = {
-										any_rival_country = { this = scope:cur_owner }
-										"relations(scope:cur_owner)" < -10
-										scope:cur_owner = {
-											has_variable = mnms_posture
-											var:mnms_posture = 3
-										}
-										scope:cur_owner = {
-											has_variable = nte_isolated_sanction_flag
-										}
-									}
-									any_scope_fleet = {
-										is_fleet = yes
-										has_ship_outside_max_port_distance = no
-										organization >= 0.60
-										OR = {
-											has_naval_mission_in_region = { type = naval_mission_type_project_power region = scope:mnms_ai_fonop_sr }
-											has_naval_mission_in_region = { type = naval_mission_type_intercept region = scope:mnms_ai_fonop_sr }
-										}
-										mnms_fleet_bluewater_power >= 450
-									}
-								}
-							}
-							set_local_variable = { name = mnms_ai_fonop_found value = 1 }
-							save_scope_as = sea_sr
-						}
+						# Armed challenges incur more infamy and a relations hit.
+						change_local_variable = { name = mnms_ai_cand_score add = -150 }
+					}
+					set_local_variable = { name = mnms_ai_min_power value = 320 }
+					if = {
+						limit = { var:mnms_tier >= 3 }
+						set_local_variable = { name = mnms_ai_min_power value = 420 }
 					}
 					if = {
 						limit = {
-							local_var:mnms_ai_fonop_found = 1
-							exists = scope:sea_sr
+							local_var:mnms_ai_cand_score > local_var:mnms_ai_best_score
+							OR = {
+								AND = {
+									NOT = { has_variable = mnms_owner }
+									scope:mnms_ai_country = {
+										OR = {
+											AND = {
+												has_variable = mnms_home_station
+												var:mnms_home_station ?= scope:mnms_ai_cand_sea
+												has_variable = mnms_home_reserve_power
+												var:mnms_home_reserve_power >= local_var:mnms_ai_min_power
+											}
+											any_scope_fleet = {
+												is_fleet = yes
+												has_ship_outside_max_port_distance = no
+												organization >= 0.50
+												OR = {
+													has_naval_mission_in_region = { type = naval_mission_type_project_power region = scope:mnms_ai_cand_sr }
+													has_naval_mission_in_region = { type = naval_mission_type_intercept region = scope:mnms_ai_cand_sr }
+													has_naval_mission_in_region = { type = naval_mission_type_protect_supply region = scope:mnms_ai_cand_sr }
+												}
+												mnms_fleet_bluewater_power >= local_var:mnms_ai_min_power
+											}
+										}
+									}
+								}
+								AND = {
+									has_variable = mnms_owner
+									scope:mnms_ai_country = {
+										NOT = { mnms_is_exempt_from_owner = yes }
+										OR = {
+											any_rival_country = { this = scope:cur_owner }
+											"relations(scope:cur_owner)" < -10
+											scope:cur_owner = { var:mnms_posture ?= 3 }
+											scope:cur_owner = { has_variable = nte_isolated_sanction_flag }
+										}
+										any_scope_fleet = {
+											is_fleet = yes
+											has_ship_outside_max_port_distance = no
+											organization >= 0.60
+											OR = {
+												has_naval_mission_in_region = { type = naval_mission_type_project_power region = scope:mnms_ai_cand_sr }
+												has_naval_mission_in_region = { type = naval_mission_type_intercept region = scope:mnms_ai_cand_sr }
+											}
+											mnms_fleet_bluewater_power >= 450
+										}
+									}
+								}
+							}
 						}
-						mnms_commit_claim_core_effect = yes
+						set_local_variable = { name = mnms_ai_best_score value = local_var:mnms_ai_cand_score }
+						save_scope_as = sea_sr
 					}
+				}
+				if = {
+					limit = {
+						local_var:mnms_ai_best_score > 0
+						exists = scope:sea_sr
+					}
+					mnms_commit_claim_core_effect = yes
 				}
 			}
 			# 3. AI Show of Force during Contested Sea-Lane Crises
@@ -843,6 +838,7 @@ mnms_engine.1 = {
 					infamy < 25
 					NOT = { has_variable = mnms_show_of_force_cd }
 					OR = {
+						has_variable = mnms_home_waters_threatened
 						has_law_or_variant = law_type:law_professional_navy
 						has_strategy = ai_strategy_colonial_expansion
 						has_strategy = ai_strategy_economic_imperialism

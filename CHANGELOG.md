@@ -2,6 +2,13 @@
 
 # Changelog — Mare Nostrum: Maritime Sovereignty
 
+## [v0.1.2] - 2026-12-13
+
+### Changed
+- Naval powers prioritize their capital coast and home waters while keeping fleets available for overseas power projection.
+- In peacetime a ready fleet in port can defend one approach to the capital with 25% of its blue-water strength, up to 420. It cannot challenge foreign sovereignty from port.
+- Fleet organization and patrol priorities now vary by naval doctrine.
+
 ## [v0.1.1] - 2026-12-12
 
 ### Added

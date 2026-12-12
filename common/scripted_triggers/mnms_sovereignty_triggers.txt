@@ -11,6 +11,52 @@ mnms_is_naval_power_eligible = {
 	navy_size >= 8
 }
 
+# Water state_region. Overseas bases do not turn colonies into home waters.
+mnms_is_home_water = {
+	any_neighbouring_state = {
+		owner ?= $COUNTRY$
+		OR = {
+			is_capital = yes
+			AND = {
+				is_incorporated = yes
+				region ?= owner.capital.region
+			}
+		}
+	}
+}
+
+# Country budget and doctrine filter, before scoring or scanning fleets.
+mnms_ai_wants_sea = {
+	OR = {
+		AND = {
+			mnms_is_home_water = { COUNTRY = scope:mnms_ai_country }
+			scope:mnms_ai_country = {
+				OR = {
+					var:mnms_owned_zone_count < local_var:mnms_ai_capacity
+					# Replace a distant holding only after a home claim succeeds.
+					any_in_list = {
+						variable = mnms_owned_seas_list
+						NOT = { mnms_is_home_water = { COUNTRY = scope:mnms_ai_country } }
+					}
+				}
+			}
+		}
+		AND = {
+			var:mnms_tier >= 2
+			scope:mnms_ai_country = {
+				var:mnms_owned_zone_count < local_var:mnms_ai_overseas_target
+				NOT = { has_variable = mnms_home_waters_threatened }
+			}
+			OR = {
+				any_neighbouring_state = { owner ?= scope:mnms_ai_country }
+				scope:mnms_ai_country = {
+					NOT = { has_law_or_variant = law_type:law_jeune_ecole }
+				}
+			}
+		}
+	}
+}
+
 # Checks if THIS country is exempt from FONOP / friction in scope:cur_owner's sovereign waters
 mnms_is_exempt_from_owner = {
 	OR = {

@@ -80,6 +80,7 @@
  mnms_ledger_posture_dues: "#v Imperial Escort & Charter Dues#!"
  mnms_ledger_posture_armed: "#n Armed Maritime Inspection#!"
  mnms_ledger_nte_label: "Naval Treaty Alignment"
+ mnms_ledger_nte_isolated: "#n Council Isolated (-30% Control · -2 Cap · -50% Dues)#!"
  mnms_ledger_nte_mothballed: "#n Fleet Mothballed (-25% Sea Control)#!"
  mnms_ledger_nte_bilateral: "#n Bilaterally Disarmed (-15% Control · -1 Cap)#!"
  mnms_ledger_nte_breach: "#n Treaty Breach (-1 Zone Capacity)#!"

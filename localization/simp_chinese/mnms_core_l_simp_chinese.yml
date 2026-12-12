@@ -80,6 +80,7 @@
  mnms_ledger_posture_dues: "#v 帝国护航与通航规费#!"
  mnms_ledger_posture_armed: "#n 武装海上临检#!"
  mnms_ledger_nte_label: "国际海军条约协同"
+ mnms_ledger_nte_isolated: "#n 理事院孤立制裁（制海 -30% · 上限 -2 · 规费 -50%）#!"
  mnms_ledger_nte_mothballed: "#n 舰队封存（制海投射 -25%）#!"
  mnms_ledger_nte_bilateral: "#n 双边强制限武（制海 -15% · 上限 -1）#!"
  mnms_ledger_nte_breach: "#n 违约受惩（承载上限 -1）#!"

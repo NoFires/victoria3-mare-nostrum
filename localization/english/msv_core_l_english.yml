@@ -87,6 +87,8 @@
  msv_ledger_nte_unbound: "Unbound by Global Treaty"
  msv_ledger_isno_label: "High Seas Fleet Readiness"
  msv_ledger_isno_arms_race: "#p Arms Race Mobilized (+10% Sea Control)#!"
+ msv_ledger_isno_victor: "#g Arms Race Victor (+8% Sea Control)#!"
+ msv_ledger_isno_defeated: "#n Post-Race Retrenchment (-10% Sea Control)#!"
  msv_ledger_isno_wartime_artery: "#g Wartime Primary Artery Secured#!"
  msv_ledger_isno_peacetime: "Standard Blue-Water Patrol"
  msv_panel_unclaimed_desc: "International High Seas. Station an in-range, organized blue-water squadron (Capital Ships or Cruisers) here to assert maritime sovereignty."

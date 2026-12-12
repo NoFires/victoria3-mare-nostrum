@@ -699,14 +699,28 @@ flowcontainer = {
 					text = "msv_ledger_isno_arms_race"
 				}
 				textbox = {
-					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid), JournalEntry.GetCountry.MakeScope.Var('msv_wartime_artery_secured').IsSet)]"
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid), JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet)]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "msv_ledger_isno_victor"
+				}
+				textbox = {
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid), And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet), JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_defeated_flag').IsSet))]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 14
+					text = "msv_ledger_isno_defeated"
+				}
+				textbox = {
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid), And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_defeated_flag').IsSet), JournalEntry.GetCountry.MakeScope.Var('msv_wartime_artery_secured').IsSet)))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14
 					text = "msv_ledger_isno_wartime_artery"
 				}
 				textbox = {
-					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid), Not(JournalEntry.GetCountry.MakeScope.Var('msv_wartime_artery_secured').IsSet))]"
+					visible = "[And(Not(JournalEntry.GetCountry.MakeScope.Var('naval_arms_race_rival').GetCountry.IsValid), And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_victor_flag').IsSet), And(Not(JournalEntry.GetCountry.MakeScope.Var('overhaul_arms_race_defeated_flag').IsSet), Not(JournalEntry.GetCountry.MakeScope.Var('msv_wartime_artery_secured').IsSet))))]"
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 14

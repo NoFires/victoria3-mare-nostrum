@@ -185,13 +185,21 @@ msv_fleet_bluewater_power = {
 			}
 			multiply = 1.06
 		}
-		# 3-Mod Synergy (Overhaul Arms Race): mobilized battlefleets exert heightened oceanic resolve
+		# 3-Mod Synergy (Overhaul Arms Race): mobilized battlefleets, victors, and retrenching losers reflect oceanic momentum
 		if = {
-			limit = {
-				has_global_variable = naval_overhaul_active
-				owner ?= { has_variable = naval_arms_race_rival }
+			limit = { has_global_variable = naval_overhaul_active }
+			if = {
+				limit = { owner ?= { has_variable = naval_arms_race_rival } }
+				multiply = 1.10
 			}
-			multiply = 1.10
+			else_if = {
+				limit = { owner ?= { has_variable = overhaul_arms_race_victor_flag } }
+				multiply = 1.08
+			}
+			else_if = {
+				limit = { owner ?= { has_variable = overhaul_arms_race_defeated_flag } }
+				multiply = 0.90
+			}
 		}
 		round = yes
 	}

@@ -17,13 +17,17 @@
  msv_diplomacy.3.d: "多个主要海权国家的使节递交了联合抗议照会：我国武装海上临检舰队在宽限期过后，依然在尚未确立主权的公海上扣押中立国商船货物。"
  msv_diplomacy.3.f: "“在无主公海强行拦船搜检，与私掠海盗何异？”联合备忘录措辞极为严厉。"
  msv_diplomacy.3.a: "严饬越权舰长，退回稳健的通航规费姿态。"
+ msv_diplomacy.3.a.nte_tt: "全球海军限武条约稳定度提升 #p +2#!。"
  msv_diplomacy.3.b: "力挺海军临检权，无视外国使团喧嚣。"
+ msv_diplomacy.3.b.nte_tt: "全球海军限武条约稳定度下降 #n -3#!。"
 
  msv_diplomacy.4.t: "海军裁军理事会谴责海道垄断"
  msv_diplomacy.4.d: "全球海军限武条约理事会的各国代表联名提出抗议，指责我国在享有条约吨位秩序的同时，过度垄断了全球过多的主权海运走廊，挤压了其他缔约国的海上商路。"
  msv_diplomacy.4.f: "“若某一国旗帜独占了所有缔约国赖以通商的海洋，”一位敌对全权代表质问道，“这份吨位条约还有何意义？”"
  msv_diplomacy.4.a: "主动让出一处边缘海区，维护条约和睦。"
+ msv_diplomacy.4.a.nte_tt: "全球海军限武条约稳定度提升 #p +3#!。"
  msv_diplomacy.4.b: "寸海不让，强硬承受国际会议的舆论谴责。"
+ msv_diplomacy.4.b.nte_tt: "全球海军限武条约稳定度下降 #n -4#!。"
 
  msv_diplomacy.5.t: "咽喉海峡炮舰危机"
  msv_diplomacy.5.d: "暮色笼罩 [SCOPE.sStateRegion('msv_crisis_sea').GetName] 之际，悬挂 [SCOPE.sCountry('msv_fonop_rival').GetName] 军旗的装甲巡洋舰径直横切过我国巡防旗舰的舰首，强闯这条黄金海运咽喉。雾气中双方信号灯频频闪烁示警，大批商轮被迫在海峡外紧急下锚观望。"

@@ -132,7 +132,7 @@ msv_diplomacy.2 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_politicians_arguing"
+		texture = "gfx/interface/illustrations/event_images/msv_strait_standoff_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -183,11 +183,11 @@ msv_diplomacy.3 = {
 	duration = 3
 
 	event_image = {
-		video = "unspecific_politicians_arguing"
+		texture = "gfx/interface/illustrations/event_images/msv_strait_standoff_event.png"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	icon = "gfx/interface/icons/event_icons/msv_sovereignty_crest.png"
 
 	option = {
 		name = msv_diplomacy.3.a # Disavow overzealous captains & step down to Escort Dues
@@ -196,6 +196,20 @@ msv_diplomacy.3 = {
 		msv_clear_country_posture_modifiers = yes
 		add_modifier = { name = msv_posture_charter_dues }
 		change_infamy = 3
+		if = {
+			limit = {
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = msv_diplomacy.3.a.nte_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = 2 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
+		}
 		ai_chance = { base = 80 }
 	}
 
@@ -205,6 +219,20 @@ msv_diplomacy.3 = {
 		add_modifier = {
 			name = msv_mod_unlawful_seizure_censure
 			days = 1095
+		}
+		if = {
+			limit = {
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = msv_diplomacy.3.b.nte_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = -3 }
+				if = {
+					limit = { global_var:gnl_treaty_stability < 0 }
+					set_global_variable = { name = gnl_treaty_stability value = 0 }
+				}
+			}
 		}
 		ai_chance = { base = 20 }
 	}
@@ -225,7 +253,7 @@ msv_diplomacy.4 = {
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	icon = "gfx/interface/icons/event_icons/msv_sovereignty_crest.png"
 
 	option = {
 		name = msv_diplomacy.4.a # Relinquish peripheral sea zone to uphold treaty concord
@@ -234,6 +262,20 @@ msv_diplomacy.4 = {
 		add_modifier = {
 			name = msv_mod_freedom_of_seas_declaration
 			days = 730
+		}
+		if = {
+			limit = {
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = msv_diplomacy.4.a.nte_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = 3 }
+				if = {
+					limit = { global_var:gnl_treaty_stability > 100 }
+					set_global_variable = { name = gnl_treaty_stability value = 100 }
+				}
+			}
 		}
 		ai_chance = {
 			base = 65
@@ -250,6 +292,20 @@ msv_diplomacy.4 = {
 		add_modifier = {
 			name = msv_mod_treaty_monopoly_censure
 			days = 1095
+		}
+		if = {
+			limit = {
+				has_global_variable = gnl_treaty_stability
+				has_variable = gnl_participating_country
+			}
+			custom_tooltip = msv_diplomacy.4.b.nte_tt
+			hidden_effect = {
+				change_global_variable = { name = gnl_treaty_stability add = -4 }
+				if = {
+					limit = { global_var:gnl_treaty_stability < 0 }
+					set_global_variable = { name = gnl_treaty_stability value = 0 }
+				}
+			}
 		}
 		ig:ig_armed_forces ?= {
 			add_modifier = {

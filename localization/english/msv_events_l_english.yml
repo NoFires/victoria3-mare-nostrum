@@ -17,13 +17,17 @@
  msv_diplomacy.3.d: "Envoys from leading maritime nations have delivered a joint diplomatic protest: our Armed Maritime Inspection squadrons have continued seizing neutral cargoes outside our recognized sovereign waters past the Admiralty's warning period."
  msv_diplomacy.3.f: "\"Stop-and-search on the open ocean without sovereignty is indistinguishable from privateering,\" the joint memorandum bluntly declared."
  msv_diplomacy.3.a: "Disavow overzealous captains and revert to Imperial Escort Dues."
+ msv_diplomacy.3.a.nte_tt: "Global Naval Treaty stability increases by #p +2#!."
  msv_diplomacy.3.b: "Stand behind our captains regardless of foreign outrage."
+ msv_diplomacy.3.b.nte_tt: "Global Naval Treaty stability falls by #n -3#!."
 
  msv_diplomacy.4.t: "Treaty Powers Censure Maritime Monopoly"
  msv_diplomacy.4.d: "Delegates at the Global Naval Limitation Council have tabled a formal protest accusing our government of exploiting naval treaty parity while monopolizing an excessive share of the world's sovereign sea corridors."
  msv_diplomacy.4.f: "\"What value has a tonnage treaty,\" asked a rival plenipotentiary, \"if one flag alone claims the oceans through which every signatory must trade?\""
  msv_diplomacy.4.a: "Relinquish a peripheral sea zone to preserve treaty harmony."
+ msv_diplomacy.4.a.nte_tt: "Global Naval Treaty stability increases by #p +3#!."
  msv_diplomacy.4.b: "Defend our imperial lifelines and endure the conference censure."
+ msv_diplomacy.4.b.nte_tt: "Global Naval Treaty stability falls by #n -4#!."
 
  msv_diplomacy.5.t: "Chokepoint Gunboat Incident"
  msv_diplomacy.5.d: "As dusk settled over [SCOPE.sStateRegion('msv_crisis_sea').GetName], steam cruisers flying the ensign of [SCOPE.sCountry('msv_fonop_rival').GetName] cut directly across the bows of our patrol flagship along this vital trade artery. Signal lamps are flashing warnings through the mist while merchant steamers drop anchor outside the narrows."

@@ -265,7 +265,7 @@ mnms_refresh_home_reserve = {
 	if = {
 		limit = {
 			is_player = no
-			is_at_war = no
+			mnms_in_naval_war = no
 			mnms_is_naval_power_eligible = yes
 			NOT = { has_variable = nte_mothballed_fleet_flag }
 		}

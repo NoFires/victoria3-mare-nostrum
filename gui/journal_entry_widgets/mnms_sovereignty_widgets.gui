@@ -268,6 +268,17 @@ widget = {
 	size = { 510 174 }
 	visible = "[JournalEntry.GetCountry.IsValid]"
 
+	# Opening the Admiralty Sovereignty Journal automatically illuminates global sea-zone sovereignty on the map
+	state = {
+		name = _show
+		on_start = "[SetTempMapModeByKey('mm_mnms_sovereignty')]"
+	}
+
+	state = {
+		name = _hide
+		on_start = "[RemoveTempMapMode]"
+	}
+
 	background = {
 		using = entry_bg_fancy_dark
 		margin = { 2 0 }
@@ -315,6 +326,7 @@ widget = {
 			icon = {
 				size = { 28 28 }
 				texture = "gfx/interface/icons/event_icons/mnms_sovereignty_crest.png"
+				tooltip = "mnms_banner_map_hint_tt"
 			}
 
 			tiny_flag = {

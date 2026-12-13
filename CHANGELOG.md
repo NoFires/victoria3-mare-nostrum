@@ -2,6 +2,21 @@
 
 # Changelog — Mare Nostrum: Maritime Sovereignty
 
+## [v0.1.4] - 2026-12-13
+
+### Added
+- Added a dedicated Maritime Sovereignty map mode with on-map sea-zone sovereignty badges (showing sovereign owners, active claims, contested waters, and unclaimed Primary Trade Arteries), activated automatically when opening the Admiralty journal and toggleable from the Map Modes menu or any Sea Region panel.
+- Pinned the Admiralty Maritime Sovereignty journal entry to the Outliner by default.
+
+### Changed
+- Naval Great Powers now project their main battle fleets into home waters during peacetime rather than leaving home coasts to light detachments, while lighter squadrons continue patrolling overseas stations.
+- Removed the Strait of Dover to avoid redundant strait congestion near the English Channel.
+- Rebalanced Merchant Escort posture to grant +8% trade center throughput and +5% port throughput at a cost of 15 influence.
+- Refined player-facing English and Chinese terminology across journals, events, and Sea Region cards.
+
+### Fixed
+- Fixed AI Freedom of Navigation contestation checks so rival naval powers proactively challenge foreign maritime claims.
+
 ## [v0.1.3] - 2026-12-13
 
 ### Changed

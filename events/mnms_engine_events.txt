@@ -695,7 +695,7 @@ mnms_engine.1 = {
 			# 2. Score vacant seas and eligible challenges together. Never redirect a projection mission.
 			else_if = {
 				limit = {
-					is_at_war = no
+					mnms_in_naval_war = no
 					in_default = no
 					scaled_debt < 0.25
 					infamy < 35
@@ -738,6 +738,7 @@ mnms_engine.1 = {
 				set_local_variable = { name = mnms_ai_can_contest value = 0 }
 				if = {
 					limit = {
+						is_at_war = no
 						navy_size >= 35
 						infamy < 25
 						scaled_debt < 0.20
@@ -754,6 +755,13 @@ mnms_engine.1 = {
 						NOT = { var:mnms_ban_country ?= scope:mnms_ai_country }
 						mnms_ai_wants_sea = yes
 						OR = {
+							scope:mnms_ai_country = { is_at_war = no }
+							AND = {
+								NOT = { has_variable = mnms_owner }
+								mnms_is_home_water = { COUNTRY = scope:mnms_ai_country }
+							}
+						}
+						OR = {
 							NOT = { has_variable = mnms_owner }
 							AND = {
 								local_var:mnms_ai_can_contest = 1
@@ -761,7 +769,7 @@ mnms_engine.1 = {
 									is_country_alive = yes
 									NOT = { this = scope:mnms_ai_country }
 								}
-								NOT = { has_variable = mnms_fonop_streak var:mnms_fonop_streak >= 2 }
+								NAND = { has_variable = mnms_fonop_streak var:mnms_fonop_streak >= 2 }
 							}
 						}
 					}

@@ -18,17 +18,17 @@
  mnms_diplomacy.3.d: "多个主要海权国家的使节递交了联合抗议照会：我国武装海上临检舰队在宽限期过后，依然在尚未确立主权的公海上扣押中立国商船货物。"
  mnms_diplomacy.3.f: "“在无主公海强行拦船搜检，与私掠海盗何异？”联合备忘录措辞极为严厉。"
  mnms_diplomacy.3.a: "严饬越权舰长，恢复商船护航。"
- mnms_diplomacy.3.a.nte_tt: "全球海军限武条约稳定度提升 #p +2#!。"
+ mnms_diplomacy.3.a.nte_tt: "公约稳固度提升 #p +2#!。"
  mnms_diplomacy.3.b: "力挺海军临检权，无视外国使团喧嚣。"
- mnms_diplomacy.3.b.nte_tt: "全球海军限武条约稳定度下降 #n -3#!。"
+ mnms_diplomacy.3.b.nte_tt: "公约稳固度下降 #n -3#!。"
 
- mnms_diplomacy.4.t: "海军裁军理事会谴责海道垄断"
- mnms_diplomacy.4.d: "全球海军限武条约理事会的各国代表联名提出抗议，指责我国在享有条约吨位秩序的同时，过度垄断了全球过多的主权海运走廊，挤压了其他缔约国的海上商路。"
+ mnms_diplomacy.4.t: "海事理事院谴责海道垄断"
+ mnms_diplomacy.4.d: "海事理事院的各国代表联名提出抗议，指责我国在享有条约吨位秩序的同时，过度垄断了全球主权海运走廊，挤压了其他缔约国的海上商路。"
  mnms_diplomacy.4.f: "“若某一国旗帜独占了所有缔约国赖以通商的海洋，”一位敌对全权代表质问道，“这份吨位条约还有何意义？”"
  mnms_diplomacy.4.a: "主动让出一处边缘海区，维护条约和睦。"
- mnms_diplomacy.4.a.nte_tt: "全球海军限武条约稳定度提升 #p +3#!。"
+ mnms_diplomacy.4.a.nte_tt: "公约稳固度提升 #p +3#!。"
  mnms_diplomacy.4.b: "寸海不让，强硬承受国际会议的舆论谴责。"
- mnms_diplomacy.4.b.nte_tt: "全球海军限武条约稳定度下降 #n -4#!。"
+ mnms_diplomacy.4.b.nte_tt: "公约稳固度下降 #n -4#!。"
 
  mnms_diplomacy.5.t: "咽喉海峡炮舰危机"
  mnms_diplomacy.5.d: "暮色笼罩 [SCOPE.sStateRegion('mnms_crisis_sea').GetName] 之际，悬挂 [SCOPE.sCountry('mnms_fonop_rival').GetName] 军旗的装甲巡洋舰径直横切过我国巡防旗舰的舰首，强闯这条黄金海运咽喉。雾气中双方信号灯频频闪烁示警，大批商轮被迫在海峡外紧急下锚观望。"
@@ -36,7 +36,7 @@
  mnms_diplomacy.5.a: "鸣笛备战，增调装甲巡洋舰强守海峡咽喉。"
  mnms_diplomacy.5.a.tt: "我国在 [SCOPE.sStateRegion('mnms_crisis_sea').GetName] 的主权控制度提升 #p +15%#!。"
  mnms_diplomacy.5.b: "提请中立海事仲裁，平息海峡紧张局势。"
- mnms_diplomacy.5.b.tt: "[SCOPE.sStateRegion('mnms_crisis_sea').GetName] 的海上紧张度归零；若我国为全球海军限武条约缔约国，条约全球稳定度提升 #p +3#!。"
+ mnms_diplomacy.5.b.tt: "[SCOPE.sStateRegion('mnms_crisis_sea').GetName] 的海上紧张度归零；若我国为国际海军限武条约缔约国，公约稳固度提升 #p +3#!。"
  mnms_diplomacy.5.c: "签署双边商船通航让步协定，以退为进。"
  mnms_diplomacy.5.c.tt: "我国在 [SCOPE.sStateRegion('mnms_crisis_sea').GetName] 的主权控制度下降 #n -12%#!，且海上紧张度归零。"
 
@@ -47,10 +47,10 @@
  mnms_diplomacy.6.a.tt: "我国所有已控一级黄金主航道的主权控制度提升 #p +8%#!（并在海军军备竞赛期间提振本国舰队势头）。"
  mnms_diplomacy.6.b: "在国际外交舞台力推《潜艇商船搜查规范》，约束水下破交。"
  mnms_diplomacy.6.b.tt: "我国所有已控一级黄金主航道的海上紧张度下降 #p -15#!。"
- mnms_diplomacy.6.b.nte_tt: "全球海军限武条约稳定度提升 #p +4#!。"
+ mnms_diplomacy.6.b.nte_tt: "公约稳固度提升 #p +4#!。"
  mnms_diplomacy.6.c: "秘密部署伪装武装诱饵商船，并在核心航道实施突击反潜临检。"
  mnms_diplomacy.6.c.tt: "我国所有已控一级黄金主航道的主权控制度提升 #p +12%#!。"
- mnms_diplomacy.6.c.nte_tt: "全球海军限武条约稳定度下降 #n -3#!。"
+ mnms_diplomacy.6.c.nte_tt: "公约稳固度下降 #n -3#!。"
 
  mnms_diplomacy.7.t: "战略航道主权确立"
  mnms_diplomacy.7.d: "历经数月昼夜不息的远洋巡防，我国海军旗终于稳稳矗立在 [SCOPE.sStateRegion('mnms_secured_sea').GetName] 上空。各国海图局已正式标注我方对这条海运走廊的主导地位，国内各大轮船商行纷纷致电海军部祝贺。"
@@ -69,7 +69,7 @@
  mnms_diplomacy.8.b.tt: "[SCOPE.sStateRegion('mnms_crisis_sea').GetName] 的海上对峙摩擦度上升 #n +5#!。"
  mnms_diplomacy.8.c: "派遣巡洋舰礼貌伴航，放行对方和平通过。"
  mnms_diplomacy.8.c.tt: "[SCOPE.sStateRegion('mnms_crisis_sea').GetName] 的海上对峙摩擦度下降 #g -15#!。"
- mnms_diplomacy.8.c.nte_tt: "全球海军限武条约稳定度提升 #p +2#!。"
+ mnms_diplomacy.8.c.nte_tt: "公约稳固度提升 #p +2#!。"
 
  # 维多利亚海权风味事件
  mnms_flavor.1.t: "帝国加煤站与航道轮船繁荣"
@@ -91,7 +91,7 @@
  mnms_flavor.3.a.isno_tt: "大阅兵振奋船坞士气，推动我国正在进行的海军军备竞赛势头。"
  mnms_flavor.3.b: "广邀各国海军武官观礼，展现海事外交胸襟。"
  mnms_flavor.3.b.tension_tt: "我国所有主权海域的对峙紧张度即时降低 #p -10#!。"
- mnms_flavor.3.b.nte_tt: "全球海军限武条约稳定度提升 #p +2#!。"
+ mnms_flavor.3.b.nte_tt: "公约稳固度提升 #p +2#!。"
 
  mnms_flavor.4.t: "远洋巡洋舰续航实测"
  mnms_flavor.4.d: "长期在远洋主权航道执行驻防巡航，为我国巡洋舰的动力机械、续航里程与侦察火控提供了最严苛的和平期检验，造舰设计局据此收获了极其珍贵的实战数据。"
@@ -103,7 +103,7 @@
  mnms_flavor.5.d: "财政部官员与海军部参谋在内阁爆发激烈争执：同时在如此多遥远海区维持主权巡防，正让煤炭补给、外交精力与海军预算陷入严重透支。"
  mnms_flavor.5.f: "“一个连荒礁都要派军舰死守的帝国，”财政大臣冷峻警告，“终将丢掉家门口的海峡。”"
  mnms_flavor.5.a: "整编海外驻防，放弃价值最弱的一处海区。"
- mnms_flavor.5.a.nte_tt: "全球海军限武条约稳定度提升 #p +2#!。"
+ mnms_flavor.5.a.nte_tt: "公约稳固度提升 #p +2#!。"
  mnms_flavor.5.b: "大洋寸土不让——帝国海军旗绝不降下。"
 
  mnms_flavor.6.t: "商船护航特许宪章"

@@ -11,6 +11,14 @@ mnms_is_naval_power_eligible = {
 	navy_size >= 8
 }
 
+# Genuine naval war (ignores inland/colonial uprisings with negligible enemy fleets).
+mnms_in_naval_war = {
+	is_at_war = yes
+	any_enemy_in_war = {
+		navy_size >= 5
+	}
+}
+
 # Water state_region. Overseas bases do not turn colonies into home waters.
 mnms_is_home_water = {
 	any_neighbouring_state = {

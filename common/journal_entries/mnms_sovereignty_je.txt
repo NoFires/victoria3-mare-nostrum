@@ -89,74 +89,6 @@ je_mnms_maritime_sovereignty = {
 		}
 	}
 
-	map_color = {
-		if = {
-			limit = {
-				owner ?= {
-					has_variable = mnms_owned_zone_count
-					var:mnms_owned_zone_count >= 3
-				}
-			}
-			value = "mnms_sovereign_blue"
-		}
-		else_if = {
-			limit = {
-				owner ?= {
-					has_variable = mnms_owned_zone_count
-					var:mnms_owned_zone_count >= 1
-				}
-			}
-			value = "mnms_exempt_teal"
-		}
-	}
-
-	map_color_second = {
-		if = {
-			limit = {
-				owner ?= {
-					has_variable = mnms_fonop_alert_flag
-				}
-			}
-			value = "mnms_contested_amber"
-		}
-		else_if = {
-			limit = {
-				owner ?= {
-					has_variable = mnms_overextension
-					var:mnms_overextension >= 1
-				}
-			}
-			value = "mnms_rival_crimson"
-		}
-	}
-
-	map_tooltip = {
-		if = {
-			limit = {
-				owner ?= {
-					has_variable = mnms_owned_zone_count
-					var:mnms_owned_zone_count >= 3
-				}
-			}
-			custom_tooltip_no_bullet = "mnms_map_tt_hegemon"
-		}
-		else_if = {
-			limit = {
-				owner ?= {
-					has_variable = mnms_owned_zone_count
-					var:mnms_owned_zone_count >= 1
-				}
-			}
-			custom_tooltip_no_bullet = "mnms_map_tt_regional"
-		}
-		if = {
-			limit = {
-				owner ?= { has_variable = mnms_fonop_alert_flag }
-			}
-			custom_tooltip_no_bullet = "mnms_map_tt_contested"
-		}
-	}
-
 	is_shown_when_inactive = {
 		has_port_country = yes
 		NOT = { is_country_type = decentralized }
@@ -222,4 +154,5 @@ je_mnms_maritime_sovereignty = {
 	}
 
 	weight = 120
+	should_be_pinned_by_default_uninvolved_or_context = yes
 }

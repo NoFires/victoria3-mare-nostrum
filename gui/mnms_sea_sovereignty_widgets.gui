@@ -73,6 +73,38 @@ types mnms_sea_sovereignty_types
 					using = fontsize_medium
 					tooltip = "mnms_tier_frontier_tt"
 				}
+
+				button = {
+					visible = "[Not(IsMapModeSelected('mm_mnms_sovereignty'))]"
+					size = { 74 24 }
+					using = default_button
+					onclick = "[SeaRegionPanel.GetMapModeList.SelectByKey('mm_mnms_sovereignty')]"
+					tooltip = "mnms_panel_map_mode_btn_tt"
+
+					textbox = {
+						parentanchor = center
+						autoresize = yes
+						align = center|nobaseline
+						fontsize = 13
+						text = "mnms_panel_map_mode_btn"
+					}
+				}
+
+				button = {
+					visible = "[IsMapModeSelected('mm_mnms_sovereignty')]"
+					size = { 74 24 }
+					using = default_button_primary
+					onclick = "[SeaRegionPanel.GetMapModeList.SelectByKey('mm_military')]"
+					tooltip = "mnms_panel_map_mode_btn_tt"
+
+					textbox = {
+						parentanchor = center
+						autoresize = yes
+						align = center|nobaseline
+						fontsize = 13
+						text = "mnms_panel_map_mode_btn"
+					}
+				}
 			}
 
 			divider_clean = {

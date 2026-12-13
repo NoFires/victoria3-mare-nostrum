@@ -1,0 +1,16 @@
+﻿mm_mnms_sovereignty = {
+	map_painting_mode = countries
+	map_names = countries
+	map_markers = { sea_node_marker strait_marker fleet_formation_marker naval_mission_marker enemy_naval_mission_marker }
+	map_mode_lists = { military diplomacy strategic_region }
+	map_tooltip_offset = state
+
+	is_visible = yes
+	has_fog_of_war = no
+	show_formation_movement_arrows = no
+
+	gradient_border_settings = default
+
+	icon = "gfx/interface/icons/event_icons/mnms_sovereignty_crest.png"
+	soundeffect = "snapshot:/Dynamic/low_pass_world"
+}

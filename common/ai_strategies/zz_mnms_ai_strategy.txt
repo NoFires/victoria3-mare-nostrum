@@ -26,7 +26,7 @@ INJECT:ai_strategy_default = {
 				hunt_pirates = 0.0
 				intercept = mnms_ai_main_intercept
 				project_power = mnms_ai_main_patrol
-				protect_supply = mnms_ai_main_patrol
+				protect_supply = mnms_ai_main_escort
 			}
 
 			min_ships_wanted = 30

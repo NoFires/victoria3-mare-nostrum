@@ -1,0 +1,381 @@
+﻿# ==============================================================================
+# Mare Nostrum: Maritime Sovereignty (mnms_) - On-Map Sea-Node Sovereignty Overlay
+# Renders restrained own-waters rings in standard map modes and a full Victorian
+# Admiralty chart overlay in the dedicated `mm_mnms_sovereignty` map mode.
+# 100% observer-safe via GetMapPerspectiveCountry; zero hbox/vbox in flowcontainer.
+# ==============================================================================
+
+types mnms_sea_node_overlay_types
+{
+	# Layer 1: Rendered UNDERNEATH the vanilla sea-node orb (passive aura rings)
+	type mnms_sea_node_sovereignty_rings = container {
+		parentanchor = center
+		alwaystransparent = yes
+		datacontext = "[SeaNodeMarker.GetProvince.GetStateRegion]"
+		visible = "[StateRegion.IsValid]"
+
+		# --- NORMAL MAP MODES: Only highlight YOUR OWN waters subtly (zero clutter) ---
+		container = {
+			parentanchor = center
+			alwaystransparent = yes
+			visible = "[And(Not(IsMapModeSelected('mm_mnms_sovereignty')), GetMapPerspectiveCountry.IsValid)]"
+
+			# Own sovereign sea zone (secure)
+			icon = {
+				visible = "[And3(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid, ObjectsEqual(StateRegion.MakeScope.Var('mnms_owner').GetCountry.Self, GetMapPerspectiveCountry.Self), LessThan_CFixedPoint(StateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)1'))]"
+				size = { 44 44 }
+				alpha = 0.62
+				texture = "gfx/interface/map_markers/round_highlight_blue.dds"
+				alwaystransparent = yes
+				parentanchor = center
+			}
+
+			# Own sovereign sea zone (contested)
+			icon = {
+				visible = "[And3(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid, ObjectsEqual(StateRegion.MakeScope.Var('mnms_owner').GetCountry.Self, GetMapPerspectiveCountry.Self), GreaterThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)1'))]"
+				size = { 50 50 }
+				alpha = 0.88
+				texture = "gfx/interface/map_markers/round_highlight_orange.dds"
+				alwaystransparent = yes
+				parentanchor = center
+			}
+
+			# Own actively claiming sea zone
+			icon = {
+				visible = "[And3(Not(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid), StateRegion.MakeScope.Var('mnms_claimant').GetCountry.IsValid, ObjectsEqual(StateRegion.MakeScope.Var('mnms_claimant').GetCountry.Self, GetMapPerspectiveCountry.Self))]"
+				size = { 46 46 }
+				alpha = 0.78
+				texture = "gfx/interface/map_markers/round_highlight_blue_dotted.dds"
+				alwaystransparent = yes
+				parentanchor = center
+			}
+		}
+
+		# --- MARITIME SOVEREIGNTY MAP MODE: Full global sea-lane aura hierarchy ---
+		container = {
+			parentanchor = center
+			alwaystransparent = yes
+			visible = "[IsMapModeSelected('mm_mnms_sovereignty')]"
+
+			# Own sovereign sea zone (secure)
+			icon = {
+				visible = "[And(GetMapPerspectiveCountry.IsValid, And3(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid, ObjectsEqual(StateRegion.MakeScope.Var('mnms_owner').GetCountry.Self, GetMapPerspectiveCountry.Self), LessThan_CFixedPoint(StateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)1')))]"
+				size = { 64 64 }
+				alpha = 0.92
+				texture = "gfx/interface/map_markers/round_highlight_blue.dds"
+				alwaystransparent = yes
+				parentanchor = center
+			}
+
+			# Own sovereign sea zone (contested)
+			icon = {
+				visible = "[And(GetMapPerspectiveCountry.IsValid, And3(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid, ObjectsEqual(StateRegion.MakeScope.Var('mnms_owner').GetCountry.Self, GetMapPerspectiveCountry.Self), GreaterThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)1')))]"
+				size = { 70 70 }
+				alpha = 0.96
+				texture = "gfx/interface/map_markers/round_highlight_orange.dds"
+				alwaystransparent = yes
+				parentanchor = center
+			}
+
+			# Own actively claiming sea zone
+			icon = {
+				visible = "[And(GetMapPerspectiveCountry.IsValid, And3(Not(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid), StateRegion.MakeScope.Var('mnms_claimant').GetCountry.IsValid, ObjectsEqual(StateRegion.MakeScope.Var('mnms_claimant').GetCountry.Self, GetMapPerspectiveCountry.Self)))]"
+				size = { 62 62 }
+				alpha = 0.92
+				texture = "gfx/interface/map_markers/round_highlight_blue_dotted.dds"
+				alwaystransparent = yes
+				parentanchor = center
+			}
+
+			# Foreign sovereign sea zone (secure)
+			icon = {
+				visible = "[And3(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid, Not(And(GetMapPerspectiveCountry.IsValid, ObjectsEqual(StateRegion.MakeScope.Var('mnms_owner').GetCountry.Self, GetMapPerspectiveCountry.Self))), LessThan_CFixedPoint(StateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)1'))]"
+				size = { 54 54 }
+				color = { 0.80 0.70 0.46 0.78 }
+				texture = "gfx/interface/map_markers/round_highlight.dds"
+				alwaystransparent = yes
+				parentanchor = center
+			}
+
+			# Foreign sovereign sea zone (contested)
+			icon = {
+				visible = "[And3(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid, Not(And(GetMapPerspectiveCountry.IsValid, ObjectsEqual(StateRegion.MakeScope.Var('mnms_owner').GetCountry.Self, GetMapPerspectiveCountry.Self))), GreaterThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)1'))]"
+				size = { 58 58 }
+				alpha = 0.82
+				texture = "gfx/interface/map_markers/round_highlight_orange.dds"
+				alwaystransparent = yes
+				parentanchor = center
+			}
+
+			# Foreign claiming sea zone
+			icon = {
+				visible = "[And3(Not(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid), StateRegion.MakeScope.Var('mnms_claimant').GetCountry.IsValid, Not(And(GetMapPerspectiveCountry.IsValid, ObjectsEqual(StateRegion.MakeScope.Var('mnms_claimant').GetCountry.Self, GetMapPerspectiveCountry.Self))))]"
+				size = { 50 50 }
+				alpha = 0.60
+				texture = "gfx/interface/map_markers/round_highlight_blue_dotted.dds"
+				alwaystransparent = yes
+				parentanchor = center
+			}
+
+			# Unclaimed Tier-3 Golden Trade Artery ring
+			icon = {
+				visible = "[And3(Not(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid), Not(StateRegion.MakeScope.Var('mnms_claimant').GetCountry.IsValid), GreaterThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_tier').GetValue, '(CFixedPoint)3'))]"
+				size = { 48 48 }
+				alpha = 0.62
+				texture = "gfx/interface/map_markers/round_highlight_green.dds"
+				alwaystransparent = yes
+				parentanchor = center
+			}
+		}
+	}
+
+	# Layer 2: Rendered ON TOP of the sea-node orb (compact own-flag pip + interactive sovereignty badges)
+	type mnms_sea_node_sovereignty_badge = container {
+		parentanchor = center
+		allow_outside = yes
+		datacontext = "[SeaNodeMarker.GetProvince.GetStateRegion]"
+		visible = "[StateRegion.IsValid]"
+
+		# --- NORMAL MAP MODES (Near Zoom): Tiny passive flag pip on YOUR OWN sovereign seas ---
+		widget = {
+			visible = "[And(And(Not(IsMapModeSelected('mm_mnms_sovereignty')), Not(IsZoomLevelFar)), And(GetMapPerspectiveCountry.IsValid, And(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid, ObjectsEqual(StateRegion.MakeScope.Var('mnms_owner').GetCountry.Self, GetMapPerspectiveCountry.Self))))]"
+			parentanchor = center
+			position = { 16 11 }
+			size = { 24 16 }
+			alwaystransparent = yes
+			datacontext = "[StateRegion.MakeScope.Var('mnms_owner').GetCountry]"
+
+			tiny_flag_no_interact = {
+				parentanchor = center
+				blockoverride "tooltip" {}
+			}
+		}
+
+		# --- MARITIME SOVEREIGNTY MAP MODE: Clickable Flag & Control Pills ---
+		container = {
+			visible = "[IsMapModeSelected('mm_mnms_sovereignty')]"
+			parentanchor = center
+			allow_outside = yes
+
+			# 1A. Owned Sea Zone — YOUR OWN Sovereign Pill (Royal Blue / Contested Amber)
+			button = {
+				visible = "[And(GetMapPerspectiveCountry.IsValid, And(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid, ObjectsEqual(StateRegion.MakeScope.Var('mnms_owner').GetCountry.Self, GetMapPerspectiveCountry.Self)))]"
+				parentanchor = center
+				position = { 0 -24 }
+				onclick = "[SeaNodeMarker.SelectClick]"
+				onmousehierarchyenter = "[AccessHighlightManager.HighlightStateRegion(StateRegion.Self)]"
+				onmousehierarchyleave = "[AccessHighlightManager.RemoveHighlight]"
+				using = select_button_sound
+				tooltip = "mnms_map_node_owned_tt"
+				datacontext = "[StateRegion.MakeScope.Var('mnms_owner').GetCountry]"
+
+				flowcontainer = {
+					resizeparent = yes
+					direction = horizontal
+					margin = { 5 2 }
+					spacing = 4
+
+					background = {
+						visible = "[LessThan_CFixedPoint(StateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)1')]"
+						using = entry_bg_simple_solid
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							color = { 0.14 0.30 0.52 0.94 }
+							blend_mode = multiply
+							texture = "gfx/interface/backgrounds/white.dds"
+						}
+					}
+
+					background = {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)1')]"
+						using = entry_bg_simple_solid
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							color = { 0.56 0.24 0.14 0.96 }
+							blend_mode = multiply
+							texture = "gfx/interface/backgrounds/white.dds"
+						}
+					}
+
+					tiny_flag_no_interact = {
+						parentanchor = vcenter
+						blockoverride "tooltip" {}
+					}
+
+					textbox = {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_control').GetValue, '(CFixedPoint)60')]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						raw_text = "#g [StateRegion.MakeScope.Var('mnms_control').GetValue|0]%#!"
+					}
+
+					textbox = {
+						visible = "[And(LessThan_CFixedPoint(StateRegion.MakeScope.Var('mnms_control').GetValue, '(CFixedPoint)60'), GreaterThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_control').GetValue, '(CFixedPoint)30'))]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						raw_text = "#v [StateRegion.MakeScope.Var('mnms_control').GetValue|0]%#!"
+					}
+
+					textbox = {
+						visible = "[LessThan_CFixedPoint(StateRegion.MakeScope.Var('mnms_control').GetValue, '(CFixedPoint)30')]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						raw_text = "#n [StateRegion.MakeScope.Var('mnms_control').GetValue|0]%#!"
+					}
+
+					textbox = {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)1')]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 13
+						raw_text = "#n !#!"
+					}
+				}
+			}
+
+			# 1B. Owned Sea Zone — FOREIGN Sovereign Pill (Victorian Slate; compact at far zoom)
+			button = {
+				visible = "[And(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid, Not(And(GetMapPerspectiveCountry.IsValid, ObjectsEqual(StateRegion.MakeScope.Var('mnms_owner').GetCountry.Self, GetMapPerspectiveCountry.Self))))]"
+				parentanchor = center
+				position = { 0 -22 }
+				onclick = "[SeaNodeMarker.SelectClick]"
+				onmousehierarchyenter = "[AccessHighlightManager.HighlightStateRegion(StateRegion.Self)]"
+				onmousehierarchyleave = "[AccessHighlightManager.RemoveHighlight]"
+				using = select_button_sound
+				tooltip = "mnms_map_node_owned_tt"
+				datacontext = "[StateRegion.MakeScope.Var('mnms_owner').GetCountry]"
+
+				flowcontainer = {
+					resizeparent = yes
+					direction = horizontal
+					margin = { 4 2 }
+					spacing = 4
+
+					background = {
+						using = entry_bg_simple_solid
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							color = { 0.16 0.18 0.21 0.88 }
+							blend_mode = multiply
+							texture = "gfx/interface/backgrounds/white.dds"
+						}
+					}
+
+					tiny_flag_no_interact = {
+						parentanchor = vcenter
+						blockoverride "tooltip" {}
+					}
+
+					textbox = {
+						visible = "[Not(IsZoomLevelFar)]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 12
+						raw_text = "#v [StateRegion.MakeScope.Var('mnms_control').GetValue|0]%#!"
+					}
+
+					textbox = {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_fonop_streak').GetValue, '(CFixedPoint)1')]"
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 12
+						raw_text = "#n !#!"
+					}
+				}
+			}
+
+			# 2. Actively Claiming Sea Zone Pill (Warm Bronze)
+			button = {
+				visible = "[And(Not(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid), StateRegion.MakeScope.Var('mnms_claimant').GetCountry.IsValid)]"
+				parentanchor = center
+				position = { 0 -22 }
+				onclick = "[SeaNodeMarker.SelectClick]"
+				onmousehierarchyenter = "[AccessHighlightManager.HighlightStateRegion(StateRegion.Self)]"
+				onmousehierarchyleave = "[AccessHighlightManager.RemoveHighlight]"
+				using = select_button_sound
+				tooltip = "mnms_map_node_claiming_tt"
+				datacontext = "[StateRegion.MakeScope.Var('mnms_claimant').GetCountry]"
+
+				flowcontainer = {
+					resizeparent = yes
+					direction = horizontal
+					margin = { 4 2 }
+					spacing = 4
+
+					background = {
+						using = entry_bg_simple_solid
+
+						modify_texture = {
+							spriteType = Corneredstretched
+							spriteborder = { 0 0 }
+							color = { 0.36 0.27 0.12 0.90 }
+							blend_mode = multiply
+							texture = "gfx/interface/backgrounds/white.dds"
+						}
+					}
+
+					tiny_flag_no_interact = {
+						parentanchor = vcenter
+						blockoverride "tooltip" {}
+					}
+
+					textbox = {
+						parentanchor = vcenter
+						autoresize = yes
+						align = nobaseline
+						fontsize = 12
+						raw_text = "#v [StateRegion.MakeScope.Var('mnms_control').GetValue|0]%#!"
+					}
+				}
+			}
+
+			# 3. Unclaimed Tier-3 Golden Trade Artery Pip
+			button = {
+				visible = "[And3(Not(StateRegion.MakeScope.Var('mnms_owner').GetCountry.IsValid), Not(StateRegion.MakeScope.Var('mnms_claimant').GetCountry.IsValid), GreaterThanOrEqualTo_CFixedPoint(StateRegion.MakeScope.Var('mnms_tier').GetValue, '(CFixedPoint)3'))]"
+				parentanchor = center
+				position = { 0 -20 }
+				size = { 22 20 }
+				onclick = "[SeaNodeMarker.SelectClick]"
+				onmousehierarchyenter = "[AccessHighlightManager.HighlightStateRegion(StateRegion.Self)]"
+				onmousehierarchyleave = "[AccessHighlightManager.RemoveHighlight]"
+				using = select_button_sound
+				tooltip = "mnms_map_node_unclaimed_tt"
+
+				background = {
+					using = entry_bg_simple_solid
+
+					modify_texture = {
+						spriteType = Corneredstretched
+						spriteborder = { 0 0 }
+						color = { 0.14 0.22 0.18 0.86 }
+						blend_mode = multiply
+						texture = "gfx/interface/backgrounds/white.dds"
+					}
+				}
+
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 13
+					raw_text = "#p ★#!"
+				}
+			}
+		}
+	}
+}

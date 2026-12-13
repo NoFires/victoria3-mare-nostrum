@@ -230,16 +230,42 @@ mnms_ai_main_screens = {
 	}
 }
 
-mnms_ai_main_patrol = {
-	value = 0.25
+mnms_ai_main_escort = {
+	value = 0.65
 	if = {
-		limit = {
-			has_law_or_variant = law_type:law_professional_navy
-			navy_size_adjusted_by_tech >= 60
-			any_scope_ship = { is_ai_ship_category = ai_ship_category_screens }
+		limit = { mnms_in_naval_war = yes }
+		value = 0.20
+	}
+	else = {
+		if = {
+			limit = { has_variable = mnms_home_raid_region }
+			add = 0.50
 		}
-		# Light squadrons handle overseas patrols, leaving the battle fleet ready to intercept.
+		if = {
+			limit = { has_variable = mnms_home_waters_threatened }
+			add = 0.25
+		}
+	}
+}
+
+# Peacetime main battle fleets outbid light squadrons (0.80-1.00) and secondary fleets (0.75-1.10)
+# in the greedy sea-node assignment so the Home Fleet claims home-adjacent waters first,
+# while stacking penalties send lighter squadrons overseas; drops to 0 in genuine naval wars.
+mnms_ai_main_patrol = {
+	value = 1.60
+	if = {
+		limit = { mnms_in_naval_war = yes }
 		value = 0
+	}
+	else = {
+		if = {
+			limit = { has_variable = mnms_home_waters_threatened }
+			add = 0.35
+		}
+		if = {
+			limit = { has_variable = mnms_show_of_force_surge_flag }
+			add = 0.20
+		}
 	}
 }
 
@@ -277,7 +303,7 @@ mnms_ai_secondary_projection = {
 	value = 0.75
 	if = {
 		limit = { has_law_or_variant = law_type:law_diplomatic_navy }
-		add = 0.5
+		add = 0.35
 	}
 }
 
@@ -294,7 +320,7 @@ mnms_ai_light_intercept = {
 }
 
 mnms_ai_light_projection = {
-	value = 1
+	value = 0.80
 	if = {
 		limit = {
 			OR = {
@@ -303,7 +329,7 @@ mnms_ai_light_projection = {
 				has_strategy = ai_strategy_economic_imperialism
 			}
 		}
-		add = 0.25
+		add = 0.20
 	}
 }
 
@@ -493,18 +519,7 @@ mnms_country_overextension = {
 mnms_ai_waive_tolls = {
 	value = 0
 	if = {
-		limit = {
-			OR = {
-				var:mnms_posture ?= 1
-				AND = {
-					scope:strait = { type = strait_type:mnms_strait_dover }
-					s:STATE_ENGLISH_CHANNEL ?= {
-						has_variable = mnms_owner
-						NOT = { var:mnms_owner ?= root }
-					}
-				}
-			}
-		}
+		limit = { var:mnms_posture ?= 1 }
 		# Outscore the vanilla medium rate including both flat bonuses and the canal bonus.
 		value = scope:toll_income_per_percent
 		multiply = define:NEconomy|TOLL_RATE_MEDIUM_TOLLS

@@ -48,6 +48,10 @@ mnms_contest_sea_sgui = {
 
 	is_valid = {
 		mnms_can_claim_sea_region_ui = yes
+		custom_tooltip = {
+			text = mnms_contest_not_exempt_tt
+			NOT = { mnms_is_exempt_from_sea_owner = { SEA = scope:sea_sr } }
+		}
 	}
 
 	effect = {

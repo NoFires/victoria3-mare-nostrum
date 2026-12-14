@@ -124,6 +124,9 @@ mnms_clear_sea_region_state = {
 	remove_variable = mnms_top_challenger
 	set_variable = { name = mnms_control value = 0 }
 	set_variable = { name = mnms_owner_power value = 0 }
+	set_variable = { name = mnms_owner_at_sea_power value = 0 }
+	set_variable = { name = mnms_owner_reserve_used value = 0 }
+	set_variable = { name = mnms_last_control_delta value = 0 }
 	set_variable = { name = mnms_fonop_power value = 0 }
 	set_variable = { name = mnms_grace_months value = 0 }
 	set_variable = { name = mnms_fonop_streak value = 0 }
@@ -285,7 +288,7 @@ mnms_refresh_home_reserve = {
 			check_range_bounds = no
 			set_local_variable = {
 				name = mnms_ready_power
-				value = { value = mnms_fleet_bluewater_power multiply = 0.25 max = 420 }
+				value = { value = mnms_fleet_bluewater_power multiply = 0.20 max = 260 }
 			}
 			if = {
 				limit = { local_var:mnms_ready_power >= 150 }
@@ -348,8 +351,10 @@ mnms_refresh_home_reserve = {
 	}
 }
 
-# Use the better of on-station and reserve strength, never stack them.
+# Use the better of on-station and reserve strength, never stack them, and record exact split for UI tooltips & contestation.
 mnms_apply_home_reserve = {
+	set_variable = { name = mnms_owner_at_sea_power value = var:mnms_owner_power }
+	set_variable = { name = mnms_owner_reserve_used value = 0 }
 	if = {
 		limit = {
 			scope:cur_owner = {
@@ -360,6 +365,7 @@ mnms_apply_home_reserve = {
 			}
 		}
 		set_variable = { name = mnms_owner_power value = scope:cur_owner.var:mnms_home_reserve_power }
+		set_variable = { name = mnms_owner_reserve_used value = scope:cur_owner.var:mnms_home_reserve_power }
 	}
 }
 

@@ -118,6 +118,7 @@ mnms_engine.1 = {
 					# 2. Calculate Non-Exempt Foreign Defiant / FONOP Blue-Water Power & Top Challenger
 					set_variable = { name = mnms_fonop_power value = 0 }
 					set_variable = { name = mnms_best_challenger_power value = 0 }
+					set_local_variable = { name = mnms_hostile_challenger value = 0 }
 					remove_variable = mnms_top_challenger
 					every_country = {
 						limit = {
@@ -130,7 +131,18 @@ mnms_engine.1 = {
 									has_naval_mission_in_region = { type = naval_mission_type_intercept region = scope:cur_sea_sr }
 									has_naval_mission_in_region = { type = naval_mission_type_blockade region = scope:cur_sea_sr }
 									has_naval_mission_in_region = { type = naval_mission_type_raid_supply region = scope:cur_sea_sr }
+									has_naval_mission_in_region = { type = naval_mission_type_port_bombardment region = scope:cur_sea_sr }
 									has_naval_mission_in_region = { type = naval_mission_type_hunt_pirates region = scope:cur_sea_sr }
+									has_naval_mission_in_region = { type = mnms_naval_mission_armed_inspection region = scope:cur_sea_sr }
+									AND = {
+										prev = {
+											OR = {
+												has_war_with = scope:cur_owner
+												has_any_naval_only_hostilities = yes
+											}
+										}
+										has_naval_mission_in_region = { type = naval_mission_type_protect_supply region = scope:cur_sea_sr }
+									}
 								}
 							}
 						}
@@ -143,20 +155,40 @@ mnms_engine.1 = {
 									has_naval_mission_in_region = { type = naval_mission_type_intercept region = scope:cur_sea_sr }
 									has_naval_mission_in_region = { type = naval_mission_type_blockade region = scope:cur_sea_sr }
 									has_naval_mission_in_region = { type = naval_mission_type_raid_supply region = scope:cur_sea_sr }
+									has_naval_mission_in_region = { type = naval_mission_type_port_bombardment region = scope:cur_sea_sr }
 									has_naval_mission_in_region = { type = naval_mission_type_hunt_pirates region = scope:cur_sea_sr }
+									has_naval_mission_in_region = { type = mnms_naval_mission_armed_inspection region = scope:cur_sea_sr }
+									AND = {
+										prev = {
+											OR = {
+												has_war_with = scope:cur_owner
+												has_any_naval_only_hostilities = yes
+											}
+										}
+										has_naval_mission_in_region = { type = naval_mission_type_protect_supply region = scope:cur_sea_sr }
+									}
 								}
 							}
 							change_local_variable = { name = mnms_c_power add = mnms_fleet_bluewater_power }
 						}
 						if = {
 							limit = { local_var:mnms_c_power >= 120 }
-							# A larger neutral patrol must not hide a smaller wartime incursion.
+							# War or active Joint Naval Blockade hostilities skip innocent-passage grace immediately.
 							if = {
 								limit = {
-									has_war_with = scope:cur_owner
-									scope:cur_sea = { mnms_is_home_water = { COUNTRY = scope:cur_owner } }
+									OR = {
+										has_war_with = scope:cur_owner
+										AND = {
+											has_any_naval_only_hostilities = yes
+											scope:cur_owner = { has_any_naval_only_hostilities = yes }
+										}
+									}
 								}
-								scope:cur_owner = { set_variable = mnms_home_waters_threatened }
+								set_local_variable = { name = mnms_hostile_challenger value = 1 }
+								if = {
+									limit = { scope:cur_sea = { mnms_is_home_water = { COUNTRY = scope:cur_owner } } }
+									scope:cur_owner = { set_variable = mnms_home_waters_threatened }
+								}
 							}
 							scope:cur_sea = {
 								change_variable = { name = mnms_fonop_power add = local_var:mnms_c_power }
@@ -169,10 +201,25 @@ mnms_engine.1 = {
 						}
 					}
 
-					# 3. Innocent Passage Grace (1st month silent) vs Sustained FONOP Counterplay
+					# 3. Innocent Passage Grace (1st month silent in peace; skipped in war / naval hostilities)
 					if = {
 						limit = { var:mnms_fonop_power >= 120 }
 						if = {
+							limit = { local_var:mnms_hostile_challenger = 1 }
+							if = {
+								limit = {
+									OR = {
+										NOT = { has_variable = mnms_fonop_streak }
+										var:mnms_fonop_streak < 2
+									}
+								}
+								set_variable = { name = mnms_fonop_streak value = 2 }
+							}
+							else = {
+								change_variable = { name = mnms_fonop_streak add = 1 }
+							}
+						}
+						else_if = {
 							limit = { has_variable = mnms_fonop_streak }
 							change_variable = { name = mnms_fonop_streak add = 1 }
 						}
@@ -199,7 +246,13 @@ mnms_engine.1 = {
 					if = {
 						limit = {
 							var:mnms_fonop_streak >= 2
-							var:mnms_fonop_power >= var:mnms_owner_power
+							OR = {
+								var:mnms_fonop_power >= var:mnms_owner_power
+								AND = {
+									var:mnms_owner_at_sea_power < 120
+									var:mnms_fonop_power >= 180
+								}
+							}
 							mnms_is_home_water = { COUNTRY = scope:cur_owner }
 						}
 						scope:cur_owner = { set_variable = mnms_home_waters_threatened }
@@ -210,22 +263,22 @@ mnms_engine.1 = {
 						limit = { NOT = { has_variable = mnms_control } }
 						set_variable = { name = mnms_control value = 50 }
 					}
+					set_variable = { name = mnms_last_control_delta value = 0 }
 					if = {
 						limit = {
 							var:mnms_fonop_streak >= 2
 							var:mnms_fonop_power > var:mnms_owner_power
 						}
-						# Adversary dominates the sea zone -> accelerated takeover (even sharper in active war)!
+						# Adversary dominates the sea zone -> accelerated takeover (even sharper in active war / naval hostilities)!
 						set_variable = { name = mnms_grace_months value = 0 }
 						if = {
-							limit = {
-								has_variable = mnms_top_challenger
-								var:mnms_top_challenger ?= { has_war_with = scope:cur_owner }
-							}
+							limit = { local_var:mnms_hostile_challenger = 1 }
 							change_variable = { name = mnms_control add = -24 }
+							set_variable = { name = mnms_last_control_delta value = -24 }
 						}
 						else = {
 							change_variable = { name = mnms_control add = -18 }
+							set_variable = { name = mnms_last_control_delta value = -18 }
 						}
 						change_variable = { name = mnms_tension add = 15 }
 						scope:cur_owner = {
@@ -248,12 +301,44 @@ mnms_engine.1 = {
 						}
 					}
 					else_if = {
-						limit = { var:mnms_owner_power >= 150 }
-						# Owner fleet on station holds/builds control
+						limit = {
+							var:mnms_fonop_streak >= 2
+							var:mnms_owner_at_sea_power < 120
+							var:mnms_owner_reserve_used > 0
+							var:mnms_fonop_power >= 180
+						}
+						# A parked-in-port Home Reserve cannot hold 100% control against a deployed rival squadron: owner must sortie!
+						set_variable = { name = mnms_grace_months value = 0 }
+						change_variable = { name = mnms_control add = -10 }
+						set_variable = { name = mnms_last_control_delta value = -10 }
+						change_variable = { name = mnms_tension add = 12 }
+						scope:cur_owner = {
+							set_variable = mnms_fonop_alert_flag
+							set_variable = mnms_under_naval_shadowing
+						}
+						if = {
+							limit = {
+								has_variable = mnms_top_challenger
+								var:mnms_top_challenger ?= { is_country_alive = yes }
+							}
+							var:mnms_top_challenger = {
+								save_temporary_scope_as = cur_top_challenger
+								set_variable = mnms_under_naval_shadowing
+								set_variable = { name = mnms_last_fonop_rival value = scope:cur_owner }
+							}
+							scope:cur_owner = {
+								set_variable = { name = mnms_last_fonop_rival value = scope:cur_top_challenger }
+							}
+						}
+					}
+					else_if = {
+						limit = { var:mnms_owner_at_sea_power >= 150 }
+						# Owner fleet actively deployed at sea holds/builds control
 						set_variable = { name = mnms_grace_months value = 0 }
 						if = {
 							limit = { var:mnms_fonop_streak >= 2 }
 							change_variable = { name = mnms_control add = 4 }
+							set_variable = { name = mnms_last_control_delta value = 4 }
 							change_variable = { name = mnms_tension add = 10 }
 							scope:cur_owner = {
 								set_variable = mnms_fonop_alert_flag
@@ -275,11 +360,36 @@ mnms_engine.1 = {
 							}
 						}
 						else_if = {
-							limit = { var:mnms_owner_power >= 600 }
+							limit = { var:mnms_owner_at_sea_power >= 600 }
 							change_variable = { name = mnms_control add = 18 }
+							set_variable = { name = mnms_last_control_delta value = 18 }
 						}
 						else = {
 							change_variable = { name = mnms_control add = 10 }
+							set_variable = { name = mnms_last_control_delta value = 10 }
+						}
+					}
+					else_if = {
+						limit = { var:mnms_owner_reserve_used >= 150 }
+						# In-port Home Reserve only (0 ships deployed at sea): caps uncontested control at 80%, never holds 100%.
+						set_variable = { name = mnms_grace_months value = 0 }
+						if = {
+							limit = { var:mnms_control > 80 }
+							change_variable = { name = mnms_control add = -4 }
+							set_variable = { name = mnms_last_control_delta value = -4 }
+							if = {
+								limit = { var:mnms_control < 80 }
+								set_variable = { name = mnms_control value = 80 }
+							}
+						}
+						else_if = {
+							limit = { var:mnms_control < 80 }
+							change_variable = { name = mnms_control add = 4 }
+							set_variable = { name = mnms_last_control_delta value = 4 }
+							if = {
+								limit = { var:mnms_control > 80 }
+								set_variable = { name = mnms_control value = 80 }
+							}
 						}
 					}
 					else = {
@@ -296,15 +406,20 @@ mnms_engine.1 = {
 						else_if = {
 							limit = { scope:cur_owner = { mnms_has_nearby_naval_base = yes } }
 							# Tier 2: Nearby owned Naval Base inertia (slow -4/mo decay, floor at 20 when uncontested)
-							change_variable = { name = mnms_control add = -4 }
 							if = {
-								limit = { var:mnms_control < 20 }
-								set_variable = { name = mnms_control value = 20 }
+								limit = { var:mnms_control > 20 }
+								change_variable = { name = mnms_control add = -4 }
+								set_variable = { name = mnms_last_control_delta value = -4 }
+								if = {
+									limit = { var:mnms_control < 20 }
+									set_variable = { name = mnms_control value = 20 }
+								}
 							}
 						}
 						else = {
 							# Tier 3: Unsupported open ocean (-10/mo steady decay)
 							change_variable = { name = mnms_control add = -10 }
+							set_variable = { name = mnms_last_control_delta value = -10 }
 						}
 					}
 
@@ -326,6 +441,9 @@ mnms_engine.1 = {
 							set_variable = { name = mnms_ban_country value = scope:cur_owner }
 							set_variable = { name = mnms_owner value = scope:mnms_fonop_rival }
 							set_variable = { name = mnms_control value = 40 }
+							set_variable = { name = mnms_owner_at_sea_power value = 0 }
+							set_variable = { name = mnms_owner_reserve_used value = 0 }
+							set_variable = { name = mnms_last_control_delta value = 0 }
 							set_variable = { name = mnms_grace_months value = 0 }
 							set_variable = { name = mnms_fonop_streak value = 0 }
 							set_variable = { name = mnms_tension value = 0 }
@@ -880,6 +998,8 @@ mnms_engine.1 = {
 						var:mnms_owner ?= scope:mnms_ai_demo_c
 						has_variable = mnms_fonop_streak
 						var:mnms_fonop_streak >= 1
+						has_variable = mnms_owner_at_sea_power
+						var:mnms_owner_at_sea_power >= 150
 					}
 					change_variable = { name = mnms_control add = 15 }
 					if = {
@@ -989,6 +1109,8 @@ mnms_engine.1 = {
 							has_naval_mission_in_region = { type = naval_mission_type_project_power region = scope:cache_sea_sr }
 							has_naval_mission_in_region = { type = naval_mission_type_intercept region = scope:cache_sea_sr }
 							has_naval_mission_in_region = { type = naval_mission_type_protect_supply region = scope:cache_sea_sr }
+							has_naval_mission_in_region = { type = naval_mission_type_hunt_pirates region = scope:cache_sea_sr }
+							has_naval_mission_in_region = { type = mnms_naval_mission_armed_inspection region = scope:cache_sea_sr }
 						}
 						OR = {
 							AND = {
@@ -1065,6 +1187,10 @@ mnms_engine.2 = {
 							}
 						}
 					}
+					OR = {
+						scope:sea_sr = { NOT = { has_variable = mnms_owner } }
+						NOT = { mnms_is_exempt_from_sea_owner = { SEA = scope:sea_sr } }
+					}
 					any_scope_fleet = {
 						is_fleet = yes
 						has_ship_outside_max_port_distance = no
@@ -1073,6 +1199,8 @@ mnms_engine.2 = {
 							has_naval_mission_in_region = { type = naval_mission_type_project_power region = scope:cur_sea_sr }
 							has_naval_mission_in_region = { type = naval_mission_type_intercept region = scope:cur_sea_sr }
 							has_naval_mission_in_region = { type = naval_mission_type_protect_supply region = scope:cur_sea_sr }
+							has_naval_mission_in_region = { type = naval_mission_type_hunt_pirates region = scope:cur_sea_sr }
+							has_naval_mission_in_region = { type = mnms_naval_mission_armed_inspection region = scope:cur_sea_sr }
 						}
 						OR = {
 							AND = {

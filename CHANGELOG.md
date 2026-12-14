@@ -2,6 +2,18 @@
 
 # Changelog — Mare Nostrum: Maritime Sovereignty
 
+## [v0.1.5] - 2026-12-15
+
+### Changed
+- Rebalanced peacetime Home-Port Reserve deterrence: capped at 260 blue-water strength (down from 420), capped uncontested in-port control at 80% (a parked fleet can no longer maintain 100% control without ships at sea), and made reserve-only waters lose -10% control/month whenever a rival deploys at least 180 blue-water strength—forcing sovereigns to sortie.
+- Expanded challenger mission recognition to include Port Bombardment and Armed Maritime Inspection (plus Protect Supply during war or active naval hostilities), and skipped the 1-month innocent-passage grace immediately during war or active Joint Naval Blockade hostilities.
+- Enriched Sea Region panel and map-node hover tooltips with live monthly control delta, at-sea vs. Home-Port Reserve power breakdown, standoff streak tracking, and clear mission/range/exemption troubleshooting guidance.
+- Refined Sea Region panel and Admiralty journal widget styling and localization.
+
+### Fixed
+- Prevented AI Show of Force from remotely adding +15% control to contested sea zones where the AI has no ships actually deployed at sea.
+- Blocked the Challenge Sovereignty button when diplomatically exempt from the sea zone's owner (alliance, power bloc, defensive pact, or Freedom of Navigation / Escort Charter) with an explicit tooltip explaining why.
+
 ## [v0.1.4] - 2026-12-13
 
 ### Added

@@ -9,7 +9,7 @@ types mnms_admiralty_widget_types
 		blockoverride "text" {}
 
 		blockoverride "color" {
-			color = { 0.24 0.44 0.50 1 }
+			color = { 0.28 0.44 0.58 1 }
 		}
 
 		blockoverride "icon_texture" {
@@ -170,7 +170,7 @@ types mnms_admiralty_widget_types
 					fontsize = 14
 				}
 				blockoverride "text" {
-					raw_text = "#b [ScriptedButton.GetName]#!"
+					raw_text = "#bold [ScriptedButton.GetName]#!"
 				}
 			}
 
@@ -190,7 +190,7 @@ types mnms_admiralty_widget_types
 						modify_texture = {
 							spriteType = Corneredstretched
 							spriteborder = { 0 0 }
-							color = { 0.40 0.40 0.40 1.0 }
+							color = { 0.36 0.36 0.36 1.0 }
 							blend_mode = multiply
 							texture = "gfx/interface/backgrounds/white.dds"
 						}
@@ -457,7 +457,7 @@ widget = {
 
 		widget = {
 			parentanchor = top|hcenter
-			size = { 496 1 }
+			size = { 474 1 }
 			background = {
 				texture = "gfx/interface/backgrounds/white.dds"
 				color = { 0.70 0.56 0.30 0.68 }
@@ -487,6 +487,14 @@ widget = {
 					autoresize = yes
 					align = right|nobaseline
 					fontsize = 15
+					raw_text = "[Localize('mnms_ledger_score_label')] #v [JournalEntry.GetCountry.MakeScope.Var('mnms_effective_score').GetValue|0]#! / 150"
+					tooltip = "mnms_hegemony_progress_bar_desc"
+				}
+
+				textbox = {
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 15
 					raw_text = "[Localize('mnms_banner_dues_prefix')] @money![JournalEntry.GetCountry.PredictTolls|D+=]"
 					tooltip = "mnms_tolls_tooltip"
 				}
@@ -494,6 +502,7 @@ widget = {
 
 			widget = {
 				size = { 474 10 }
+				tooltip = "mnms_hegemony_progress_bar_desc"
 
 				gold_progressbar_horizontal = {
 					visible = "[Not(JournalEntry.GetCountry.MakeScope.Var('mnms_fonop_alert_flag').IsSet)]"
@@ -837,7 +846,7 @@ flowcontainer = {
 									autoresize = yes
 									align = left|nobaseline
 									fontsize = 13
-									raw_text = "#p ★#!"
+									raw_text = "#v ★#!"
 								}
 
 								textbox = {
@@ -845,7 +854,7 @@ flowcontainer = {
 									autoresize = yes
 									align = left|nobaseline
 									fontsize = 13
-									raw_text = "#v ◆#!"
+									raw_text = "◆"
 								}
 
 								textbox = {
@@ -967,7 +976,7 @@ flowcontainer = {
 									autoresize = yes
 									align = left|nobaseline
 									fontsize = 13
-									raw_text = "#p ★#!"
+									raw_text = "#v ★#!"
 								}
 
 								textbox = {
@@ -975,7 +984,7 @@ flowcontainer = {
 									autoresize = yes
 									align = left|nobaseline
 									fontsize = 13
-									raw_text = "#v ◆#!"
+									raw_text = "◆"
 								}
 
 								textbox = {

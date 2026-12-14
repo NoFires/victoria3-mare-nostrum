@@ -86,6 +86,32 @@ mnms_is_exempt_from_owner = {
 	}
 }
 
+# Pure trigger-only variant for Scripted GUIs / buttons (SEA = water state_region)
+mnms_is_exempt_from_sea_owner = {
+	$SEA$ = {
+		has_variable = mnms_owner
+		var:mnms_owner ?= {
+			OR = {
+				this = root
+				is_subject_of = root
+				root = { is_subject_of = prev }
+				is_in_same_power_bloc = root
+				has_treaty_alliance_with = { TARGET = root }
+				has_treaty_defensive_pact_with = { TARGET = root }
+				any_scope_treaty = {
+					binds = root
+					any_scope_article = {
+						OR = {
+							has_type = mnms_freedom_of_navigation
+							has_type = mnms_maritime_charter
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
 # Checks if scope:cur_owner owns an adjacent coastal state with a Naval Base next to scope:cur_sea (state_region)
 mnms_has_nearby_naval_base = {
 	scope:cur_sea = {

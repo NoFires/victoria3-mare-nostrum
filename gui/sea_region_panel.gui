@@ -199,7 +199,9 @@ types sea_region_panel_types
 						on_start = "[SeaRegionPanel.GetMapModeList.SelectByKey('mm_trade')]"
 					}
 
-					mnms_sea_sovereignty_card = {}
+					mnms_sea_sovereignty_card = {
+						parentanchor = hcenter
+					}
 
 					vbox = {
 						visible = "[Not(IsDataModelEmpty(SeaRegionPanel.AccessWorldMarketHubs))]"

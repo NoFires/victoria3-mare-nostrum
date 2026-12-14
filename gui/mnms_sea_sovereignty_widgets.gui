@@ -8,7 +8,7 @@
 types mnms_sea_sovereignty_types
 {
 	type mnms_sea_sovereignty_card = widget {
-		size = { 540 230 }
+		size = { 554 230 }
 
 		background = {
 			using = entry_bg_fancy_dark
@@ -213,7 +213,7 @@ types mnms_sea_sovereignty_types
 
 					textbox = {
 						visible = "[GreaterThan_CFixedPoint(Province.GetStateRegion.MakeScope.Var('mnms_tension').GetValue, '(CFixedPoint)0')]"
-						raw_text = "[Localize('mnms_panel_tension_label')] #n [Province.GetStateRegion.MakeScope.Var('mnms_tension').GetValue|0]/60#!"
+						raw_text = "[Localize('mnms_panel_tension_label')] #n [Province.GetStateRegion.MakeScope.Var('mnms_tension').GetValue|0]#!"
 						autoresize = yes
 						align = right|nobaseline
 						tooltip = "mnms_panel_tension_tt"
@@ -340,7 +340,7 @@ types mnms_sea_sovereignty_types
 
 				button = {
 					using = default_button_action
-					size = { 248 34 }
+					size = { 261 34 }
 					visible = "[GetScriptedGui('mnms_claim_sea_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
 					enabled = "[GetScriptedGui('mnms_claim_sea_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
 					onclick = "[GetScriptedGui('mnms_claim_sea_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
@@ -350,7 +350,7 @@ types mnms_sea_sovereignty_types
 
 				button = {
 					using = default_button_action
-					size = { 248 34 }
+					size = { 261 34 }
 					visible = "[GetScriptedGui('mnms_contest_sea_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
 					enabled = "[GetScriptedGui('mnms_contest_sea_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
 					onclick = "[GetScriptedGui('mnms_contest_sea_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
@@ -360,7 +360,7 @@ types mnms_sea_sovereignty_types
 
 				button = {
 					using = default_button
-					size = { 248 34 }
+					size = { 261 34 }
 					visible = "[GetScriptedGui('mnms_relinquish_sea_sgui').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
 					enabled = "[GetScriptedGui('mnms_relinquish_sea_sgui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
 					onclick = "[GetScriptedGui('mnms_relinquish_sea_sgui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('sea_sr', Province.GetStateRegion.MakeScope).End)]"
